@@ -2,50 +2,23 @@
   "date": "2026-12-17",
   "via": "yt-dlp",
   "stats": {
-    "searched": 166,
-    "duplicates": 56
+    "searched": 164,
+    "duplicates": 143
   },
   "reject_reasons": {
-    "blocked owner": 2,
-    "too short": 16,
-    "blocked title term": 1,
-    "possible minor on screen": 6
+    "possible minor on screen": 1
   },
   "candidates": [
     {
-      "id": "qc9N4ZjBz_w",
-      "title": "Small Village to CMA Qualified: Nisha Singh's Real Story of Struggle & Consistency",
-      "channel": "CMA Rohan Sharma",
-      "channel_id": "UC74xCBSjKTNom0TUGtr7O0w",
-      "duration": 1457,
-      "views": 3380,
-      "url": "https://www.youtube.com/watch?v=qc9N4ZjBz_w",
+      "id": "ztlU0bVZ_zQ",
+      "title": "Mother Breaks Down in Tears as Her Beloved Son's Girlfriend Keeps Him Away After She Sent Him to Dub",
+      "channel": "Emergency Ghana Movement Tv ",
+      "channel_id": "UCJiz-I7ynJMquAhlg01k4Dg",
+      "duration": 2088,
+      "views": 79,
+      "url": "https://www.youtube.com/watch?v=ztlU0bVZ_zQ",
       "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 6.5
-    },
-    {
-      "id": "u9pFavldDyU",
-      "title": "SP Balasubrahmanyam Son SP Charan Gets Emotional Over His Father's Demise | #RIPSPBalu | Mango News",
-      "channel": "Mango News",
-      "channel_id": "UCv98nH5lII-twQqyvFVRe8Q",
-      "duration": 164,
-      "views": 6167,
-      "url": "https://www.youtube.com/watch?v=u9pFavldDyU",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
+      "query": "mother sacrifice story emotional",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -62,208 +35,15 @@
       "pre_score": 5.5
     },
     {
-      "id": "ZkwSeG7OYLw",
-      "title": "Polygon Founder: How I Escaped Extreme Poverty and Built a $30 Billion Crypto Company | E151",
-      "channel": "When Shift Happens",
-      "channel_id": "UCKc3w9FKFGdBR9PIkfngzPg",
-      "duration": 3706,
-      "views": 30906,
-      "url": "https://www.youtube.com/watch?v=ZkwSeG7OYLw",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 4.5
-    },
-    {
-      "id": "zy-0CB0RcDw",
-      "title": "Iqbal Khan: 2 Years NO WORK, No Money, Sold My Car | TV Actor's REAL Bollywood Struggle Story",
-      "channel": "Inner Habit With Shruti Doctor",
-      "channel_id": "UCVP8_kUFT-xWSZAbIm-zTiw",
-      "duration": 2929,
-      "views": 1247,
-      "url": "https://www.youtube.com/watch?v=zy-0CB0RcDw",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 4.0
-    },
-    {
-      "id": "nJPD2GEdpcA",
-      "title": "Mother Hid Truth l Learn English Through Stories l Family Drama",
-      "channel": "English Win Today",
-      "channel_id": "UC_AHbU55f9AlB5n5KTpSsMA",
-      "duration": 1887,
-      "views": 5798,
-      "url": "https://www.youtube.com/watch?v=nJPD2GEdpcA",
+      "id": "ixdlsvt2v7M",
+      "title": "The Mother Mary Story That Will Move You to Tears 😢🙏 | Mother Mary's Untold Story",
+      "channel": "True Value Miracles",
+      "channel_id": "UCGMJGL7guS_-kwgx1Z8-rjw",
+      "duration": 847,
+      "views": 275,
+      "url": "https://www.youtube.com/watch?v=ixdlsvt2v7M",
       "license": "creative_commons",
       "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 4.0
-    },
-    {
-      "id": "Qwh3qtvPQNw",
-      "title": "My Son Left Me Alone In Airport | A Story of a mother🔥 #lifelessons  #inspirationalstory",
-      "channel": "Milestone Tales",
-      "channel_id": "UC0vLJ8M3ScxB6ifneTZZRKQ",
-      "duration": 542,
-      "views": 242,
-      "url": "https://www.youtube.com/watch?v=Qwh3qtvPQNw",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 4.0
-    },
-    {
-      "id": "kA_b7lKlTnc",
-      "title": "Poetry Performance- Letter To My Mothers God: A Son Pleading for His Mother’s Deserved Greatness",
-      "channel": "Meta Poet",
-      "channel_id": "UCsRREhNA8be3PYCytZyAugQ",
-      "duration": 215,
-      "views": 74,
-      "url": "https://www.youtube.com/watch?v=kA_b7lKlTnc",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 4.0
-    },
-    {
-      "id": "8r4PBNeEUuE",
-      "title": "Aiman Khan Father Last Word Make You Cry #aimankhan #minalkhan Daughter and Father Love",
-      "channel": "Lollywood Showbiz",
-      "channel_id": "UCq0pCdxfR4RRgMnne8JmIaw",
-      "duration": 129,
-      "views": 1829,
-      "url": "https://www.youtube.com/watch?v=8r4PBNeEUuE",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 4.0
-    },
-    {
-      "id": "FhI6QefkL10",
-      "title": "Inside the interrogation room The Father Who Traded His Family for a Lifetime Sentence",
-      "channel": "Luma Crime",
-      "channel_id": "UCN4Z0QvbtRneBHy1nl8_DVg",
-      "duration": 4284,
-      "views": 12682,
-      "url": "https://www.youtube.com/watch?v=FhI6QefkL10",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 4.0
-    },
-    {
-      "id": "HLb65UpV910",
-      "title": "STEPSON TURNS AGAINST STEPMOTHER!  Mother Shares Tears Over What Happened After Yrs of Raising Him! ",
-      "channel": "Emergency Ghana Movement Tv ",
-      "channel_id": "UCJiz-I7ynJMquAhlg01k4Dg",
-      "duration": 2884,
-      "views": 221,
-      "url": "https://www.youtube.com/watch?v=HLb65UpV910",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 3.5
-    },
-    {
-      "id": "XkvJOa4hmow",
-      "title": "ఉదయ్ కిరణ్‌ తండ్రి ఏమోషనల్.. నా కొడుకుకు ఈ పరిస్థితి | Actor Uday Kiran Father Emotional Words",
-      "channel": "MEGANEWS9",
-      "channel_id": "UC1zztDdkEwLcpCDcQeiYU7Q",
-      "duration": 279,
-      "views": 69102,
-      "url": "https://www.youtube.com/watch?v=XkvJOa4hmow",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -279,13 +59,13 @@
       "pre_score": 3.5
     },
     {
-      "id": "sqNhUCrppOs",
-      "title": "Liza Garga UPSC Rank 303 Unfiltered Podcast: How to Break the UPSC Labyrinth on Your First Attemp...",
-      "channel": "Papa Sorry Career Podcast",
-      "channel_id": "UCg4n266zUF7lxWUV4zbfkRg",
-      "duration": 4380,
-      "views": 102929,
-      "url": "https://www.youtube.com/watch?v=sqNhUCrppOs",
+      "id": "oyxbnN2XXpc",
+      "title": "Struggle से Success तक का Story ",
+      "channel": "Glow With Words",
+      "channel_id": "UCThj2DPqrqFZdHULC-OTN4w",
+      "duration": 216,
+      "views": 3,
+      "url": "https://www.youtube.com/watch?v=oyxbnN2XXpc",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -300,18 +80,18 @@
           "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
         ]
       },
-      "pre_score": 2.5
+      "pre_score": 2.0
     },
     {
-      "id": "Zu9Evaf_oZA",
-      "title": "Our Hearts Are Broken!! Dolly Parton's Last Video Before Her Death",
-      "channel": "Shawn and Mel",
-      "channel_id": "UCBcvxEVmUC5b8eAmdOFVKRA",
-      "duration": 788,
-      "views": 43598,
-      "url": "https://www.youtube.com/watch?v=Zu9Evaf_oZA",
+      "id": "KZ7qfroNPAI",
+      "title": "Music Struggle and Success | Interview of Famous Singer |",
+      "channel": "Grow with Jolly Uncle ",
+      "channel_id": "UCXcduiGlK0dURZ0miN6A8og",
+      "duration": 3887,
+      "views": 235,
+      "url": "https://www.youtube.com/watch?v=KZ7qfroNPAI",
       "license": "creative_commons",
-      "query": "father last words emotional interview",
+      "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -324,18 +104,18 @@
           "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
         ]
       },
-      "pre_score": 2.5
+      "pre_score": 2.0
     },
     {
-      "id": "2FkGpxIbHjY",
-      "title": "Ravi Kumar | Rank – 770 (UPSC CSE 2019) | Future IAS Mock Interview | UPSC CSE Mock Interview",
-      "channel": "FUTURE IAS CLASSES",
-      "channel_id": "UCNQPVaboX84klNzy4L_mMVg",
-      "duration": 1569,
-      "views": 356,
-      "url": "https://www.youtube.com/watch?v=2FkGpxIbHjY",
+      "id": "Tgf7YjlcHXQ",
+      "title": "Actor Raj Meena To Appear In Comedy Film Struggle To Success Story Interview",
+      "channel": "Bb Entertainment",
+      "channel_id": "UCTH_q5-QuxHA47PPlwVqbnw",
+      "duration": 670,
+      "views": 78,
+      "url": "https://www.youtube.com/watch?v=Tgf7YjlcHXQ",
       "license": "creative_commons",
-      "query": "from poverty to success india interview",
+      "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -348,402 +128,40 @@
           "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
         ]
       },
-      "pre_score": 2.5
+      "pre_score": 2.0
     },
     {
-      "id": "TPeLQigTsFM",
-      "title": "How This Kenyan Woman Built 200 Homes In Kenya?",
+      "id": "HbbOiWvZ1o4",
+      "title": "Head Shave of a Young Mother at Kalyan Katta | Women Headshave",
+      "channel": "Vishnu Bishnoi",
+      "channel_id": "UCRqJ4dwtVnYSxZzVK_G4rRQ",
+      "duration": 285,
+      "views": 1286,
+      "url": "https://www.youtube.com/watch?v=HbbOiWvZ1o4",
+      "license": "creative_commons",
+      "query": "mother sacrifice story emotional",
+      "via": "yt-dlp-flat",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": true,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 2.0
+    },
+    {
+      "id": "6-vVuK81gdw",
+      "title": "How This Malawian Billionaire Transformed His Village Into A City!",
       "channel": "WODE MAYA",
       "channel_id": "UClwrpH_Np9zk8uMwnMwu8Nw",
-      "duration": 1844,
-      "views": 2707214,
-      "url": "https://www.youtube.com/watch?v=TPeLQigTsFM",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.5
-    },
-    {
-      "id": "npFBO7JkYtE",
-      "title": "How A Young Ugandan Became A Billionaire at 40!",
-      "channel": "WODE MAYA",
-      "channel_id": "UClwrpH_Np9zk8uMwnMwu8Nw",
-      "duration": 1633,
-      "views": 926806,
-      "url": "https://www.youtube.com/watch?v=npFBO7JkYtE",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.5
-    },
-    {
-      "id": "KxIpodtghuU",
-      "title": "How I Became Successful Without Ever Going To School - Sfiso Ndlovu",
-      "channel": "Engineer Your Life",
-      "channel_id": "UCxa0saWIRpcyIkFHmbpDoGg",
-      "duration": 3879,
-      "views": 340968,
-      "url": "https://www.youtube.com/watch?v=KxIpodtghuU",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.5
-    },
-    {
-      "id": "Ai0Rby9CDI4",
-      "title": "Tukaram Mundhe Speech : संघर्षातील आठवणी, जनरलच्या डब्ब्यात प्रवास,तुकाराम मुंढेंची दिलखुलास मुलाखत!",
-      "channel": "ABP MAJHA",
-      "channel_id": "UCH7nv1A9xIrAifZJNvt7cgA",
-      "duration": 6277,
-      "views": 186601,
-      "url": "https://www.youtube.com/watch?v=Ai0Rby9CDI4",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "SAA_WhZlrp8",
-      "title": "Poverty is a Mindset, Not a Matter of the Pocket | Legends of Nation Podcast Part 2 with Pushkar ...",
-      "channel": "Mettas Club Dr. Amit Maheshwari",
-      "channel_id": "UC6nCMhA2hqyw6Xa3RYkVoaA",
-      "duration": 3216,
-      "views": 87240,
-      "url": "https://www.youtube.com/watch?v=SAA_WhZlrp8",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "Xq16Pi_UblE",
-      "title": "\"I Had Nowhere to Sleep at Night\": Abhijeet Bhattacharya’s Struggle in Mumbai | Sameer Ka Safarnama",
-      "channel": "Samarya Creation and Sameer Anjaan",
-      "channel_id": null,
-      "duration": 497,
-      "views": 7799,
-      "url": "https://www.youtube.com/watch?v=Xq16Pi_UblE",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "JGRgZ3_W5nU",
-      "title": "Small village girl to cricket world cup winner : Archana devi | EP-23 | Amritansh Talks",
-      "channel": "Amritansh Talks",
-      "channel_id": "UCz4AhvGhIMPBiH4bMGmLfnA",
-      "duration": 1987,
-      "views": 1379,
-      "url": "https://www.youtube.com/watch?v=JGRgZ3_W5nU",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "bc_gjHsimdI",
-      "title": "TV industry DARK Truth | Pain Of Acting Career | Actress Struggle | Tannaz Irani",
-      "channel": "Inner Habit With Shruti Doctor",
-      "channel_id": "UCVP8_kUFT-xWSZAbIm-zTiw",
-      "duration": 3601,
-      "views": 1333,
-      "url": "https://www.youtube.com/watch?v=bc_gjHsimdI",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "I15cUh3uXAw",
-      "title": "Mother's hands: The Silent Story of Love and Sacrifice",
-      "channel": "Modern Wisdom - Grow Deep Rise Strong",
-      "channel_id": "UCWgsDlMXMt_egS8LgCfVatA",
-      "duration": 371,
-      "views": 101,
-      "url": "https://www.youtube.com/watch?v=I15cUh3uXAw",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "g9_yIv4qmt4",
-      "title": "After 19 Years of Sacrifice: A Mother’s Pain Turns Into Hope – Full Story on OTEC FM",
-      "channel": "Emergency Ghana Movement Tv ",
-      "channel_id": "UCJiz-I7ynJMquAhlg01k4Dg",
-      "duration": 716,
-      "views": 136,
-      "url": "https://www.youtube.com/watch?v=g9_yIv4qmt4",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "SPNQmXEYhrQ",
-      "title": "Mothers Heart | Animated  Story",
-      "channel": "Darlyn Labrador",
-      "channel_id": "UCfSo_a90d6GBcljIcWzyV8w",
-      "duration": 472,
-      "views": 28,
-      "url": "https://www.youtube.com/watch?v=SPNQmXEYhrQ",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "_WlVh7ENdcI",
-      "title": "Learn English With Story 🔥 | Mother’s Yellow Receipt | Level 3 English Graded Reader",
-      "channel": "English Avenue Life Stories",
-      "channel_id": "UCLdb22teNEqDYYmxRAiJ9Ow",
-      "duration": 1753,
-      "views": 279,
-      "url": "https://www.youtube.com/watch?v=_WlVh7ENdcI",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "7nCXYXbYswc",
-      "title": "For 20 Years, No One Noticed Her Sacrifice  A Powerful Family Drama  ANDREW Story",
-      "channel": "Andrew  Story",
-      "channel_id": "UCr0cydBb7kXYkznTppXbI7w",
-      "duration": 535,
-      "views": 4,
-      "url": "https://www.youtube.com/watch?v=7nCXYXbYswc",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "ja3ESL7vaOI",
-      "title": "SAD😭How JAVITS FRIMPONG Was SH0T Deαd In America, When Walking To School – Father Suspects Bսlliꬲs",
-      "channel": "ONE GHANA TV",
-      "channel_id": "UC2jZ6apgKLjAH6pz1wNAopw",
-      "duration": 680,
-      "views": 125107,
-      "url": "https://www.youtube.com/watch?v=ja3ESL7vaOI",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "yCqG0a7wTH4",
-      "title": "\"Indian Government or Indian Air Force? Samir Abrol’s Father Demands Answers\"",
-      "channel": "Sacrifice for INDIA 🇮🇳",
-      "channel_id": "UCb5oK3o4u5184amKbdnQRIg",
-      "duration": 1623,
-      "views": 1856,
-      "url": "https://www.youtube.com/watch?v=yCqG0a7wTH4",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "J5O-6Dzh_ds",
-      "title": "From $1.4B Disney Exit to a $50M AI Bet: Ronnie Screwvala's Playbook | Sonia Shenoy Podcast",
-      "channel": "Sonia Shenoy",
-      "channel_id": "UCM7yoOhnMcfrEZ-5i9m-WFA",
-      "duration": 2721,
-      "views": 55946,
-      "url": "https://www.youtube.com/watch?v=J5O-6Dzh_ds",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "q2RNTZVhy2A",
-      "title": "Toilets for Villagers - A Success Story",
-      "channel": "VideoVolunteers",
-      "channel_id": "UC6Q4keA57cC0kPU8rQQG2CA",
-      "duration": 181,
-      "views": 2080,
-      "url": "https://www.youtube.com/watch?v=q2RNTZVhy2A",
+      "duration": 1898,
+      "views": 615747,
+      "url": "https://www.youtube.com/watch?v=6-vVuK81gdw",
       "license": "creative_commons",
       "query": "village to success story real",
       "via": "yt-dlp-flat",
@@ -761,85 +179,13 @@
       "pre_score": 2.0
     },
     {
-      "id": "YZhf__IBC68",
-      "title": "SUCCESS | Village residents get access to clean drinking water",
-      "channel": "VideoVolunteers",
-      "channel_id": "UC6Q4keA57cC0kPU8rQQG2CA",
-      "duration": 153,
-      "views": 1944,
-      "url": "https://www.youtube.com/watch?v=YZhf__IBC68",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "epV3jEvBWuY",
-      "title": "Water Cup- A success story of Kakaddara village",
-      "channel": "IndiaWater Portal",
-      "channel_id": "UC7qf-qtHpYAf9Tdegsm44EQ",
-      "duration": 659,
-      "views": 77163,
-      "url": "https://www.youtube.com/watch?v=epV3jEvBWuY",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "N3oocuSFYuc",
-      "title": "Village Community Paves Way for Forest Conservation",
-      "channel": "VideoVolunteers",
-      "channel_id": "UC6Q4keA57cC0kPU8rQQG2CA",
-      "duration": 486,
-      "views": 3401,
-      "url": "https://www.youtube.com/watch?v=N3oocuSFYuc",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "9IqO-cI3fHQ",
-      "title": "When a Mother In Law Rewrites Christmas After a Boundary Is Set",
+      "id": "cqpxevyLtp8",
+      "title": "Why the Good Son Can't Choose His Wife Over His Mom (Part 3)",
       "channel": "Mind Your Boundaries Podcast",
       "channel_id": "UCpFOiBujrj00OAxWnCpsX_g",
-      "duration": 1381,
-      "views": 29962,
-      "url": "https://www.youtube.com/watch?v=9IqO-cI3fHQ",
+      "duration": 1169,
+      "views": 16011,
+      "url": "https://www.youtube.com/watch?v=cqpxevyLtp8",
       "license": "creative_commons",
       "query": "emotional family story podcast",
       "via": "yt-dlp-flat",
@@ -857,254 +203,13 @@
       "pre_score": 2.0
     },
     {
-      "id": "IwgfPX1plDI",
-      "title": "The Family Who Tried To Erase The Wife and The Lie That Exposed Everything",
-      "channel": "Mind Your Boundaries Podcast",
-      "channel_id": "UCpFOiBujrj00OAxWnCpsX_g",
-      "duration": 736,
-      "views": 14816,
-      "url": "https://www.youtube.com/watch?v=IwgfPX1plDI",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "sPLlm4bTlac",
-      "title": "Love Is Blind South Africa - Buidling 15 Years of Healthy Love  - Dineo Langa & Solo Ntsizwa",
-      "channel": "Engineer Your Life",
-      "channel_id": "UCxa0saWIRpcyIkFHmbpDoGg",
-      "duration": 3500,
-      "views": 227522,
-      "url": "https://www.youtube.com/watch?v=sPLlm4bTlac",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "jEySVCbxT8Q",
-      "title": "How To Deal With a Toxic Family",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 437,
-      "views": 451586,
-      "url": "https://www.youtube.com/watch?v=jEySVCbxT8Q",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "cGmXb1t-KOQ",
-      "title": "Podcast with the brother of Major Mohit Sharma, AC, SM",
-      "channel": "Sacrifice for INDIA 🇮🇳",
-      "channel_id": "UCb5oK3o4u5184amKbdnQRIg",
-      "duration": 807,
-      "views": 9445,
-      "url": "https://www.youtube.com/watch?v=cGmXb1t-KOQ",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "IuvlTPG55X4",
-      "title": "King Kaka’s Mom Gets Real! | Emotional Moments on Let Him Cook",
-      "channel": "SPM BUZZ TV",
-      "channel_id": "UCeikCJsdGgJq6ktZy5dMbhQ",
-      "duration": 487,
-      "views": 675,
-      "url": "https://www.youtube.com/watch?v=IuvlTPG55X4",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 1.5
-    },
-    {
-      "id": "10TOgL1UL08",
-      "title": "Workshop: Joe & Charlie on Emotional Sobriety (90 Min)",
-      "channel": "Sober Cast: AA Speaker Meetings - 12-Step Recovery",
-      "channel_id": "UCFUpNlUFv965psOGJnpZkhQ",
-      "duration": 5515,
-      "views": 43545,
-      "url": "https://www.youtube.com/watch?v=10TOgL1UL08",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 1.5
-    },
-    {
-      "id": "jnWTJDYXckk",
-      "title": "His Emotionally Immature Parents Refused to Apologize: Here's What We Did Instead",
-      "channel": "Mind Your Boundaries Podcast",
-      "channel_id": "UCpFOiBujrj00OAxWnCpsX_g",
-      "duration": 1873,
-      "views": 18341,
-      "url": "https://www.youtube.com/watch?v=jnWTJDYXckk",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 1.5
-    },
-    {
-      "id": "5pzcRH665Lw",
-      "title": "Dealing With Childhood Trauma & Emotional Neglect",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 354,
-      "views": 312714,
-      "url": "https://www.youtube.com/watch?v=5pzcRH665Lw",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 1.5
-    },
-    {
-      "id": "EM1E_IgHi44",
-      "title": "The Signs, Symptoms and Cures for Emotional Immaturity | Therapy & Theology",
-      "channel": "Proverbs 31 Ministries with Lysa TerKeurst",
-      "channel_id": "UCPWdfu35gM7lPbRYDG_iagg",
-      "duration": 2556,
-      "views": 217486,
-      "url": "https://www.youtube.com/watch?v=EM1E_IgHi44",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 1.5
-    },
-    {
-      "id": "hxCvJJv2vw8",
-      "title": "8 Ways to Become More Emotionally Mature",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 526,
-      "views": 4981777,
-      "url": "https://www.youtube.com/watch?v=hxCvJJv2vw8",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 1.5
-    },
-    {
-      "id": "s4exblgABp8",
-      "title": "Ek Chai Thele se Karodon ka Brand? ☕🚀 | Chai Chaska Success Story | Shree Ram Ji Patidar",
-      "channel": "Avantika Ki Awaaz and 2 more",
-      "channel_id": null,
-      "duration": 1114,
-      "views": 954,
-      "url": "https://www.youtube.com/watch?v=s4exblgABp8",
+      "id": "2HzXRS1fZh8",
+      "title": "Zero to Hero J.K. Rowling | LibLab | Urdu | Hindi | اردو | हिंदी",
+      "channel": "LibLab",
+      "channel_id": "UCeq1g2u_yy9FMwMLQtzhARQ",
+      "duration": 151,
+      "views": 98,
+      "url": "https://www.youtube.com/watch?v=2HzXRS1fZh8",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -1122,13 +227,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "eVsVdf_Qq10",
-      "title": "Diljit Dosanjh Reveals His Journey, Love Life, Money & Bollywood Secrets | ft.@rajshamani #podcast",
-      "channel": "Chit Snap",
-      "channel_id": "UC_W4xLuH6YbEqoPze45l3SA",
-      "duration": 3702,
-      "views": 190684,
-      "url": "https://www.youtube.com/watch?v=eVsVdf_Qq10",
+      "id": "GwW3GipIQS8",
+      "title": "ELON MUSK life Story and Interview [SAD]. Close your eyes and listen this",
+      "channel": "Mask Vala Baba",
+      "channel_id": "UC3uQ8CKzVvM9H2Ph5F0Cpog",
+      "duration": 525,
+      "views": 226,
+      "url": "https://www.youtube.com/watch?v=GwW3GipIQS8",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -1146,13 +251,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "aY5uKw6U59Y",
-      "title": "Never Giving Up: Inspiring Interview with UGC NET Topper Rohit, Who Turned Failure into Success!",
-      "channel": "Arpita Karwa",
-      "channel_id": "UCsXefJqPuz5OuDtdCuWRJ0Q",
-      "duration": 1402,
-      "views": 4277,
-      "url": "https://www.youtube.com/watch?v=aY5uKw6U59Y",
+      "id": "MEuy3lRKngM",
+      "title": "Best Motivational and Inspirational Video in Hindi |  Motivational Video for Success in Life !",
+      "channel": "Manav Bhinde ",
+      "channel_id": "UCG9H9TSlZbRTe7vScF8um5g",
+      "duration": 337,
+      "views": 32,
+      "url": "https://www.youtube.com/watch?v=MEuy3lRKngM",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -1170,13 +275,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "CCwl9psM55Y",
-      "title": "Auditions to National Award: Vikrant Massey On Career-Defining Choices | Wear Your Story EP. 02",
-      "channel": "Titan Watches",
-      "channel_id": "UC1XGehemXHIZkkbup3EtCAA",
-      "duration": 923,
-      "views": 6186250,
-      "url": "https://www.youtube.com/watch?v=CCwl9psM55Y",
+      "id": "YxVy_CiqwYM",
+      "title": "Motivation Video Hindi | Motivation story in hindi | Life Changing Motivation By Manav Bhinde",
+      "channel": "Manav Bhinde ",
+      "channel_id": "UCG9H9TSlZbRTe7vScF8um5g",
+      "duration": 351,
+      "views": 32,
+      "url": "https://www.youtube.com/watch?v=YxVy_CiqwYM",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -1194,13 +299,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "tMI1fw0dzHM",
-      "title": "UPSC Topper Sukhraj AIR 404 Reveals Powerful Mock Interview Strategy",
-      "channel": "PLUTUS IAS",
-      "channel_id": "UCpYZAdWAvgtQKHqQjzqdYqw",
-      "duration": 1897,
-      "views": 623,
-      "url": "https://www.youtube.com/watch?v=tMI1fw0dzHM",
+      "id": "V1oCHP0BiY8",
+      "title": "Steve Jobs Biography In Hindi | Success Story Of Apple | Inspirational | Universal Peace Of Mind",
+      "channel": "UNIVERSAL PEACE OF MIND",
+      "channel_id": "UCU_VRTV3uvuZdTo_xJGadVQ",
+      "duration": 521,
+      "views": 165,
+      "url": "https://www.youtube.com/watch?v=V1oCHP0BiY8",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -1218,13 +323,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "K24d_HTTdak",
-      "title": "PM Modi's school life: A story you didn't know!",
+      "id": "tRU1H4NLaek",
+      "title": "PM Modi's secret to managing anxiety revealed!",
       "channel": "Narendra Modi",
       "channel_id": "UC1NF71EwP41VdjAU1iXdLkw",
-      "duration": 710,
-      "views": 129257,
-      "url": "https://www.youtube.com/watch?v=K24d_HTTdak",
+      "duration": 507,
+      "views": 895479,
+      "url": "https://www.youtube.com/watch?v=tRU1H4NLaek",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -1242,13 +347,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "vHJSRCkmXk4",
-      "title": "Sameer Ka Safarnama ft. Anand-Milind Episode 3 | Part 1 | Three Legends One Journey",
-      "channel": "Samarya Creation and Sameer Anjaan",
-      "channel_id": null,
-      "duration": 1862,
-      "views": 50856,
-      "url": "https://www.youtube.com/watch?v=vHJSRCkmXk4",
+      "id": "suATPK45sjk",
+      "title": "How to Become a Great Software Developer — Best Advice from Top-Notch Engineers",
+      "channel": "EngX Space",
+      "channel_id": "UCbaLxxQDqvAB8GWiW9TaM4w",
+      "duration": 671,
+      "views": 800611,
+      "url": "https://www.youtube.com/watch?v=suATPK45sjk",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -1266,85 +371,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "xIeOGoJC2ec",
-      "title": "Abhijeet Bhattacharya’s First Meeting With Pancham Da | Sameer Anjaan | Sameer Ka Safarnama",
-      "channel": "Samarya Creation and Sameer Anjaan",
-      "channel_id": null,
-      "duration": 915,
-      "views": 431133,
-      "url": "https://www.youtube.com/watch?v=xIeOGoJC2ec",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "EG95FOkkKxg",
-      "title": "ACCA Success Stories | Interview with Devika Krishnan | Scope of ACCA | Why Choose ACCA",
-      "channel": "FinTram Global",
-      "channel_id": "UCbT_WvAfPyW5Jw2gBSD20mA",
-      "duration": 2037,
-      "views": 689,
-      "url": "https://www.youtube.com/watch?v=EG95FOkkKxg",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "lK6M7bwlgyw",
-      "title": "Sameer's Journey ft. Anand-Milind Episode 3 | Part 2 | The Making of Classics |",
-      "channel": "Samarya Creation and Sameer Anjaan",
-      "channel_id": null,
-      "duration": 2144,
-      "views": 21001,
-      "url": "https://www.youtube.com/watch?v=lK6M7bwlgyw",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "tDcvvHeKyuw",
-      "title": "10 Signs Your Parents are Making You Depressed",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 268,
-      "views": 5824764,
-      "url": "https://www.youtube.com/watch?v=tDcvvHeKyuw",
+      "id": "kyUPawtA1aw",
+      "title": "After 21 Years of Silence, He Knocked on Their Door—But Nobody Was Ready for Him (THE DEPTH OF LOVE)",
+      "channel": "Lily's English Family",
+      "channel_id": "UCSRzAP4_rZFKjSz9wNjsP2w",
+      "duration": 1116,
+      "views": 132725,
+      "url": "https://www.youtube.com/watch?v=kyUPawtA1aw",
       "license": "creative_commons",
       "query": "mother sacrifice story emotional",
       "via": "yt-dlp-flat",
@@ -1362,15 +395,15 @@
       "pre_score": 0.0
     },
     {
-      "id": "9S9O2T1B6xE",
-      "title": "CANCER HAS WON IT'S GAME OVER",
-      "channel": "PeeWeeToms",
-      "channel_id": "UCyQQSat03WkS3NHk3PpjEnA",
-      "duration": 550,
-      "views": 17807019,
-      "url": "https://www.youtube.com/watch?v=9S9O2T1B6xE",
+      "id": "McjAKlV-o38",
+      "title": "If You Don't Have A Strong Heart, Don't Watch This INTERESTING True Life Story Alone- African Movies",
+      "channel": "AFRICAN HERITAGE TV",
+      "channel_id": "UCb1sUt5_7Cuwhf-u0iaupZA",
+      "duration": 8797,
+      "views": 87068,
+      "url": "https://www.youtube.com/watch?v=McjAKlV-o38",
       "license": "creative_commons",
-      "query": "father last words emotional interview",
+      "query": "mother sacrifice story emotional",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -1380,19 +413,20 @@
         "tier_reason": "Creative Commons BY",
         "reasons": [],
         "flags": [
+          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
           "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
         ]
       },
       "pre_score": 0.0
     },
     {
-      "id": "PwBfR9rfMMA",
-      "title": "🔥Did Sebastian Rogers' Parents Commit A Crime?🔥",
+      "id": "JAcDMsxsejo",
+      "title": "💥 Summer Wells Missing: Don Wells Interview & Candus Bly Body Language Analysis",
       "channel": "The Behavior Panel",
       "channel_id": "UCx_8ri2rYergbu_06VNSPlw",
-      "duration": 6280,
-      "views": 443043,
-      "url": "https://www.youtube.com/watch?v=PwBfR9rfMMA",
+      "duration": 4750,
+      "views": 583464,
+      "url": "https://www.youtube.com/watch?v=JAcDMsxsejo",
       "license": "creative_commons",
       "query": "father last words emotional interview",
       "via": "yt-dlp-flat",
@@ -1410,13 +444,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "m5qAkVN7BP0",
-      "title": "\"I learned to be a dad from not having one\" || SpeakReel Taion || Los Angeles",
-      "channel": "Speak Reel",
-      "channel_id": "UCQ5JHUUK1Yyx8yRIiBjfYxw",
-      "duration": 253,
-      "views": 215,
-      "url": "https://www.youtube.com/watch?v=m5qAkVN7BP0",
+      "id": "YDPUuS3S1rQ",
+      "title": "💥The McCann's GUILTY or INNOCENT? Body Language Reveals",
+      "channel": "The Behavior Panel",
+      "channel_id": "UCx_8ri2rYergbu_06VNSPlw",
+      "duration": 3271,
+      "views": 1204789,
+      "url": "https://www.youtube.com/watch?v=YDPUuS3S1rQ",
       "license": "creative_commons",
       "query": "father last words emotional interview",
       "via": "yt-dlp-flat",
@@ -1434,614 +468,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "pn2a7tHsfa0",
-      "title": "8 Signs of An Abusive Parent",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 285,
-      "views": 1047291,
-      "url": "https://www.youtube.com/watch?v=pn2a7tHsfa0",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "a2R45LuUB_0",
-      "title": "6 Signs Someone is Suicidal, Not Just Depressed",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 304,
-      "views": 1507389,
-      "url": "https://www.youtube.com/watch?v=a2R45LuUB_0",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "gKjebv-LyKo",
-      "title": "Michael Jackson's Siblings Reveal What Really Happened To Him Growing Up | the detail.",
-      "channel": "the detail.",
-      "channel_id": "UCmm6-VuugeKmgHmuneX1FGw",
-      "duration": 1433,
-      "views": 2356818,
-      "url": "https://www.youtube.com/watch?v=gKjebv-LyKo",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "xOkTFTyHPhA",
-      "title": "His emotions & the role of women in his life | Interview by Anupriya Pandey Ft. Ismaeel Ahmad",
-      "channel": "Inkfeathers",
-      "channel_id": "UC7pYZPE7q9su3OwMiufXKag",
-      "duration": 1472,
-      "views": 78,
-      "url": "https://www.youtube.com/watch?v=xOkTFTyHPhA",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "ty1ugxv4-R8",
-      "title": "Successful Story of sunil  tops APPSC Group 1",
-      "channel": "ETV Andhra Pradesh",
-      "channel_id": "UCJi8M0hRKjz8SLPvJKEVTOg",
-      "duration": 308,
-      "views": 225705,
-      "url": "https://www.youtube.com/watch?v=ty1ugxv4-R8",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "ExJZAegsOis",
-      "title": "Job Interview *",
-      "channel": "Project IDEA",
-      "channel_id": "UCowKxNEPsu1PJbiUfd48oZQ",
-      "duration": 135,
-      "views": 483415,
-      "url": "https://www.youtube.com/watch?v=ExJZAegsOis",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "wJF6Ex0XPsw",
-      "title": "What Poor People Don't Know | 5 Easy Steps to Become Rich | Legends Of Nation with Pushkar Raj Th...",
-      "channel": "Mettas Club Dr. Amit Maheshwari",
-      "channel_id": "UC6nCMhA2hqyw6Xa3RYkVoaA",
-      "duration": 1902,
-      "views": 199103,
-      "url": "https://www.youtube.com/watch?v=wJF6Ex0XPsw",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "OIaUlNlVa-s",
-      "title": "WATCH: Interaction at Columbia University | New York, USA",
-      "channel": "Rahul Gandhi and Indian National Congress",
-      "channel_id": null,
-      "duration": 5250,
-      "views": 474791,
-      "url": "https://www.youtube.com/watch?v=OIaUlNlVa-s",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "JKlT1-Pvmyg",
-      "title": "Success: A Women's Self-Help Group Gets Justice",
-      "channel": "VideoVolunteers",
-      "channel_id": "UC6Q4keA57cC0kPU8rQQG2CA",
-      "duration": 201,
-      "views": 662,
-      "url": "https://www.youtube.com/watch?v=JKlT1-Pvmyg",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "XOOenq6SKEw",
-      "title": "How A Security Guard Left The UK To Build 200 Homes In Uganda",
-      "channel": "WODE MAYA",
-      "channel_id": "UClwrpH_Np9zk8uMwnMwu8Nw",
-      "duration": 1611,
-      "views": 774139,
-      "url": "https://www.youtube.com/watch?v=XOOenq6SKEw",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "Ongx7tSYo9I",
-      "title": "From Small-Town Roots to Big Brand Success: Riks Journey",
-      "channel": "Initial Step",
-      "channel_id": "UCsEuXOPmrHvRxwmWkNQqAmA",
-      "duration": 3179,
-      "views": 15,
-      "url": "https://www.youtube.com/watch?v=Ongx7tSYo9I",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "LVyx-84AUBs",
-      "title": "Success story of Madhya Pradesh farmer",
-      "channel": "ETV Andhra Pradesh",
-      "channel_id": "UCJi8M0hRKjz8SLPvJKEVTOg",
-      "duration": 178,
-      "views": 1252,
-      "url": "https://www.youtube.com/watch?v=LVyx-84AUBs",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "d9Znsr7HoZM",
-      "title": "Change is possible: A Rural woman Leader share her secrets to success / PudhuvaiPenn Awards",
-      "channel": "Kiran Bedi",
-      "channel_id": "UCStOJC8F-Zn_oxeMi2lfQog",
-      "duration": 276,
-      "views": 1684,
-      "url": "https://www.youtube.com/watch?v=d9Znsr7HoZM",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "PBazeJ9SvXk",
-      "title": "Mateete Micro Finance: A Success Story in Central Uganda",
-      "channel": "DW Akademie Africa",
-      "channel_id": "UCnG7w7Ll3bJiwz7a_IXkLnQ",
-      "duration": 171,
-      "views": 2887,
-      "url": "https://www.youtube.com/watch?v=PBazeJ9SvXk",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "v1XQCLcRgbE",
-      "title": "What Successful Artists Know That You Don't",
-      "channel": "Philip Davidson",
-      "channel_id": "UCOSMr0XWjguh0Uwd8CatpEg",
-      "duration": 507,
-      "views": 305921,
-      "url": "https://www.youtube.com/watch?v=v1XQCLcRgbE",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "MxKnebL2qdk",
-      "title": "Auto driver billionaire drama series #tranding #trending #trend #viral #viralvideo #youtubeshorts ",
-      "channel": "official drama series & cortoon ",
-      "channel_id": "UCj-gE8XvjKDRzoXeJP69J0A",
-      "duration": 6110,
-      "views": 27302,
-      "url": "https://www.youtube.com/watch?v=MxKnebL2qdk",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "0ePr-zcIwmc",
-      "title": "Mann Ki Baat Marathi Edition - in PM Modi’s voice | 127th Episode | AI Generated",
-      "channel": "Narendra Modi",
-      "channel_id": "UC1NF71EwP41VdjAU1iXdLkw",
-      "duration": 1856,
-      "views": 8347,
-      "url": "https://www.youtube.com/watch?v=0ePr-zcIwmc",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "Y6pFJe1-5nQ",
-      "title": "Auto-Rickshaw Driver Tunguru Bhola Opens Up About His Rumoured Affair With Barsha Bhola",
-      "channel": "Argus News",
-      "channel_id": "UCwBK7Cdk0wq8rCjxcvaoHzg",
-      "duration": 390,
-      "views": 2533151,
-      "url": "https://www.youtube.com/watch?v=Y6pFJe1-5nQ",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "DuJDB8UUgWU",
-      "title": "Shinchan & Franklin OPENED a KTM & Kawasaki Ninja BIKE SHOWROOM! 🏍️🔥| GTA 5 Malayalam",
-      "channel": "Dude Sir Gaming FMb",
-      "channel_id": "UCSc8HML-hZWH7w_lpcdCR-w",
-      "duration": 1106,
-      "views": 41285,
-      "url": "https://www.youtube.com/watch?v=DuJDB8UUgWU",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "tX6z1RMm86M",
-      "title": "From Broken to Beloved: My Journey Through Foster Care w/Amy Main | E255 Lila Rose Show",
-      "channel": "Lila Rose",
-      "channel_id": "UCaJiHWcjkaZRpwP_PEXCT5Q",
-      "duration": 6601,
-      "views": 52398,
-      "url": "https://www.youtube.com/watch?v=tX6z1RMm86M",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "5fD7KlY3S5A",
-      "title": "My Polygamous Gay Pastor Husband Is 20 Years Older - Lesego",
-      "channel": "Engineer Your Life",
-      "channel_id": "UCxa0saWIRpcyIkFHmbpDoGg",
-      "duration": 3316,
-      "views": 224807,
-      "url": "https://www.youtube.com/watch?v=5fD7KlY3S5A",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "9kaxiQ_SOqk",
-      "title": "Staying Silent Makes You Part of the Problem… But Speaking Up Cost Her Everything",
-      "channel": "A Toast To Life Podcast",
-      "channel_id": "UC7kzsKvgqNxr4m704L3k1-g",
-      "duration": 2513,
-      "views": 9298,
-      "url": "https://www.youtube.com/watch?v=9kaxiQ_SOqk",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "XHIvAmpewl8",
-      "title": "She's Silently Resenting Him and He Has No Idea (Part 1)",
-      "channel": "Mind Your Boundaries Podcast",
-      "channel_id": "UCpFOiBujrj00OAxWnCpsX_g",
-      "duration": 909,
-      "views": 17093,
-      "url": "https://www.youtube.com/watch?v=XHIvAmpewl8",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "B3joRQhiQa0",
-      "title": "It’s Never Too Late to Rewrite Your Story: From Childhood Trauma to 42 Years of Recovery",
-      "channel": "Miss-U-Gram",
-      "channel_id": "UCC9zBohhW90oNZqUoT8xZMA",
-      "duration": 2746,
-      "views": 17,
-      "url": "https://www.youtube.com/watch?v=B3joRQhiQa0",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "TSDSNEzXeHQ",
-      "title": "Getting Pregnant Young & Dealing With Grief w/ Mo Aisha | EPISODE 9",
-      "channel": "Two Peas In A Pod",
-      "channel_id": "UC8mzAHGc6_oc-NMMjAhgzyQ",
-      "duration": 6645,
-      "views": 81530,
-      "url": "https://www.youtube.com/watch?v=TSDSNEzXeHQ",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "set1w_YI6qw",
-      "title": "What Abuse Does To Your Brain",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 363,
-      "views": 1146648,
-      "url": "https://www.youtube.com/watch?v=set1w_YI6qw",
+      "id": "6hZtAh_o3SY",
+      "title": "Difficult vs. Destructive Relationships | Therapy & Theology",
+      "channel": "Proverbs 31 Ministries with Lysa TerKeurst",
+      "channel_id": "UCPWdfu35gM7lPbRYDG_iagg",
+      "duration": 2227,
+      "views": 367722,
+      "url": "https://www.youtube.com/watch?v=6hZtAh_o3SY",
       "license": "creative_commons",
       "query": "emotional family story podcast",
       "via": "yt-dlp-flat",
@@ -2061,39 +494,13 @@
   ],
   "rejected": [
     {
-      "id": "J8ZAtlnZd9s",
-      "title": "A Mother's Embrace ❤️ | An Emotional Mother & Son Story  Heart Touching 2D Animation#youtube #shorts",
-      "channel": "Phantom Flux Animated creations",
-      "channel_id": "UCBNlYz2a5-mG6UpP-HDLizw",
-      "duration": 211,
-      "views": 53,
-      "url": "https://www.youtube.com/watch?v=J8ZAtlnZd9s",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "X",
-      "tier_reason": "blocked owner: ANI",
-      "rights": {
-        "ok": false,
-        "tier": "X",
-        "tier_reason": "blocked owner: ANI",
-        "reasons": [
-          "blocked owner: ANI"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 5.5
-    },
-    {
-      "id": "9-wfy448nHQ",
-      "title": "04-(Short Story) Live A Life Of Sacrifice.",
-      "channel": "GRD LIVE",
-      "channel_id": "UCQeTonfALMXNV7w0lq3gSpA",
-      "duration": 74,
-      "views": 42,
-      "url": "https://www.youtube.com/watch?v=9-wfy448nHQ",
+      "id": "8sw86uTPc90",
+      "title": "LEAVE EVERYTHING YOU ARE DOING AND WATCH THIS EMOTIONAL STORY OF THIS POOR ORPHAN GIRL",
+      "channel": "AFRICAN HERITAGE TV",
+      "channel_id": "UCb1sUt5_7Cuwhf-u0iaupZA",
+      "duration": 7410,
+      "views": 4004568,
+      "url": "https://www.youtube.com/watch?v=8sw86uTPc90",
       "license": "creative_commons",
       "query": "mother sacrifice story emotional",
       "via": "yt-dlp-flat",
@@ -2104,612 +511,14 @@
         "tier": "B",
         "tier_reason": "Creative Commons BY",
         "reasons": [
-          "too short (74s)"
+          "possible minor on screen ('orphan')"
         ],
         "flags": [
+          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
           "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
         ]
       },
-      "pre_score": 0.0
-    },
-    {
-      "id": "fuVuPDMy4Gc",
-      "title": "The Heartwarming Impact My Son Made on Me | Emotional Roller Coaster Story",
-      "channel": "Farewell, Mr. Nice Guy",
-      "channel_id": "UCSLQEB456YuegSxhDFhNEjw",
-      "duration": 77,
-      "views": 28,
-      "url": "https://www.youtube.com/watch?v=fuVuPDMy4Gc",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (77s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 3.5
-    },
-    {
-      "id": "2qTkHKYgz2I",
-      "title": "Living For Children | Emotional Parent Sacrifice Song | Heartfelt Family Love Ballad 2026",
-      "channel": "Sok Martin",
-      "channel_id": "UCchmohkyL1kG58cvgNA5M1A",
-      "duration": 3957,
-      "views": 90,
-      "url": "https://www.youtube.com/watch?v=2qTkHKYgz2I",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "X",
-      "tier_reason": "blocked title term: song",
-      "rights": {
-        "ok": false,
-        "tier": "X",
-        "tier_reason": "blocked title term: song",
-        "reasons": [
-          "blocked title term: song",
-          "possible minor on screen ('children')"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 5.5
-    },
-    {
-      "id": "erPfK0QIWBg",
-      "title": "A powerful Message for mother's love",
-      "channel": "short video channel",
-      "channel_id": "UCs8DwBoJmk88X9ktfeMY5aQ",
-      "duration": 17,
-      "views": 36,
-      "url": "https://www.youtube.com/watch?v=erPfK0QIWBg",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (17s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "4c2grKhiKEw",
-      "title": "How to Relieve the Stress of Caring for an Aging Parent: Amy O'Rourke at TEDxOrlando",
-      "channel": "TEDx Talks",
-      "channel_id": "UCsT0YIqwnpJCM-mx7-gSA4Q",
-      "duration": 871,
-      "views": 491377,
-      "url": "https://www.youtube.com/watch?v=4c2grKhiKEw",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "X",
-      "tier_reason": "blocked owner: TEDx Talks",
-      "rights": {
-        "ok": false,
-        "tier": "X",
-        "tier_reason": "blocked owner: TEDx Talks",
-        "reasons": [
-          "blocked owner: TEDx Talks"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "K7z-ozPEyjY",
-      "title": "Death is inevitable and there’s no use worrying about when it will arrive: PM Modi",
-      "channel": "Narendra Modi",
-      "channel_id": "UC1NF71EwP41VdjAU1iXdLkw",
-      "duration": 90,
-      "views": 75395,
-      "url": "https://www.youtube.com/watch?v=K7z-ozPEyjY",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (90s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.5
-    },
-    {
-      "id": "fVQ31ZFb28c",
-      "title": "Michael Jackson's Father HITS Back At Child Abuse Claims & Tells His Side!! | the detail.",
-      "channel": "the detail.",
-      "channel_id": "UCmm6-VuugeKmgHmuneX1FGw",
-      "duration": 1125,
-      "views": 103787,
-      "url": "https://www.youtube.com/watch?v=fVQ31ZFb28c",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "possible minor on screen ('child')"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "GolfZQk5dhc",
-      "title": "Tommy Robinson Sends a CHILLING Message to His Children!",
-      "channel": "Urban Lens",
-      "channel_id": "UC-ASj5IotBz5Vlpq26MxKxA",
-      "duration": 556,
-      "views": 4606,
-      "url": "https://www.youtube.com/watch?v=GolfZQk5dhc",
-      "license": "creative_commons",
-      "query": "father last words emotional interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "possible minor on screen ('children')"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "JqEhJood_eI",
-      "title": "Poornima from Hubli shares her incredible experience and learnings from Unnati Skill Centre.",
-      "channel": "UNNATI Skill Center I NGO I Bangalore I India",
-      "channel_id": "UCgAtVcscTpqC4f9Z8BRgIgw",
-      "duration": 45,
-      "views": 7214,
-      "url": "https://www.youtube.com/watch?v=JqEhJood_eI",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (45s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "GKUMq9j8nqA",
-      "title": "Inequalities 2013: Jere Behrman on Intergenerational Associations, Inequality and Poverty",
-      "channel": "Young Lives",
-      "channel_id": "UCsZkpcrrolOvnzNG2X3lIjg",
-      "duration": 105,
-      "views": 431,
-      "url": "https://www.youtube.com/watch?v=GKUMq9j8nqA",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (105s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "TwdQShLF7yQ",
-      "title": "Spatial inequality and child welfare in South Africa - an interview with Murray Leibbrandt 2/4",
-      "channel": "UNU-WIDER",
-      "channel_id": "UCSYvZEhPjU62PKTqQtQvRGg",
-      "duration": 421,
-      "views": 470,
-      "url": "https://www.youtube.com/watch?v=TwdQShLF7yQ",
-      "license": "creative_commons",
-      "query": "from poverty to success india interview",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "possible minor on screen ('child')"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "uKcGJ1FMfe8",
-      "title": "𝐒𝐮𝐜𝐜𝐞𝐬𝐬 𝐒𝐭𝐨𝐫𝐲|𝐌𝐮𝐡𝐚𝐦𝐦𝐚𝐝 𝐌𝐮𝐳𝐚𝐦𝐢𝐥 𝐈𝐪𝐛𝐚𝐥 𝐈𝐧𝐝𝐮𝐬𝐭𝐫𝐢𝐚𝐥 𝐄𝐥𝐞𝐜𝐭𝐫𝐢𝐜𝐢𝐚𝐧|𝐒𝐙𝐀𝐁𝐈𝐒𝐓 𝐙𝐀𝐁𝐓𝐞𝐜𝐡  𝐆𝐏𝐈 𝐀𝐳𝐚𝐦 𝐓𝐨𝐰𝐧 𝐊𝐚𝐫𝐚𝐜𝐡𝐢",
-      "channel": "SZABIST ZABTech - iTVE",
-      "channel_id": "UCu-Bk4etDtJWfsDDFZBk3nA",
-      "duration": 50,
-      "views": 40,
-      "url": "https://www.youtube.com/watch?v=uKcGJ1FMfe8",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (50s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "Ins4fj5CITs",
-      "title": "Mumbai Rickshaw Driver on Marathi : ऐ भैय्या... मराठी माणूसच हिंदीत बोलतो",
-      "channel": "ABP MAJHA",
-      "channel_id": "UCH7nv1A9xIrAifZJNvt7cgA",
-      "duration": 31,
-      "views": 778056,
-      "url": "https://www.youtube.com/watch?v=Ins4fj5CITs",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (31s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "Hd86CqCyDnU",
-      "title": "Auto Driver On Marathi मी मराठीत बोलतो प्रवासी हिंदीत बोलतात",
-      "channel": "ABP MAJHA",
-      "channel_id": "UCH7nv1A9xIrAifZJNvt7cgA",
-      "duration": 17,
-      "views": 885873,
-      "url": "https://www.youtube.com/watch?v=Hd86CqCyDnU",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (17s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "UH0Hn-8o-Nw",
-      "title": "Bajaj Auto Rickshaw LPG Gas kit #viralshorts #viral #short #shortvideo #bajaj",
-      "channel": "Auto Rickshaw Gyan ",
-      "channel_id": "UC-c7ULGnjN35T-n3CZBTeeQ",
-      "duration": 10,
-      "views": 252720,
-      "url": "https://www.youtube.com/watch?v=UH0Hn-8o-Nw",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (10s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "-wizoYXTpyM",
-      "title": "Auto Driver On Marathi : क्लासेस केलेल्या रिक्षाचालकांना किती मराठी येतं?",
-      "channel": "ABP MAJHA",
-      "channel_id": "UCH7nv1A9xIrAifZJNvt7cgA",
-      "duration": 50,
-      "views": 29464,
-      "url": "https://www.youtube.com/watch?v=-wizoYXTpyM",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (50s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "n77RvllGG2g",
-      "title": "Mumbai Rickshaw Driver on Marathi : मराठीमध्ये उत्तर देणार,RTO ची परीक्षा पास होणार  03",
-      "channel": "ABP MAJHA",
-      "channel_id": "UCH7nv1A9xIrAifZJNvt7cgA",
-      "duration": 23,
-      "views": 132178,
-      "url": "https://www.youtube.com/watch?v=n77RvllGG2g",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (23s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "10ahyZ24hwQ",
-      "title": "Mumbai Rickshaw Driver on Marathi : मराठीत नाही बोलायचं मला...",
-      "channel": "ABP MAJHA",
-      "channel_id": "UCH7nv1A9xIrAifZJNvt7cgA",
-      "duration": 10,
-      "views": 120324,
-      "url": "https://www.youtube.com/watch?v=10ahyZ24hwQ",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (10s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "EldOUCf--hI",
-      "title": "530HP SUV with an M5 engine! 🤯",
-      "channel": "The Drivers Hub",
-      "channel_id": "UCD-tDqFDvhe-J-tusenjSdg",
-      "duration": 63,
-      "views": 89859,
-      "url": "https://www.youtube.com/watch?v=EldOUCf--hI",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (63s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "aoXOEJxLp5M",
-      "title": "Mumbai Rickshaw Driver on Marathi : ऐ भैय्या... मराठी माणूसच हिंदीत बोलतो",
-      "channel": "ABP MAJHA",
-      "channel_id": "UCH7nv1A9xIrAifZJNvt7cgA",
-      "duration": 51,
-      "views": 41304,
-      "url": "https://www.youtube.com/watch?v=aoXOEJxLp5M",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (51s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "tqwnMoz7dqI",
-      "title": "Dangerous Accident Due to Over Speeding #viral #shorts #accident",
-      "channel": "Punjab Safe Cities Authority",
-      "channel_id": "UCXMs_xlPup3-zKwKlt7Ve8g",
-      "duration": 7,
-      "views": 1964514,
-      "url": "https://www.youtube.com/watch?v=tqwnMoz7dqI",
-      "license": "creative_commons",
-      "query": "rickshaw driver son success story",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (7s)"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "PacZ_mJ-moI",
-      "title": "Launch Family Podcast Ep: 03 | Christine Volden helping kids to regulate emotions and manage stress",
-      "channel": "Launch Family",
-      "channel_id": "UCBw9IGFrooNXS-nv7D9hHFg",
-      "duration": 1895,
-      "views": 58,
-      "url": "https://www.youtube.com/watch?v=PacZ_mJ-moI",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "possible minor on screen ('kids')"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "WQVww5o4uKY",
-      "title": "AWMD.life Podcast Episode 3 | Big Emotions in Kids: Understanding, Honoring & Regulating",
-      "channel": "Ancient Ways Modern Days",
-      "channel_id": "UCiH4ov97hv65A5MwWaDC3RA",
-      "duration": 1844,
-      "views": 21,
-      "url": "https://www.youtube.com/watch?v=WQVww5o4uKY",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "possible minor on screen ('kids')"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "Jl8sFrsR_cc",
-      "title": "How To Enjoy Your Children (And Everyone Else In Your Life) w/Dr Suzanne Baars | E261 Lila Rose Show",
-      "channel": "Lila Rose",
-      "channel_id": "UCaJiHWcjkaZRpwP_PEXCT5Q",
-      "duration": 6511,
-      "views": 69998,
-      "url": "https://www.youtube.com/watch?v=Jl8sFrsR_cc",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "possible minor on screen ('children')"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
+      "pre_score": 1.5
     }
   ]
 }
