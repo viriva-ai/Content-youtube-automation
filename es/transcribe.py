@@ -57,7 +57,7 @@ def transcribe(audio_path, model_size=None, pick=None):
         w = pick(native) if pick else None
         if w:
             off = max(0.0, w[0] - 2.0); a = int(off * 16000); b = min(len(audio), int((w[1] + 2.0) * 16000))
-        tsegs, _ = m.transcribe(audio[a:b], task="translate", vad_filter=True, condition_on_previous_text=False, temperature=0.0)
+        tsegs, _ = m.transcribe(audio[a:b], task="translate", language=info.language, vad_filter=True, condition_on_previous_text=False, temperature=0.0)
         en = [{**s, "start": s["start"] + off, "end": s["end"] + off} for s in _segs(tsegs, (b - a) / 16000, "translate")]
     return {"language": info.language, "native": native, "en": en}
 

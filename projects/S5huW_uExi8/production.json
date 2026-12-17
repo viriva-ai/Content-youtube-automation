@@ -1,7 +1,6 @@
 {
   "thumb_face": true,
-  "updated": "2026-12-17T22:52:42+05:30",
-  "busy": 1654934,
+  "updated": "2026-12-17T23:07:49+05:30",
   "rights_full_ok": true,
   "rights_checked_at": "2026-12-17T22:46:40+05:30",
   "rights_flags": [
@@ -12,7 +11,5 @@
   "source_language": "hi",
   "source": "window",
   "src_offset_s": 272.7,
-  "status": "failed",
-  "stage": "creative",
-  "reason": "broken English dub lines (3/8): All these questionsんで. | ? | Today�� I go to my village to teach 3 buses outside."
+  "busy": 1667722
 }

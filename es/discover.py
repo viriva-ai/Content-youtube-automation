@@ -99,6 +99,10 @@ def flat_run(today=None, runner=subprocess.run):
                 drop[k] = drop.get(k, 0) + 1
             else:
                 keep.append(c)
+    # Indian-language titles first (main path: non-English Indian speech dubbed into English), then emotion score
+    for c in keep:
+        c["indic_title"] = bool(re.search(r"[\u0900-\u0DFF]", c.get("title") or ""))
+    keep.sort(key=lambda c: (not c["indic_title"], -c.get("pre_score", 0)))
     write_json(ROOT / "data" / "candidates" / f"flat-{today}.json",
                {"date": today, "via": "yt-dlp-flat (GitHub Actions)", "queries": len(per_q), "results_per_query": per_q,
                 "title_screen_rejects": drop, "ids": [c["id"] for c in keep], "candidates": keep})

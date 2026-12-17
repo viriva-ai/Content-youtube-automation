@@ -8,6 +8,8 @@ Channel: **Felt Stories @feltstories4u** (UCe-7PBcPtGx4Z6v1Jq-qD7w). Isolated fr
 | Where | What | Command / file |
 |---|---|---|
 | GitHub Actions `discover.yml`, 05:30 IST | broad CC search pages for ALL queries (yt-dlp, no key, no downloads) + title screen -> `data/candidates/flat-<date>.json` | `python -m es discover --flat` |
+| (GitHub search conditions) | CC filter on every search; all queries (niche.yaml queries + pipeline.yaml queries/extra_queries/indic_queries); blocked owners, channel types and title terms (sources.yaml); min duration; off-niche words incl. news/politics/protest, motivational talks, generic podcasts/interviews without a personal story, natak/drama/skits, horror, fiction narration; Indian-language titles sorted first. Licence per video, HD, minors, re-upload and language are checked on the box (need the API / audio) | es/discover.flat_run |
+| Box discovery extras | trusted CC community channels (`discovery.trusted_channels`, e.g. CCA - ChalChitra Abhiyaan) listed via API, + API enrichment of GitHub ids | es/discover.run |
 | GitHub Actions `ci.yml` | unit tests on every push | `pytest` |
 | GitHub Actions `analytics.yml` | public stats (needs repo secret YOUTUBE_API_KEY, not set) | `python -m es analytics` |
 | GitHub `upload.yml` | **disabled** (needs UPLOAD_ENABLED var + YT secrets; never enable: no YouTube login on GitHub) | - |
