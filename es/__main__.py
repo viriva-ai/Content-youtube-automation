@@ -44,12 +44,24 @@ elif a.cmd == "prepare":
     P = pathlib.Path(a.project); cfg = read_json(P / "config.json")
     src = (P / cfg["src"]).resolve()
     rules = load_yaml("sources.yaml").get("rights", {})
+    bad = []
     for sg in cfg["segs"]:
         if sg[2] is None:
             sg[2:5] = frames.auto_crop(src, sg[0], sg[1])
+            cfg["crop_auto"] = True  # auto crop can frame the wrong person (e.g. the interviewer): a human confirms
         rep = frames.analyze(src, sg[0], sg[1], rules=rules, crop=sg[2:5])
         print("frames", sg[:2], json.dumps(rep))
+        if not rep.get("ok", True):
+            bad.append(f"{sg[0]}-{sg[1]} s: " + "; ".join(rep.get("reasons", [])))
+    cfg["frames_auto"] = {"ok": not bad, "problems": bad}
     write_json(P / "config.json", cfg); print("crop boxes:", [s[2:5] for s in cfg["segs"]])
+    if bad:
+        import os
+        msg = "frame check failed (burned-in text / tiny faces / no face in crop): " + " | ".join(bad)
+        if os.environ.get("PREVIEW"):
+            print("WARNING (preview render only):", msg)
+        else:
+            raise SystemExit(msg + ". Fix the crop in config.json or reject the source.")
 elif a.cmd == "tts":
     from . import render; render.tts(a.project)
 elif a.cmd in ("plan-inserts", "check-inserts"):
