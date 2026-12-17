@@ -1,0 +1,14 @@
+{
+  "id": "wrwTWFwWH-w",
+  "url": "https://www.youtube.com/watch?v=wrwTWFwWH-w",
+  "project": "projects/video_3",
+  "approved": true,
+  "license_verified": true,
+  "reviewer": "E2E RENDER TEST ONLY - not a real approval, branch e2e-render-test",
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "status": "e2e_test"
+}
