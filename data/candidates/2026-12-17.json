@@ -2,24 +2,24 @@
   "date": "2026-12-17",
   "via": "yt-dlp",
   "stats": {
-    "searched": 166,
-    "duplicates": 154
+    "searched": 159,
+    "duplicates": 152
   },
   "reject_reasons": {
-    "possible minor on screen": 1,
-    "too short": 1
+    "blocked owner": 1,
+    "blocked title term": 1
   },
   "candidates": [
     {
-      "id": "zzi03JNx2i0",
-      "title": "❤️😱 🌟 **Meera's Inspiring Story ❤️ | A Village Girl's Big Dream**😲💪✨ #HindiStory #Motivation#aistory",
-      "channel": "Noor Vibe",
-      "channel_id": "UC64PIm23g-KrC0vZscdqqjw",
-      "duration": 544,
-      "views": 656,
-      "url": "https://www.youtube.com/watch?v=zzi03JNx2i0",
+      "id": "tnqoaTut4Es",
+      "title": "YS Jagan Mohan Reddy Exclusive Interview - Sakshi TV || Part 4 - Watch Exclusive",
+      "channel": "Sakshi TV",
+      "channel_id": "UCZ9m4KOh8Ei60428xeGYDCQ",
+      "duration": 1632,
+      "views": 1703851,
+      "url": "https://www.youtube.com/watch?v=tnqoaTut4Es",
       "license": "creative_commons",
-      "query": "village to success story real",
+      "query": "father last words emotional interview",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -29,115 +29,20 @@
         "tier_reason": "Creative Commons BY",
         "reasons": [],
         "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 3.5
-    },
-    {
-      "id": "YWBIFDd_b-Q",
-      "title": "ग्रामिण पशु स्वास्थ्य कार्यकर्ताको सफलताको कथा (Success Story of Village Animal Health Worker)",
-      "channel": "AHTCSNepal",
-      "channel_id": "UCeqCNioFHyLY1RiGHnprxhA",
-      "duration": 513,
-      "views": 77,
-      "url": "https://www.youtube.com/watch?v=YWBIFDd_b-Q",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "uYWz7NR20Ko",
-      "title": "8 Ways Emotional Abuse Traumatizes You",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 372,
-      "views": 997725,
-      "url": "https://www.youtube.com/watch?v=uYWz7NR20Ko",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 1.5
-    },
-    {
-      "id": "2ENQI8H1Dfo",
-      "title": "CMA Bhawna Negi’s Success Story | Real CMA Journey, Motivation & Career Growth",
-      "channel": "CMA Rohan Sharma",
-      "channel_id": "UC74xCBSjKTNom0TUGtr7O0w",
-      "duration": 1283,
-      "views": 2775,
-      "url": "https://www.youtube.com/watch?v=2ENQI8H1Dfo",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
+          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
           "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
         ]
       },
       "pre_score": 0.0
     },
     {
-      "id": "7-lPlvr6ba8",
-      "title": "Motivational Speech | Who is An Entrepreneur |Hindi motivational video for startups| By Manav Bhinde",
-      "channel": "Manav Bhinde ",
-      "channel_id": "UCG9H9TSlZbRTe7vScF8um5g",
-      "duration": 519,
-      "views": 25,
-      "url": "https://www.youtube.com/watch?v=7-lPlvr6ba8",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "hWZuFSGPBrk",
-      "title": "Why Good Parents Snap",
-      "channel": "Anthony Dahya - Champion Mindset Collective",
-      "channel_id": "UCbnDhj5815IuKVnitDIQLZg",
-      "duration": 3936,
-      "views": 48,
-      "url": "https://www.youtube.com/watch?v=hWZuFSGPBrk",
+      "id": "q2ieMoTgmSk",
+      "title": "The REAL Reason Artists Fail It's Not Talent",
+      "channel": "Miss Liz’s Teatimes ",
+      "channel_id": "UCPex7baf1k_4sKdLN321_aA",
+      "duration": 3822,
+      "views": 6,
+      "url": "https://www.youtube.com/watch?v=q2ieMoTgmSk",
       "license": "creative_commons",
       "query": "father last words emotional interview",
       "via": "yt-dlp-flat",
@@ -155,15 +60,15 @@
       "pre_score": 0.0
     },
     {
-      "id": "MHO8yX6fEns",
-      "title": "10 Ways to Deal With a Toxic Sibling",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 380,
-      "views": 1208719,
-      "url": "https://www.youtube.com/watch?v=MHO8yX6fEns",
+      "id": "UxwHQ0762tw",
+      "title": "Aquinas' Surprising Life Wisdom for 2025 w/Fr Gregory Pine  | The Lila Rose Podcast E179",
+      "channel": "Lila Rose",
+      "channel_id": "UCaJiHWcjkaZRpwP_PEXCT5Q",
+      "duration": 5265,
+      "views": 33365,
+      "url": "https://www.youtube.com/watch?v=UxwHQ0762tw",
       "license": "creative_commons",
-      "query": "emotional family story podcast",
+      "query": "father last words emotional interview",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -179,15 +84,15 @@
       "pre_score": 0.0
     },
     {
-      "id": "f7vWDO6hXxk",
-      "title": "What Losing a Parent Early Does To You",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 405,
-      "views": 141882,
-      "url": "https://www.youtube.com/watch?v=f7vWDO6hXxk",
+      "id": "8wD6EHTkv2Q",
+      "title": "Full Video of 20th Inspiring Conversations with Dr. Velumani, interviewed by Agnelorajesh Athaide",
+      "channel": "Agnelorajesh Inspiring Conversations",
+      "channel_id": "UCTx-9pQ_TVqhmW0Agr7V5QA",
+      "duration": 3135,
+      "views": 34790,
+      "url": "https://www.youtube.com/watch?v=8wD6EHTkv2Q",
       "license": "creative_commons",
-      "query": "emotional family story podcast",
+      "query": "from poverty to success india interview",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -203,39 +108,15 @@
       "pre_score": 0.0
     },
     {
-      "id": "WubtvnKdtgE",
-      "title": "How To Heal From Betrayal Trauma",
-      "channel": "Psych2Go",
-      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
-      "duration": 497,
-      "views": 630286,
-      "url": "https://www.youtube.com/watch?v=WubtvnKdtgE",
+      "id": "ORcOmckjIaA",
+      "title": "Bajaj Auto Rickshaw 2 stroke pickup Problem |  auto rickshaw pickup problem",
+      "channel": "Auto Rickshaw Gyan ",
+      "channel_id": "UC-c7ULGnjN35T-n3CZBTeeQ",
+      "duration": 326,
+      "views": 59479,
+      "url": "https://www.youtube.com/watch?v=ORcOmckjIaA",
       "license": "creative_commons",
-      "query": "emotional family story podcast",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "2u_DX8YcFJQ",
-      "title": "Married but Suffering | Pastor Vlad",
-      "channel": "HungryGen and Vlad Savchuk",
-      "channel_id": null,
-      "duration": 2867,
-      "views": 690075,
-      "url": "https://www.youtube.com/watch?v=2u_DX8YcFJQ",
-      "license": "creative_commons",
-      "query": "emotional family story podcast",
+      "query": "rickshaw driver son success story",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -253,56 +134,56 @@
   ],
   "rejected": [
     {
-      "id": "QQ0z1CBm4Rg",
-      "title": "💥Missing Kids' Stepdad Breaks Silence - Dark Truth Emerges",
-      "channel": "The Behavior Panel",
-      "channel_id": "UCx_8ri2rYergbu_06VNSPlw",
-      "duration": 4727,
-      "views": 310288,
-      "url": "https://www.youtube.com/watch?v=QQ0z1CBm4Rg",
+      "id": "aLkx30lsZNg",
+      "title": "Vicki Belo Cries to Korina About Personal Struggle | KORINA INTERVIEWS",
+      "channel": "Rated Korina",
+      "channel_id": "UC9D6gyp8FKJDq0QrP95wOcA",
+      "duration": 2454,
+      "views": 1132744,
+      "url": "https://www.youtube.com/watch?v=aLkx30lsZNg",
       "license": "creative_commons",
-      "query": "father last words emotional interview",
+      "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
+      "tier": "X",
+      "tier_reason": "blocked owner: TED",
       "rights": {
         "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
+        "tier": "X",
+        "tier_reason": "blocked owner: TED",
         "reasons": [
-          "possible minor on screen ('kids')"
-        ],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "6Pq6rNSYI5c",
-      "title": "Jal Jeevan Mission success story – How clean water is transforming lives in villages!",
-      "channel": "Narendra Modi",
-      "channel_id": "UC1NF71EwP41VdjAU1iXdLkw",
-      "duration": 116,
-      "views": 23166,
-      "url": "https://www.youtube.com/watch?v=6Pq6rNSYI5c",
-      "license": "creative_commons",
-      "query": "village to success story real",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": false,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [
-          "too short (116s)"
+          "blocked owner: TED"
         ],
         "flags": [
           "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
         ]
       },
       "pre_score": 2.0
+    },
+    {
+      "id": "3sBHpuTvZhI",
+      "title": "WHO HOLDS MAMA? 💔 | Asaph Zurie (Full Music Video) #motherlove #afrosoul #emotionalsong #rnb #music",
+      "channel": "Asaph Zurie",
+      "channel_id": "UCSKPuCHXk2lOdCYs-FUkgzg",
+      "duration": 284,
+      "views": 1051,
+      "url": "https://www.youtube.com/watch?v=3sBHpuTvZhI",
+      "license": "creative_commons",
+      "query": "mother sacrifice story emotional",
+      "via": "yt-dlp-flat",
+      "tier": "X",
+      "tier_reason": "blocked title term: song",
+      "rights": {
+        "ok": false,
+        "tier": "X",
+        "tier_reason": "blocked title term: song",
+        "reasons": [
+          "blocked title term: song"
+        ],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 3.5
     }
   ]
 }
