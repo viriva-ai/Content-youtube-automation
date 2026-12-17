@@ -49,22 +49,42 @@ def draft_item(c, transcript, niche):
 def run(date, transcribe=False, limit=5):
     niche = load_yaml("niche.yaml")
     day = read_json(ROOT / "data" / "candidates" / f"{date}.json", {"candidates": []})
-    made = 0
+    made = tried = fetched = 0
     for c in day["candidates"][:limit]:
         if not (c.get("rights") or {}).get("ok", True):
             continue
         dest = ROOT / "review" / "pending" / f"{c['id']}.json"
-        if dest.exists() or (ROOT / "review" / "approved" / f"{c['id']}.json").exists() or (ROOT / "review" / "rejected" / f"{c['id']}.json").exists():
+        if (ROOT / "review" / "approved" / f"{c['id']}.json").exists() or (ROOT / "review" / "rejected" / f"{c['id']}.json").exists():
             continue
+        if dest.exists():
+            # A pending draft made without a transcript (the scheduled discover job) may be upgraded by a
+            # --transcribe run. Human-edited fields are kept; approved/rejected items are never touched.
+            old = read_json(dest, {})
+            if not (transcribe and old.get("status") == "pending_review" and not old.get("project")
+                    and not old.get("approved")):
+                continue
         tr = None
         if transcribe:
             from .transcribe import for_candidate
+            tried += 1
             tr = for_candidate(c)
+            if tr is None:
+                print("transcribe: audio download failed for", c["id"])
+                if dest.exists():
+                    continue
+            else:
+                fetched += 1
         item, proj = draft_item(c, tr, niche)
         if item:
+            if dest.exists():
+                old = read_json(dest, {})
+                if (old.get("script") or {}).get("hook"):
+                    item["script"] = old["script"]
             write_json(dest, item)
             if proj:
                 write_json(ROOT / "projects" / c["id"] / "config.json", proj)
             made += 1
+    if transcribe:
+        print(f"transcribe: tried {tried}, audio fetched {fetched}")
     print(f"drafted {made} review items")
     return made

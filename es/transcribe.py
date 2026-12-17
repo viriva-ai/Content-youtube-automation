@@ -7,6 +7,8 @@ def fetch_audio(url, outdir):
     r = subprocess.run(["yt-dlp", "-f", "bestaudio", "-x", "--audio-format", "mp3", "-o", str(out), url],
                        capture_output=True, text=True, timeout=600)
     files = list(pathlib.Path(outdir).glob("a.*"))
+    if r.returncode != 0:
+        print("yt-dlp audio failed:", url, (r.stderr or "").strip()[-300:])
     return files[0] if r.returncode == 0 and files else None
 
 
