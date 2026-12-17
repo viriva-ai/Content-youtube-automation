@@ -2,48 +2,24 @@
   "date": "2026-12-17",
   "via": "yt-dlp",
   "stats": {
-    "searched": 164,
-    "duplicates": 143
+    "searched": 166,
+    "duplicates": 154
   },
   "reject_reasons": {
-    "possible minor on screen": 1
+    "possible minor on screen": 1,
+    "too short": 1
   },
   "candidates": [
     {
-      "id": "ztlU0bVZ_zQ",
-      "title": "Mother Breaks Down in Tears as Her Beloved Son's Girlfriend Keeps Him Away After She Sent Him to Dub",
-      "channel": "Emergency Ghana Movement Tv ",
-      "channel_id": "UCJiz-I7ynJMquAhlg01k4Dg",
-      "duration": 2088,
-      "views": 79,
-      "url": "https://www.youtube.com/watch?v=ztlU0bVZ_zQ",
+      "id": "zzi03JNx2i0",
+      "title": "❤️😱 🌟 **Meera's Inspiring Story ❤️ | A Village Girl's Big Dream**😲💪✨ #HindiStory #Motivation#aistory",
+      "channel": "Noor Vibe",
+      "channel_id": "UC64PIm23g-KrC0vZscdqqjw",
+      "duration": 544,
+      "views": 656,
+      "url": "https://www.youtube.com/watch?v=zzi03JNx2i0",
       "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 5.5
-    },
-    {
-      "id": "ixdlsvt2v7M",
-      "title": "The Mother Mary Story That Will Move You to Tears 😢🙏 | Mother Mary's Untold Story",
-      "channel": "True Value Miracles",
-      "channel_id": "UCGMJGL7guS_-kwgx1Z8-rjw",
-      "duration": 847,
-      "views": 275,
-      "url": "https://www.youtube.com/watch?v=ixdlsvt2v7M",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
+      "query": "village to success story real",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -59,109 +35,13 @@
       "pre_score": 3.5
     },
     {
-      "id": "oyxbnN2XXpc",
-      "title": "Struggle से Success तक का Story ",
-      "channel": "Glow With Words",
-      "channel_id": "UCThj2DPqrqFZdHULC-OTN4w",
-      "duration": 216,
-      "views": 3,
-      "url": "https://www.youtube.com/watch?v=oyxbnN2XXpc",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "KZ7qfroNPAI",
-      "title": "Music Struggle and Success | Interview of Famous Singer |",
-      "channel": "Grow with Jolly Uncle ",
-      "channel_id": "UCXcduiGlK0dURZ0miN6A8og",
-      "duration": 3887,
-      "views": 235,
-      "url": "https://www.youtube.com/watch?v=KZ7qfroNPAI",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "Tgf7YjlcHXQ",
-      "title": "Actor Raj Meena To Appear In Comedy Film Struggle To Success Story Interview",
-      "channel": "Bb Entertainment",
-      "channel_id": "UCTH_q5-QuxHA47PPlwVqbnw",
-      "duration": 670,
-      "views": 78,
-      "url": "https://www.youtube.com/watch?v=Tgf7YjlcHXQ",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "HbbOiWvZ1o4",
-      "title": "Head Shave of a Young Mother at Kalyan Katta | Women Headshave",
-      "channel": "Vishnu Bishnoi",
-      "channel_id": "UCRqJ4dwtVnYSxZzVK_G4rRQ",
-      "duration": 285,
-      "views": 1286,
-      "url": "https://www.youtube.com/watch?v=HbbOiWvZ1o4",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 2.0
-    },
-    {
-      "id": "6-vVuK81gdw",
-      "title": "How This Malawian Billionaire Transformed His Village Into A City!",
-      "channel": "WODE MAYA",
-      "channel_id": "UClwrpH_Np9zk8uMwnMwu8Nw",
-      "duration": 1898,
-      "views": 615747,
-      "url": "https://www.youtube.com/watch?v=6-vVuK81gdw",
+      "id": "YWBIFDd_b-Q",
+      "title": "ग्रामिण पशु स्वास्थ्य कार्यकर्ताको सफलताको कथा (Success Story of Village Animal Health Worker)",
+      "channel": "AHTCSNepal",
+      "channel_id": "UCeqCNioFHyLY1RiGHnprxhA",
+      "duration": 513,
+      "views": 77,
+      "url": "https://www.youtube.com/watch?v=YWBIFDd_b-Q",
       "license": "creative_commons",
       "query": "village to success story real",
       "via": "yt-dlp-flat",
@@ -179,13 +59,13 @@
       "pre_score": 2.0
     },
     {
-      "id": "cqpxevyLtp8",
-      "title": "Why the Good Son Can't Choose His Wife Over His Mom (Part 3)",
-      "channel": "Mind Your Boundaries Podcast",
-      "channel_id": "UCpFOiBujrj00OAxWnCpsX_g",
-      "duration": 1169,
-      "views": 16011,
-      "url": "https://www.youtube.com/watch?v=cqpxevyLtp8",
+      "id": "uYWz7NR20Ko",
+      "title": "8 Ways Emotional Abuse Traumatizes You",
+      "channel": "Psych2Go",
+      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
+      "duration": 372,
+      "views": 997725,
+      "url": "https://www.youtube.com/watch?v=uYWz7NR20Ko",
       "license": "creative_commons",
       "query": "emotional family story podcast",
       "via": "yt-dlp-flat",
@@ -200,16 +80,16 @@
           "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
         ]
       },
-      "pre_score": 2.0
+      "pre_score": 1.5
     },
     {
-      "id": "2HzXRS1fZh8",
-      "title": "Zero to Hero J.K. Rowling | LibLab | Urdu | Hindi | اردو | हिंदी",
-      "channel": "LibLab",
-      "channel_id": "UCeq1g2u_yy9FMwMLQtzhARQ",
-      "duration": 151,
-      "views": 98,
-      "url": "https://www.youtube.com/watch?v=2HzXRS1fZh8",
+      "id": "2ENQI8H1Dfo",
+      "title": "CMA Bhawna Negi’s Success Story | Real CMA Journey, Motivation & Career Growth",
+      "channel": "CMA Rohan Sharma",
+      "channel_id": "UC74xCBSjKTNom0TUGtr7O0w",
+      "duration": 1283,
+      "views": 2775,
+      "url": "https://www.youtube.com/watch?v=2ENQI8H1Dfo",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -227,37 +107,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "GwW3GipIQS8",
-      "title": "ELON MUSK life Story and Interview [SAD]. Close your eyes and listen this",
-      "channel": "Mask Vala Baba",
-      "channel_id": "UC3uQ8CKzVvM9H2Ph5F0Cpog",
-      "duration": 525,
-      "views": 226,
-      "url": "https://www.youtube.com/watch?v=GwW3GipIQS8",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "MEuy3lRKngM",
-      "title": "Best Motivational and Inspirational Video in Hindi |  Motivational Video for Success in Life !",
+      "id": "7-lPlvr6ba8",
+      "title": "Motivational Speech | Who is An Entrepreneur |Hindi motivational video for startups| By Manav Bhinde",
       "channel": "Manav Bhinde ",
       "channel_id": "UCG9H9TSlZbRTe7vScF8um5g",
-      "duration": 337,
-      "views": 32,
-      "url": "https://www.youtube.com/watch?v=MEuy3lRKngM",
+      "duration": 519,
+      "views": 25,
+      "url": "https://www.youtube.com/watch?v=7-lPlvr6ba8",
       "license": "creative_commons",
       "query": "struggle to success story interview hindi",
       "via": "yt-dlp-flat",
@@ -275,158 +131,13 @@
       "pre_score": 0.0
     },
     {
-      "id": "YxVy_CiqwYM",
-      "title": "Motivation Video Hindi | Motivation story in hindi | Life Changing Motivation By Manav Bhinde",
-      "channel": "Manav Bhinde ",
-      "channel_id": "UCG9H9TSlZbRTe7vScF8um5g",
-      "duration": 351,
-      "views": 32,
-      "url": "https://www.youtube.com/watch?v=YxVy_CiqwYM",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "V1oCHP0BiY8",
-      "title": "Steve Jobs Biography In Hindi | Success Story Of Apple | Inspirational | Universal Peace Of Mind",
-      "channel": "UNIVERSAL PEACE OF MIND",
-      "channel_id": "UCU_VRTV3uvuZdTo_xJGadVQ",
-      "duration": 521,
-      "views": 165,
-      "url": "https://www.youtube.com/watch?v=V1oCHP0BiY8",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "tRU1H4NLaek",
-      "title": "PM Modi's secret to managing anxiety revealed!",
-      "channel": "Narendra Modi",
-      "channel_id": "UC1NF71EwP41VdjAU1iXdLkw",
-      "duration": 507,
-      "views": 895479,
-      "url": "https://www.youtube.com/watch?v=tRU1H4NLaek",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "suATPK45sjk",
-      "title": "How to Become a Great Software Developer — Best Advice from Top-Notch Engineers",
-      "channel": "EngX Space",
-      "channel_id": "UCbaLxxQDqvAB8GWiW9TaM4w",
-      "duration": 671,
-      "views": 800611,
-      "url": "https://www.youtube.com/watch?v=suATPK45sjk",
-      "license": "creative_commons",
-      "query": "struggle to success story interview hindi",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "kyUPawtA1aw",
-      "title": "After 21 Years of Silence, He Knocked on Their Door—But Nobody Was Ready for Him (THE DEPTH OF LOVE)",
-      "channel": "Lily's English Family",
-      "channel_id": "UCSRzAP4_rZFKjSz9wNjsP2w",
-      "duration": 1116,
-      "views": 132725,
-      "url": "https://www.youtube.com/watch?v=kyUPawtA1aw",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "McjAKlV-o38",
-      "title": "If You Don't Have A Strong Heart, Don't Watch This INTERESTING True Life Story Alone- African Movies",
-      "channel": "AFRICAN HERITAGE TV",
-      "channel_id": "UCb1sUt5_7Cuwhf-u0iaupZA",
-      "duration": 8797,
-      "views": 87068,
-      "url": "https://www.youtube.com/watch?v=McjAKlV-o38",
-      "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
-      "via": "yt-dlp-flat",
-      "tier": "B",
-      "tier_reason": "Creative Commons BY",
-      "rights": {
-        "ok": true,
-        "tier": "B",
-        "tier_reason": "Creative Commons BY",
-        "reasons": [],
-        "flags": [
-          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
-          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
-        ]
-      },
-      "pre_score": 0.0
-    },
-    {
-      "id": "JAcDMsxsejo",
-      "title": "💥 Summer Wells Missing: Don Wells Interview & Candus Bly Body Language Analysis",
-      "channel": "The Behavior Panel",
-      "channel_id": "UCx_8ri2rYergbu_06VNSPlw",
-      "duration": 4750,
-      "views": 583464,
-      "url": "https://www.youtube.com/watch?v=JAcDMsxsejo",
+      "id": "hWZuFSGPBrk",
+      "title": "Why Good Parents Snap",
+      "channel": "Anthony Dahya - Champion Mindset Collective",
+      "channel_id": "UCbnDhj5815IuKVnitDIQLZg",
+      "duration": 3936,
+      "views": 48,
+      "url": "https://www.youtube.com/watch?v=hWZuFSGPBrk",
       "license": "creative_commons",
       "query": "father last words emotional interview",
       "via": "yt-dlp-flat",
@@ -444,15 +155,15 @@
       "pre_score": 0.0
     },
     {
-      "id": "YDPUuS3S1rQ",
-      "title": "💥The McCann's GUILTY or INNOCENT? Body Language Reveals",
-      "channel": "The Behavior Panel",
-      "channel_id": "UCx_8ri2rYergbu_06VNSPlw",
-      "duration": 3271,
-      "views": 1204789,
-      "url": "https://www.youtube.com/watch?v=YDPUuS3S1rQ",
+      "id": "MHO8yX6fEns",
+      "title": "10 Ways to Deal With a Toxic Sibling",
+      "channel": "Psych2Go",
+      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
+      "duration": 380,
+      "views": 1208719,
+      "url": "https://www.youtube.com/watch?v=MHO8yX6fEns",
       "license": "creative_commons",
-      "query": "father last words emotional interview",
+      "query": "emotional family story podcast",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -468,13 +179,61 @@
       "pre_score": 0.0
     },
     {
-      "id": "6hZtAh_o3SY",
-      "title": "Difficult vs. Destructive Relationships | Therapy & Theology",
-      "channel": "Proverbs 31 Ministries with Lysa TerKeurst",
-      "channel_id": "UCPWdfu35gM7lPbRYDG_iagg",
-      "duration": 2227,
-      "views": 367722,
-      "url": "https://www.youtube.com/watch?v=6hZtAh_o3SY",
+      "id": "f7vWDO6hXxk",
+      "title": "What Losing a Parent Early Does To You",
+      "channel": "Psych2Go",
+      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
+      "duration": 405,
+      "views": 141882,
+      "url": "https://www.youtube.com/watch?v=f7vWDO6hXxk",
+      "license": "creative_commons",
+      "query": "emotional family story podcast",
+      "via": "yt-dlp-flat",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": true,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 0.0
+    },
+    {
+      "id": "WubtvnKdtgE",
+      "title": "How To Heal From Betrayal Trauma",
+      "channel": "Psych2Go",
+      "channel_id": "UCkJEpR7JmS36tajD34Gp4VA",
+      "duration": 497,
+      "views": 630286,
+      "url": "https://www.youtube.com/watch?v=WubtvnKdtgE",
+      "license": "creative_commons",
+      "query": "emotional family story podcast",
+      "via": "yt-dlp-flat",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": true,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 0.0
+    },
+    {
+      "id": "2u_DX8YcFJQ",
+      "title": "Married but Suffering | Pastor Vlad",
+      "channel": "HungryGen and Vlad Savchuk",
+      "channel_id": null,
+      "duration": 2867,
+      "views": 690075,
+      "url": "https://www.youtube.com/watch?v=2u_DX8YcFJQ",
       "license": "creative_commons",
       "query": "emotional family story podcast",
       "via": "yt-dlp-flat",
@@ -494,15 +253,15 @@
   ],
   "rejected": [
     {
-      "id": "8sw86uTPc90",
-      "title": "LEAVE EVERYTHING YOU ARE DOING AND WATCH THIS EMOTIONAL STORY OF THIS POOR ORPHAN GIRL",
-      "channel": "AFRICAN HERITAGE TV",
-      "channel_id": "UCb1sUt5_7Cuwhf-u0iaupZA",
-      "duration": 7410,
-      "views": 4004568,
-      "url": "https://www.youtube.com/watch?v=8sw86uTPc90",
+      "id": "QQ0z1CBm4Rg",
+      "title": "💥Missing Kids' Stepdad Breaks Silence - Dark Truth Emerges",
+      "channel": "The Behavior Panel",
+      "channel_id": "UCx_8ri2rYergbu_06VNSPlw",
+      "duration": 4727,
+      "views": 310288,
+      "url": "https://www.youtube.com/watch?v=QQ0z1CBm4Rg",
       "license": "creative_commons",
-      "query": "mother sacrifice story emotional",
+      "query": "father last words emotional interview",
       "via": "yt-dlp-flat",
       "tier": "B",
       "tier_reason": "Creative Commons BY",
@@ -511,14 +270,39 @@
         "tier": "B",
         "tier_reason": "Creative Commons BY",
         "reasons": [
-          "possible minor on screen ('orphan')"
+          "possible minor on screen ('kids')"
         ],
         "flags": [
-          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
           "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
         ]
       },
-      "pre_score": 1.5
+      "pre_score": 0.0
+    },
+    {
+      "id": "6Pq6rNSYI5c",
+      "title": "Jal Jeevan Mission success story – How clean water is transforming lives in villages!",
+      "channel": "Narendra Modi",
+      "channel_id": "UC1NF71EwP41VdjAU1iXdLkw",
+      "duration": 116,
+      "views": 23166,
+      "url": "https://www.youtube.com/watch?v=6Pq6rNSYI5c",
+      "license": "creative_commons",
+      "query": "village to success story real",
+      "via": "yt-dlp-flat",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": false,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [
+          "too short (116s)"
+        ],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 2.0
     }
   ]
 }

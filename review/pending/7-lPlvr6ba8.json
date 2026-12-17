@@ -1,0 +1,68 @@
+{
+  "id": "7-lPlvr6ba8",
+  "title": "Motivational Speech | Who is An Entrepreneur |Hindi motivational video for startups| By Manav Bhinde",
+  "channel": "Manav Bhinde ",
+  "channel_id": "UCG9H9TSlZbRTe7vScF8um5g",
+  "duration": 519,
+  "views": 25,
+  "url": "https://www.youtube.com/watch?v=7-lPlvr6ba8",
+  "license": "creative_commons",
+  "query": "struggle to success story interview hindi",
+  "via": "yt-dlp-flat",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 0.0,
+  "window": {
+    "start": null,
+    "end": null,
+    "score": 0.0,
+    "cats": [],
+    "text": ""
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": true,
+  "metadata": {
+    "titles": [
+      "The moment Manav Bhinde  still remembers"
+    ],
+    "description": "Original clip: \"Motivational Speech | Who is An Entrepreneur |Hindi motivational video for startups| By Manav Bhinde\" by Manav Bhinde \nhttps://www.youtube.com/watch?v=7-lPlvr6ba8\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  }
+}
