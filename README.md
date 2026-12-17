@@ -133,3 +133,27 @@ python -m es package projects/video_3              # title/tags/description
 python -m es render projects/video_3 --preview     # needs sources/<id>.mp4 + KOKORO_DIR
 python -m es schedule                               # dry run: shows slot + what would upload
 ```
+
+
+## Daily flow (as tested 17 Dec 2026)
+
+YouTube blocks video downloads on GitHub runners ("Sign in to confirm you're not a bot"). We never get
+around that with cookies. The source therefore goes through a **private draft release** instead:
+
+1. **discover** (GitHub, daily 06:00 IST): CC-only search, rights screen, off-niche filter -> `review/pending/`.
+2. A person picks a pending item. On the box: `python -m es handoff <item_id>`. This re-checks the licence on
+   the full video page, downloads the source on the box, and uploads it to the draft release
+   `handoff-<video id>`. Draft releases are visible only to accounts with write access, and the assets
+   return 404 to the public. Source video is never committed.
+3. **prepare** (GitHub, manual, item_id): pulls the source from the draft release, runs faster-whisper
+   (about 18 min for a 24 min Hindi interview on a standard runner), picks the 30-55 s window, and commits
+   `projects/<video id>/config.json`.
+4. On the box: edit the lines and hook band, run tts and plan-inserts (2.4 s inserts, v1 rules), make the AI
+   images (no paid image key on GitHub), run `images review`, and set `human_ok`. The approval is tied to
+   each file's sha256. Then run `python -m es handoff <item_id> --skip-download` to add the images to the draft release.
+5. A person moves the item to `review/approved/` with every gate field set.
+6. **render** (GitHub, manual, item_id): source and images from the draft release, then frame check (stops
+   on burned-in text or a missing face), Kokoro dub, render. The MP4 goes into the draft release
+   `render-<item>`. It does not go into git or a public artifact.
+7. A person watches the MP4 with sound and sets `watched_final_render`.
+8. **upload**: stays OFF (three locks). Private uploads only. It also needs YouTube OAuth secrets.
