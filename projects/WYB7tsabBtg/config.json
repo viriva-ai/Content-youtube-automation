@@ -1,0 +1,105 @@
+{
+  "src": "../../sources/WYB7tsabBtg.mp4",
+  "segs": [
+    [
+      4.0,
+      58.0,
+      359,
+      0,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      8.0,
+      12.0,
+      "s1",
+      "It was a risky decision but Nidhi decided to do it."
+    ],
+    [
+      12.0,
+      15.0,
+      "s1",
+      "There was no problem at homechallenge."
+    ],
+    [
+      15.0,
+      19.68,
+      "s1",
+      "When she told her father that she will leave the job and will do full-time"
+    ],
+    [
+      32.0,
+      38.0,
+      "s1",
+      "In 2017, she started preparing films and studied with full dedication."
+    ],
+    [
+      38.0,
+      43.0,
+      "s1",
+      "When the result came, she got 83 rank and her father started crying."
+    ],
+    [
+      43.0,
+      46.0,
+      "s1",
+      "She saw her father crying for the first time."
+    ],
+    [
+      46.0,
+      48.0,
+      "s1",
+      "But the tears were of happiness."
+    ],
+    [
+      48.0,
+      54.0,
+      "s1",
+      "She believed that Nidhi will pass but her father couldn't believe it until the result came."
+    ],
+    [
+      54.0,
+      58.0,
+      "s1",
+      "Today Nidhi is an IAS officer and if you want to be an IAS officer like her,"
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: PLUTUS IAS (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "source_language": "hi",
+  "src_offset_s": 113.01,
+  "source_meta": {
+    "id": "WYB7tsabBtg",
+    "title": "UPSC Success Story 🔥 | IAS Nidhi Siwach की प्रेरणादायक कहानी | How She Cracked UPSC in 3rd Attempt?",
+    "channel": "PLUTUS IAS",
+    "url": "https://www.youtube.com/watch?v=WYB7tsabBtg",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-58.0 s: speaker head cut off by the frame/crop in 4/6 face frames; two people of similar size in 2/6 frames: a vertical crop can cut out the speaker"
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "src": "../../sources/uJZmUPAiazw.mp4",
+  "segs": [
+    [
+      0.0,
+      53.58,
+      389,
+      77,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      0.0,
+      6.73,
+      "s1",
+      "Hitesh Meena, a very bright name, is an IAS officer."
+    ],
+    [
+      6.73,
+      9.73,
+      "s1",
+      "He is from a small tribal village in Rajasthan."
+    ],
+    [
+      9.73,
+      11.73,
+      "s1",
+      "Life was not easy in his childhood."
+    ],
+    [
+      11.73,
+      13.73,
+      "s1",
+      "His village was very far away."
+    ],
+    [
+      13.73,
+      14.73,
+      "s1",
+      "People were poor."
+    ],
+    [
+      14.73,
+      16.73,
+      "s1",
+      "But Hitesh had a dream."
+    ],
+    [
+      16.73,
+      18.73,
+      "s1",
+      "He wanted to do something different."
+    ],
+    [
+      18.73,
+      21.73,
+      "s1",
+      "Hitesh's parents were ordinary farmers."
+    ],
+    [
+      21.73,
+      24.73,
+      "s1",
+      "They worked very hard to raise their children."
+    ],
+    [
+      24.73,
+      27.73,
+      "s1",
+      "They believed in the power of education."
+    ],
+    [
+      27.73,
+      30.73,
+      "s1",
+      "They knew that this was the key to a good life."
+    ],
+    [
+      30.73,
+      32.73,
+      "s1",
+      "Hitesh studied very hard."
+    ],
+    [
+      32.73,
+      34.73,
+      "s1",
+      "He always stayed ahead in studies."
+    ],
+    [
+      34.73,
+      38.73,
+      "s1",
+      "He knew that he had to succeed for his family and the society."
+    ],
+    [
+      38.73,
+      44.38,
+      "s1",
+      "Hitesh finished school from his village."
+    ],
+    [
+      44.38,
+      47.38,
+      "s1",
+      "After that he took a degree in Bachelor of Technology."
+    ],
+    [
+      47.38,
+      49.38,
+      "s1",
+      "This was a big step for him."
+    ],
+    [
+      49.38,
+      53.38,
+      "s1",
+      "He was the first person in his family who went to college."
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: Digital biography (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "source_language": "hi",
+  "src_offset_s": 0.0,
+  "source_meta": {
+    "id": "uJZmUPAiazw",
+    "title": "IAS अधिकारी हितेश मीना कीहितेश मीना IAS: संघर्ष से सफलता तक की यात्रा!",
+    "channel": "Digital biography",
+    "url": "https://www.youtube.com/watch?v=uJZmUPAiazw",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "0.0-53.58 s: speaker head cut off by the frame/crop in 6/8 face frames; two people of similar size in 4/8 frames: a vertical crop can cut out the speaker"
+    ]
+  }
+}

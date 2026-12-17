@@ -1,0 +1,111 @@
+{
+  "src": "../../sources/e8xapyaYaTI.mp4",
+  "segs": [
+    [
+      4.0,
+      53.92,
+      153,
+      41,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      4.0,
+      10.25,
+      "s1",
+      "Naina, you can do it."
+    ],
+    [
+      10.25,
+      13.25,
+      "s1",
+      "Now the dream wasn't just a dream."
+    ],
+    [
+      13.25,
+      17.27,
+      "s1",
+      "It had become a destination."
+    ],
+    [
+      17.27,
+      28.23,
+      "s1",
+      "Today, it's a test of hard work."
+    ],
+    [
+      28.23,
+      34.48,
+      "s1",
+      "Naina, you can do it."
+    ],
+    [
+      34.48,
+      36.48,
+      "s1",
+      "Now the dream wasn't just a dream."
+    ],
+    [
+      36.48,
+      38.48,
+      "s1",
+      "It had become a destination."
+    ],
+    [
+      38.48,
+      42.5,
+      "s1",
+      "Today, it's a test of hard work."
+    ],
+    [
+      42.5,
+      50.92,
+      "s1",
+      "The girl who had learned to fight against emotions,"
+    ],
+    [
+      50.92,
+      53.92,
+      "s1",
+      "today she had come to test it."
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: कहानी एक एहसास (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "source_language": "hi",
+  "src_offset_s": 200.64,
+  "source_meta": {
+    "id": "e8xapyaYaTI",
+    "title": "गरीब बहू को ससुराल ने निकाला, फिर बनी IPS अफसर 😭🔥 | Naina IPS Emotional Story",
+    "channel": "कहानी एक एहसास",
+    "url": "https://www.youtube.com/watch?v=e8xapyaYaTI",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-53.92 s: speaker head cut off by the frame/crop in 4/9 face frames; two people of similar size in 4/9 frames: a vertical crop can cut out the speaker"
+    ]
+  }
+}

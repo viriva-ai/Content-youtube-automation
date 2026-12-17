@@ -1,0 +1,81 @@
+{
+  "src": "../../sources/Vv94q6PrRkM.mp4",
+  "segs": [
+    [
+      4.0,
+      41.12,
+      441,
+      14,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      13.02,
+      19.02,
+      "s1",
+      "Saal dar saal bit te gaye, Deepak mình aapne gaon ke school se achche angkoon ke saath"
+    ],
+    [
+      19.02,
+      27.02,
+      "s1",
+      "Phir usne k đangaar engineering ki pravesh pariksha di. Aapko laga, itna garib lad?ka kaise pass karega?"
+    ],
+    [
+      27.02,
+      31.02,
+      "s1",
+      "Lekin Deepak ne sabko chauka diya. Usne chhatra vrutti hasil ki."
+    ],
+    [
+      31.02,
+      35.02,
+      "s1",
+      "Ab bhi sangharsh khatm nahi hua."
+    ],
+    [
+      35.22,
+      39.02,
+      "s1",
+      "Kabhi fees bharne ke liye, tution padha tha, kabhi hotel me batand dha,"
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: Story check (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "source_language": "hi",
+  "src_offset_s": 185.75,
+  "source_meta": {
+    "id": "Vv94q6PrRkM",
+    "title": "बाजीगर बनो | Education is the key to success🫣 | True success Story| @ManojDey @MrBeast ",
+    "channel": "Story check",
+    "url": "https://www.youtube.com/watch?v=Vv94q6PrRkM",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-41.12 s: two people of similar size in 7/11 frames: a vertical crop can cut out the speaker"
+    ]
+  }
+}

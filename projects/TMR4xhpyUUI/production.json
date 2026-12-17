@@ -1,4 +1,11 @@
 {
   "thumb_face": true,
-  "updated": "2026-12-17T21:16:36+05:30"
+  "updated": "2026-12-17T22:25:37+05:30",
+  "busy": 1640390,
+  "rights_full_ok": true,
+  "rights_checked_at": "2026-12-17T22:25:37+05:30",
+  "rights_flags": [
+    "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+  ],
+  "license": "creative_commons"
 }

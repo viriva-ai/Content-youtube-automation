@@ -1,6 +1,6 @@
 {
   "thumb_face": true,
-  "updated": "2026-12-17T21:14:53+05:30",
+  "updated": "2026-12-17T22:22:36+05:30",
   "rights_full_ok": true,
   "rights_checked_at": "2026-12-17T20:57:37+05:30",
   "rights_flags": [
@@ -8,10 +8,13 @@
   ],
   "license": "creative_commons",
   "height": 2160,
-  "status": "failed",
-  "stage": "draft",
-  "reason": "no usable emotional window in the transcript",
   "long_status": "failed",
   "long_stage": "creative",
-  "long_reason": "no emotional story hook: no emotional story title in source title or transcript"
+  "long_reason": "no emotional story hook: no emotional story title in source title or transcript",
+  "source_language": "hi",
+  "source": "window",
+  "src_offset_s": 185.75,
+  "status": "failed",
+  "stage": "frames",
+  "reason": "frame check failed (burned-in text / tiny faces / head cut off / no face in crop): 4.0-41.12 s: two people of similar size in 7/11 frames: a vertical crop can cut out the speaker. Fix the crop in config.json or reject the source."
 }

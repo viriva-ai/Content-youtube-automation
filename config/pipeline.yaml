@@ -23,6 +23,11 @@ discovery:                     # Creative Commons search only (videoLicense=crea
   flat_results_per_query: 40   # GitHub Actions: yt-dlp CC search page results per query (no API quota); box enriches the ids
   draft_limit: 15              # new review/pending drafts per day
   region: IN
+  # Indian community-video channels whose uploads are often CC BY (each video's licence is still checked).
+  # The approved v1 Shorts came from these. scan = how many recent uploads to list (1 API unit per 50).
+  trusted_channels:
+    - {id: UC_scirtU8pxRQjAuK8rG_Tw, name: "CCA - ChalChitra Abhiyaan", scan: 2500}
+    - {id: UC6Q4keA57cC0kPU8rQQG2CA, name: "VideoVolunteers", scan: 9000}
   # Added to the queries in niche.yaml. Add/remove lines freely.
   queries:
     - "emotional real life story interview india"
@@ -109,16 +114,39 @@ discovery:                     # Creative Commons search only (videoLicense=crea
     - "meri kahani meri zubani"
     - "jeevan ki sachi kahani"
     - "maa ki kurbani sachi kahani"
+  # Added 17 Dec 2026 (t70u): main path = Indian non-English speech translated to English
+  indic_queries:
+    - "मेरी कहानी संघर्ष इंटरव्यू"
+    - "गरीबी से सफलता तक मेरी कहानी"
+    - "माँ ने मजदूरी करके पढ़ाया इंटरव्यू"
+    - "पिता की मौत के बाद संघर्ष कहानी"
+    - "किसान का बेटा अफसर बना इंटरव्यू"
+    - "विधवा माँ का संघर्ष"
+    - "दिव्यांग की सफलता की कहानी इंटरव्यू"
+    - "गांव की बेटी की कहानी इंटरव्यू"
+    - "मजदूर की बेटी इंटरव्यू"
+    - "ऑटो ड्राइवर की कहानी इंटरव्यू"
+    - "என் வாழ்க்கை கதை போராட்டம்"
+    - "అమ్మ కష్టం నా కథ"
+    - "ನನ್ನ ಜೀವನದ ಕಥೆ ಹೋರಾಟ"
+    - "माझी कहाणी संघर्ष मुलाखत"
+    - "আমার জীবনের গল্প সংগ্রাম"
+    - "મારી કહાની સંઘર્ષ"
+    - "ਮੇਰੀ ਕਹਾਣੀ ਸੰਘਰਸ਼"
+    - "real story hindi interview village woman"
+    - "sangharsh ki kahani interview gaon"
+    - "garib se ias interview hindi emotional"
 
 production:
   draft_window_seconds: [30, 55]   # see niche.yaml window_s (used by es draft)
-  max_source_minutes: 25         # whole source is transcribed on the box first; longer ones are left to long_video
+  max_source_minutes: 45         # whole source is transcribed on the box first; longer ones are left to long_video
   max_items_per_run: 6             # sources tried per produce.py run before giving up for the day
   insert_count: 5                  # short AI inserts per Short (v1 timing rules in es/inserts.py)
   min_duration_s: 15
   max_duration_s: 180
   source_download: window          # only the chosen window (+-4 s) is downloaded, 720-1080p
   voices: {female: af_heart, male: am_michael}
+  whisper_model: medium            # faster-whisper on the box CPU; 'small' hallucinated on Hindi/Hinglish (17 Dec test)
 
 checks:                         # all must pass before a Short is staged. Turning one off needs a human decision.
   rights_full_page_cc: true      # full video page licence is Creative Commons + es/rights.py screen
@@ -129,6 +157,7 @@ checks:                         # all must pass before a Short is staged. Turnin
   caption_layout: true           # top band empty on sampled frames, inserts end above the hook
   english_lines_ok: true         # es/quality.english_ok: broken dub lines (dangling ends, ",.", fragments) fail the item
   no_intro_or_slate: true        # host/show intro lines trimmed (inside the story -> fail); long: no-face slates cut, none left
+  non_english_source_dubbed: true # source speech is not English (Whisper language); English sources are never re-dubbed
   title_card_clear_of_faces: true # long: hook title card placed where no face is (measured), else fail
   insert_timing: true            # 2.0-2.6 s each, <= 27 % of the clip (es/inserts.py)
   images_auto_pass: true         # every AI insert passes es/images.validate (incl. OCR lettering/watermark)
@@ -143,7 +172,7 @@ long_video:
   enabled: true                  # 17:30 IST slot posts one long video (es/render_long.py, produce.py --long)
   min_story_s: 150               # long = 16:9, 150-420 s story window with English voiceover
   max_story_s: 420
-  max_source_minutes: 75         # whole source is transcribed on the box (whisper small, CPU)
-  max_items_per_run: 3
+  max_source_minutes: 40         # whole source is transcribed on the box (whisper medium, CPU ~0.4x realtime)
+  max_items_per_run: 5
   insert_count: 6                # short painted inserts, same 2.0-2.6 s rules, <=27 % coverage
   thumbnail_source: real_footage

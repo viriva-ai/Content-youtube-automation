@@ -44,7 +44,7 @@ def off_niche(c, niche):
     generic podcasts, scripted/animated stories). Later stages still check frames, hook and voice automatically."""
     from .policy import _term
     t = (c.get("title") or "").casefold()
-    if not any(_term(w, t) for w in niche.get("format_terms", [])):
+    if not c.get("trusted_channel") and not any(_term(w, t) for w in niche.get("format_terms", [])):
         return "no story/interview word in the title"
     bad = next((w for w in niche.get("off_niche_terms", []) if _term(w, t)), None)
     if bad:
@@ -62,7 +62,7 @@ def _queries(niche, pipe):
     import os
     if os.environ.get("FELT_QUERIES"):
         return [q.strip() for q in os.environ["FELT_QUERIES"].splitlines() if q.strip()]
-    return list(dict.fromkeys(list(niche["queries"]) + list(pipe.get("queries") or []) + list(pipe.get("extra_queries") or [])))
+    return list(dict.fromkeys(list(niche["queries"]) + list(pipe.get("queries") or []) + list(pipe.get("extra_queries") or []) + list(pipe.get("indic_queries") or [])))
 
 
 def _rotation(queries, k, today):
@@ -138,7 +138,28 @@ def run(runner=subprocess.run, today=None, use_api=None):
             print("query failed:", q, str(e)[:160])
             if "quota" in str(e).casefold() or "403" in str(e):
                 break
+    trusted = {}
     if use_api:
+        # Trusted Indian community-video channels with Creative Commons uploads (the approved v1 sources came from
+        # these). Their uploads are listed with playlistItems (1 unit per 50) - no search quota needed.
+        for tc in pipe.get("trusted_channels") or []:
+            try:
+                ch = ytapi.get("channels", part="contentDetails", id=tc["id"])["items"][0]
+                pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+                ids, tok = [], None
+                while len(ids) < int(tc.get("scan", 2000)):
+                    pg = ytapi.get("playlistItems", part="contentDetails", playlistId=pl, maxResults=50, pageToken=tok)
+                    ids += [i["contentDetails"]["videoId"] for i in pg.get("items", [])]
+                    tok = pg.get("nextPageToken")
+                    if not tok:
+                        break
+                new = [i for i in ids if i not in seen]
+                stats.setdefault("trusted_channel_ids", {})[tc.get("name", tc["id"])] = len(new)
+                for i in new:
+                    trusted[i] = tc.get("name", tc["id"])
+                    pool.append((i, "trusted:" + tc.get("name", tc["id"])))
+            except Exception as e:
+                print("trusted channel failed:", tc.get("name"), str(e)[:160])
         flat = [i for i in _flat_ids(today) if i not in seen]   # ids found by the GitHub Actions flat search
         stats["flat_ids"] = len(flat)
         pool += [(i, "github-flat") for i in flat]
@@ -157,6 +178,8 @@ def run(runner=subprocess.run, today=None, use_api=None):
         if c["id"] in seen:
             stats["duplicates"] += 1; continue
         seen.add(c["id"])
+        if c["id"] in trusted:
+            c["trusted_channel"] = trusted[c["id"]]
         c["tier"], c["tier_reason"] = classify(c, sources)
         c["rights"] = rights.check(c, sources, niche)
         c["pre_score"] = metadata_score((c.get("title") or "") + " " + (c.get("description") or "")[:300], niche["lexicon"])

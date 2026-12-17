@@ -5,48 +5,8 @@
   "channel_id": "UCl4svmRvTuSnnRdahT6J38Q",
   "duration": 1202,
   "views": 5,
-  "likes": 0,
   "url": "https://www.youtube.com/watch?v=r5TSB22n5gw",
   "license": "creative_commons",
-  "definition": "hd",
-  "made_for_kids": false,
-  "licensed_content": false,
-  "published": "2026-06-19T03:20:38Z",
-  "tags": [
-    "#srpofficial",
-    "#shyambiharipaswan",
-    "#entertainment",
-    "#biharientertainment",
-    "#srpentertainment",
-    "#samajikjagrukta",
-    "#channelpromotion",
-    "#garibcreators",
-    "#supportpoorchannels",
-    "#matabehansamman",
-    "#publicawareness",
-    "#jansunwai",
-    "#biharnewstoday",
-    "#shyambiharipaswanofficial",
-    "#socialworker",
-    "#smnews",
-    "#srpindianews",
-    "#biharireporter",
-    "#reporterslife",
-    "#digitalbihar",
-    "#jansamasya",
-    "#breakingnewsbihar",
-    "#srpshorts",
-    "#vlogpromotion",
-    "#helpingcreators",
-    "#biharreporting",
-    "#biharkiawaz",
-    "#samajseva",
-    "#youtubeshorts",
-    "#videopromotion",
-    "#hindinews",
-    "#srpofficialbihar"
-  ],
-  "audio_language": "hi",
   "query": "github-flat",
   "via": "api",
   "tier": "B",
@@ -62,11 +22,14 @@
   },
   "pre_score": 5.5,
   "window": {
-    "start": null,
-    "end": null,
-    "score": 5.5,
-    "cats": [],
-    "text": ""
+    "start": 296.0,
+    "end": 337.0,
+    "score": 2.0,
+    "cats": [
+      "family"
+    ],
+    "text": ",. I I welcome my brothers from my heart. And you too. I also welcome you.",
+    "text_en": "� SRP official, all of them welcome the brothers with their hearts and will continue to do it. Even now and even now. I am going to do the work,"
   },
   "script": {
     "hook": "",
@@ -90,9 +53,10 @@
   "no_minors_confirmed": false,
   "frames_checked": false,
   "watched_final_render": false,
-  "needs_transcript": true,
+  "needs_transcript": false,
   "metadata": {
     "titles": [
+      "What SRP OFFICIAL 's family gave up for this",
       "The moment SRP OFFICIAL  still remembers"
     ],
     "description": "Original clip: \"सोशल मीडिया पर संघर्ष और सफलता की कहानी - आइए मिलकर आगे बढ़ें! रोज रात 8 बजे।\"\" by SRP OFFICIAL \nhttps://www.youtube.com/watch?v=r5TSB22n5gw\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
@@ -104,5 +68,6 @@
     ],
     "ai_disclosure": true,
     "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
-  }
+  },
+  "project": "projects/r5TSB22n5gw"
 }

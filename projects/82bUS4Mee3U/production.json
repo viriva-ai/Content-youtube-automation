@@ -1,6 +1,6 @@
 {
   "thumb_face": true,
-  "updated": "2026-12-17T21:39:33+05:30",
+  "updated": "2026-12-17T22:32:32+05:30",
   "rights_full_ok": true,
   "rights_checked_at": "2026-12-17T21:38:36+05:30",
   "rights_flags": [
@@ -8,7 +8,11 @@
   ],
   "license": "creative_commons",
   "height": 1080,
+  "source_language": "yo",
+  "source": "window",
+  "src_offset_s": 105.63,
+  "busy": 1645729,
   "status": "failed",
-  "stage": "draft",
-  "reason": "no usable emotional window in the transcript"
+  "stage": "creative",
+  "reason": "no emotional story hook: title 'Finding My Fathers Grave' Reporter Maria': too long for the hook band"
 }

@@ -1,0 +1,74 @@
+{
+  "src": "../../sources/r5TSB22n5gw.mp4",
+  "segs": [
+    [
+      4.0,
+      45.0,
+      70,
+      229,
+      220
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      31.0,
+      32.0,
+      "s1",
+      "�"
+    ],
+    [
+      32.0,
+      38.0,
+      "s1",
+      "SRP official, all of them welcome the brothers with their hearts and will continue to do it."
+    ],
+    [
+      38.0,
+      40.0,
+      "s1",
+      "Even now and even now."
+    ],
+    [
+      43.0,
+      45.0,
+      "s1",
+      "I am going to do the work,"
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: SRP OFFICIAL  (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "src_offset_s": 292.0,
+  "source_meta": {
+    "id": "r5TSB22n5gw",
+    "title": "सोशल मीडिया पर संघर्ष और सफलता की कहानी - आइए मिलकर आगे बढ़ें! रोज रात 8 बजे।\"",
+    "channel": "SRP OFFICIAL ",
+    "url": "https://www.youtube.com/watch?v=r5TSB22n5gw",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-45.0 s: speaker head cut off by the frame/crop in 12/12 face frames"
+    ]
+  }
+}

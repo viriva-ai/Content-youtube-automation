@@ -1,0 +1,74 @@
+{
+  "id": "0VbkrSTPVyc",
+  "title": "छेड़छाड़ का विरोध करने पर ख़ूनी संघर्ष में लड़की के पिता की मौत | Today24",
+  "channel": "Today24",
+  "channel_id": "UCZ4RU8mkGLNEu3AkpDHZz1A",
+  "duration": 388,
+  "views": 52,
+  "url": "https://www.youtube.com/watch?v=0VbkrSTPVyc",
+  "license": "creative_commons",
+  "query": "github-flat",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 10.5,
+  "window": {
+    "start": 7.22,
+    "end": 39.58,
+    "score": 3.5,
+    "cats": [
+      "family",
+      "feeling"
+    ],
+    "text": "चेर्चार का विरोद करने पर खुणी संगर्स में लड़की के पिता की मौथ. मौरादभाद के ताना मुदडपाने चेतर के ग्राम महेशप frightened anand माहे चेर्चार के व जाम देने से बाद नहीं रहे हैं।",
+    "text_en": "After the Thank you for watching."
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": false,
+  "metadata": {
+    "titles": [
+      "What Today24's family gave up for this",
+      "The moment Today24 still remembers"
+    ],
+    "description": "Original clip: \"छेड़छाड़ का विरोध करने पर ख़ूनी संघर्ष में लड़की के पिता की मौत | Today24\" by Today24\nhttps://www.youtube.com/watch?v=0VbkrSTPVyc\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  },
+  "project": "projects/0VbkrSTPVyc"
+}

@@ -1,0 +1,17 @@
+{
+  "thumb_face": true,
+  "updated": "2026-12-17T22:28:13+05:30",
+  "rights_full_ok": true,
+  "rights_checked_at": "2026-12-17T21:56:24+05:30",
+  "rights_flags": [
+    "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+  ],
+  "license": "creative_commons",
+  "source_language": "hi",
+  "busy": 1626455,
+  "source": "window",
+  "src_offset_s": 310.76,
+  "status": "failed",
+  "stage": "creative",
+  "reason": "too few usable English lines in the window"
+}

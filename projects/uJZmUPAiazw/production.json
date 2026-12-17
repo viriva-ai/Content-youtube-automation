@@ -1,0 +1,18 @@
+{
+  "thumb_face": true,
+  "updated": "2026-12-17T23:02:49+05:30",
+  "busy": 1645729,
+  "rights_full_ok": true,
+  "rights_checked_at": "2026-12-17T22:55:57+05:30",
+  "rights_flags": [
+    "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+  ],
+  "license": "creative_commons",
+  "height": 1080,
+  "source_language": "hi",
+  "source": "window",
+  "src_offset_s": 0.0,
+  "status": "failed",
+  "stage": "frames",
+  "reason": "frame check failed (burned-in text / tiny faces / head cut off / no face in crop): 0.0-53.58 s: speaker head cut off by the frame/crop in 6/8 face frames; two people of similar size in 4/8 frames: a vertical crop can cut out the speaker. Fix the crop in config.json or reject the source."
+}

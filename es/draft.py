@@ -26,6 +26,8 @@ def project_skeleton(c, transcript, w):
 
 def draft_item(c, transcript, niche):
     wins = best_windows(transcript["native"], niche["lexicon"], *niche.get("window_s", [30, 55]), top=1) if transcript else []
+    if transcript and not wins:  # native-script lexicon missed (e.g. Hindi in Latin/Urdu script): score the full English translation
+        wins = best_windows(transcript["en"], niche["lexicon"], *niche.get("window_s", [30, 55]), top=1)
     if transcript and not wins:
         return None, None
     w = wins[0] if wins else {"start": None, "end": None, "score": c.get("pre_score", 0), "cats": [], "text": ""}
@@ -108,6 +110,8 @@ def run_one(item_id, transcribe=True):
     keep = {k: old[k] for k in ("id", "title", "channel", "channel_id", "duration", "views", "url", "license",
                                  "query", "via", "tier", "tier_reason", "rights", "pre_score") if k in old}
     item, proj = draft_item(keep, tr, niche)
+    if proj:
+        proj["source_language"] = tr["language"]
     if not item:
         print(f"{item_id}: transcript has no emotional window inside {niche.get('window_s')} s; left as is")
         return 0

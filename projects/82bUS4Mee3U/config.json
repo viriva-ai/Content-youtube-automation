@@ -2,11 +2,11 @@
   "src": "../../sources/82bUS4Mee3U.mp4",
   "segs": [
     [
-      110.59,
-      161.73,
-      null,
-      null,
-      null
+      4.0,
+      56.14,
+      366,
+      13,
+      1170
     ]
   ],
   "voices": {
@@ -15,7 +15,98 @@
       0.95
     ]
   },
-  "lines": [],
+  "lines": [
+    [
+      11.0,
+      13.0,
+      "s1",
+      "Thank you for your information."
+    ],
+    [
+      14.0,
+      15.0,
+      "s1",
+      "May God bless you."
+    ],
+    [
+      18.4,
+      19.4,
+      "s1",
+      "Hi, how are you?"
+    ],
+    [
+      20.4,
+      21.4,
+      "s1",
+      "Thank God."
+    ],
+    [
+      22.4,
+      23.4,
+      "s1",
+      "I am glad to see you."
+    ],
+    [
+      24.4,
+      27.4,
+      "s1",
+      "I really saw you and sympathized with you because of your father."
+    ],
+    [
+      28.4,
+      33.4,
+      "s1",
+      "This is the detail of your father. This is the death certificate that I was able to get for you this morning."
+    ],
+    [
+      34.4,
+      35.4,
+      "s1",
+      "Thank you very much."
+    ],
+    [
+      36.4,
+      37.4,
+      "s1",
+      "Just don't cry. It's okay."
+    ],
+    [
+      41.86,
+      44.86,
+      "s1",
+      "Don't cry. You don't starve as one example in your family."
+    ],
+    [
+      45.86,
+      47.86,
+      "s1",
+      "Where everybody is able to feed their father."
+    ],
+    [
+      47.86,
+      48.86,
+      "s1",
+      "Don't cry."
+    ],
+    [
+      49.86,
+      50.86,
+      "s1",
+      "You don't know where your father is."
+    ],
+    [
+      51.86,
+      52.86,
+      "s1",
+      "Nobody knows where your father is."
+    ],
+    [
+      53.86,
+      55.86,
+      "s1",
+      "You don't know where your father is."
+    ]
+  ],
   "title": [
     "",
     ""
@@ -30,5 +121,30 @@
     "set speakers + Kokoro voices",
     "write the 2-line hook band and closing caption",
     "run prepare (crop), tts, plan-inserts, images"
-  ]
+  ],
+  "source_language": "yo",
+  "src_offset_s": 105.63,
+  "source_meta": {
+    "id": "82bUS4Mee3U",
+    "title": "'Finding My Father’s Grave' / Reporter Mariama B Jalloh",
+    "channel": "New Internationalist",
+    "url": "https://www.youtube.com/watch?v=82bUS4Mee3U",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": true,
+    "problems": []
+  },
+  "english_check": {
+    "ok": true,
+    "bad_lines": [],
+    "lines": 15
+  },
+  "voice_detection": {
+    "method": "median pitch (autocorrelation F0) of the window audio",
+    "result": "female",
+    "median_f0_hz": 186.0,
+    "voiced_frames": 1644
+  }
 }

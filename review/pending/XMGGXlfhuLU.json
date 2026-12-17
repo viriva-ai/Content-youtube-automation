@@ -1,0 +1,76 @@
+{
+  "id": "XMGGXlfhuLU",
+  "title": "गाँव से Global तक का सफर 😢 | माँ का संघर्ष, परिवार का साथ और दर्दभरी कहानी | Podcast ",
+  "channel": "Daksh The Mission ",
+  "channel_id": "UCYIETe9lkHJoiVC0ZpSyZGQ",
+  "duration": 707,
+  "views": 100,
+  "url": "https://www.youtube.com/watch?v=XMGGXlfhuLU",
+  "license": "creative_commons",
+  "query": "github-flat",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 7.5,
+  "window": {
+    "start": 314.76,
+    "end": 368.96,
+    "score": 20.62,
+    "cats": [
+      "family",
+      "loss",
+      "turn"
+    ],
+    "text": "I feel proudります.? I proudly tell to my, my colleagues, she is my mom, he is my dad. Where should we go? Shame at all.ch? Recently, we had our honorable Chief Minister. Sorry to hear about that. His mother died. Look at his as well. When his dad died, he never went to his house. ...</? And when his mom died, he was totally attached with his mother.",
+    "text_en": "Look at his father, when A.I's father died, and when his mother died, he was totally attached with his mother."
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": false,
+  "metadata": {
+    "titles": [
+      "Daksh The Mission  lost everything, then this happened",
+      "What Daksh The Mission 's family gave up for this",
+      "The moment Daksh The Mission  still remembers"
+    ],
+    "description": "Original clip: \"गाँव से Global तक का सफर 😢 | माँ का संघर्ष, परिवार का साथ और दर्दभरी कहानी | Podcast \" by Daksh The Mission \nhttps://www.youtube.com/watch?v=XMGGXlfhuLU\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  },
+  "project": "projects/XMGGXlfhuLU"
+}

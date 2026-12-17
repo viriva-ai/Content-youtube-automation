@@ -1,0 +1,146 @@
+{
+  "src": "../../sources/mSyRY3R4sac.mp4",
+  "segs": [
+    [
+      4.0,
+      57.44,
+      14,
+      0,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      4.0,
+      8.0,
+      "s1",
+      "These are 14 various types of inspirational leaders"
+    ],
+    [
+      8.0,
+      14.16,
+      "s1",
+      "throughout the world."
+    ],
+    [
+      14.16,
+      16.16,
+      "s1",
+      "You can shut off the video now."
+    ],
+    [
+      16.16,
+      18.16,
+      "s1",
+      "Thank you, if you would please."
+    ],
+    [
+      18.16,
+      21.16,
+      "s1",
+      "Thank you."
+    ],
+    [
+      21.16,
+      23.16,
+      "s1",
+      "So I have a very interesting family story"
+    ],
+    [
+      23.16,
+      25.16,
+      "s1",
+      "to share with all of you today."
+    ],
+    [
+      25.16,
+      28.16,
+      "s1",
+      "I was born in Kota, Rajasthan, here in India,"
+    ],
+    [
+      28.16,
+      32.16,
+      "s1",
+      "very small village, well a small town, forgive me."
+    ],
+    [
+      32.16,
+      35.16,
+      "s1",
+      "I have an elder brother who is also deaf"
+    ],
+    [
+      35.16,
+      39.44,
+      "s1",
+      "and I have three beautiful sisters hearing"
+    ],
+    [
+      39.44,
+      42.44,
+      "s1",
+      "and then an elder brother who is deaf."
+    ],
+    [
+      42.44,
+      46.44,
+      "s1",
+      "With my parents, when they had the first daughter I was very excited."
+    ],
+    [
+      46.44,
+      49.44,
+      "s1",
+      "The second daughter, very happy."
+    ],
+    [
+      49.44,
+      54.44,
+      "s1",
+      "The third child being male, again it was in 1974"
+    ],
+    [
+      54.44,
+      57.44,
+      "s1",
+      "and when my mother found out he was deaf, he was devastated."
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: India Inclusion Summit (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "src_offset_s": 83.75,
+  "source_meta": {
+    "id": "mSyRY3R4sac",
+    "title": "My Journey and 'Deaf gain'ing an accessible India | Vaibhav Kothari | IIS 2018",
+    "channel": "India Inclusion Summit",
+    "url": "https://www.youtube.com/watch?v=mSyRY3R4sac",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-57.44 s: possible burned-in subtitles (12/12 frames); two people of similar size in 5/12 frames: a vertical crop can cut out the speaker"
+    ]
+  }
+}

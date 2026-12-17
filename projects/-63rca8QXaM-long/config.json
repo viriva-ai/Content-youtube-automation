@@ -1,0 +1,151 @@
+{
+  "src": "../../sources/-63rca8QXaM-long.mp4",
+  "segs": [
+    [
+      0.0,
+      157.33,
+      0,
+      0,
+      0
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      0.0,
+      33.33,
+      "s1",
+      "Subscribe to"
+    ],
+    [
+      33.33,
+      41.33,
+      "s1",
+      "Today, the owner of a business of crores, Ramesh Chandra, has struggled for two bhakts of roti during the Muflisi days."
+    ],
+    [
+      41.33,
+      52.33,
+      "s1",
+      "He went through such a difficult situation when he had so much money that he could either eat two breads or drink a cup of tea."
+    ],
+    [
+      52.33,
+      59.33,
+      "s1",
+      "In such a difficult situation, he took a glass of water and bought two breads, dived and calmed down Jat Ragini."
+    ],
+    [
+      59.33,
+      64.33,
+      "s1",
+      "In the days of struggle, he struggled to save as much money as he could."
+    ],
+    [
+      64.33,
+      69.33,
+      "s1",
+      "But he did not give up and worked hard day and night to get one position."
+    ],
+    [
+      69.33,
+      78.33,
+      "s1",
+      "He said that no matter how big and rich a person may be, he should always spend on serving his mother."
+    ],
+    [
+      78.33,
+      84.33,
+      "s1",
+      "And especially, he should help the people of women, education and the working class."
+    ],
+    [
+      84.33,
+      90.33,
+      "s1",
+      "Even today, many educated women help every month but do not tell their names to anyone."
+    ],
+    [
+      90.33,
+      96.33,
+      "s1",
+      "He said that Gurudev, Rajendra Sureshwar, the blessings of Jayant Sen Sureshwar,"
+    ],
+    [
+      96.33,
+      104.33,
+      "s1",
+      "the inspiration of Gacchandipati Nitya Sen Sureshwar Maharaj has also lit up his spiritual life."
+    ],
+    [
+      104.33,
+      108.33,
+      "s1",
+      "A person should have the desire to honor every religion."
+    ],
+    [
+      108.33,
+      116.33,
+      "s1",
+      "India is the best country in the world, where family and religion are still alive."
+    ],
+    [
+      116.33,
+      122.83,
+      "s1",
+      "Thank"
+    ],
+    [
+      122.83,
+      124.83,
+      "s1",
+      "Thank You, who is?"
+    ],
+    [
+      124.83,
+      128.83,
+      "s1",
+      "Thankly, Gurudev, Chaturmaska Nivedan, Rameshれて, Chandra Bandari, Chaturmaska Nivedan, Chaturmaska Nivedan, Chaturmaska Nivedan, Chaturmaska Nivedan, Chaturmaska Nivedan, Chaturmaska Nivedan, Chaturmaska Nivedan, Chaturmas?"
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: Jagruk Times (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "format": "long",
+  "source_language": "hi",
+  "window_score": 2.5,
+  "window_cats": [
+    "turn"
+  ],
+  "src_offset_s": 0.0,
+  "source_meta": {
+    "id": "-63rca8QXaM",
+    "title": "जालोर : पानी मे ब्रेड डुबोकर भूख शांत की पर संघर्ष से नहीं घबराए भंडारी रत्न,मेहनत कर पाया मुकाम",
+    "channel": "Jagruk Times",
+    "url": "https://www.youtube.com/watch?v=-63rca8QXaM",
+    "tier_reason": "Creative Commons BY"
+  },
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "0.0-157.33 s: possible burned-in subtitles (19/20 frames); speaker head cut off by the frame/crop in 18/20 face frames"
+    ]
+  }
+}

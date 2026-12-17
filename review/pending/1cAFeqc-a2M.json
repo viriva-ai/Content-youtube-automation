@@ -1,0 +1,74 @@
+{
+  "id": "1cAFeqc-a2M",
+  "title": "बाप ने बेटे को किया बेदखल Emotional Story | #Haryanvi_Natak | #हरियाणवी_नाटक BYN Films",
+  "channel": "BYN Film's",
+  "channel_id": "UCbi2Uuxiw2wPbX3Guk974sQ",
+  "duration": 1726,
+  "views": 28779,
+  "url": "https://www.youtube.com/watch?v=1cAFeqc-a2M",
+  "license": "creative_commons",
+  "query": "github-flat",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "licensedContent=true (a Content ID partner claimed it) - confirm the uploader owns it",
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 5.5,
+  "window": {
+    "start": 1487.82,
+    "end": 1527.82,
+    "score": 6.0,
+    "cats": [
+      "family"
+    ],
+    "text": "ॐ ॐ जबान की तुट्योडडी।। �, बेटा, मेरी बा� अगी? बता दिए तर्ति? बेटा, मेरी बाद सून। बेटा, म बाद सून। तू समझा इसने?",
+    "text_en": ""
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": false,
+  "metadata": {
+    "titles": [
+      "What BYN Film's's family gave up for this",
+      "The moment BYN Film's still remembers"
+    ],
+    "description": "Original clip: \"बाप ने बेटे को किया बेदखल Emotional Story | #Haryanvi_Natak | #हरियाणवी_नाटक BYN Films\" by BYN Film's\nhttps://www.youtube.com/watch?v=1cAFeqc-a2M\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  },
+  "project": "projects/1cAFeqc-a2M"
+}

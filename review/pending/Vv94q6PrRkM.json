@@ -5,35 +5,8 @@
   "channel_id": "UCRJvSSe_LjE8FqKJIaiuN2Q",
   "duration": 307,
   "views": 3575,
-  "likes": 4,
   "url": "https://www.youtube.com/watch?v=Vv94q6PrRkM",
   "license": "creative_commons",
-  "definition": "hd",
-  "made_for_kids": false,
-  "licensed_content": false,
-  "published": "2025-10-26T14:15:03Z",
-  "tags": [
-    "education is the key of success",
-    "motivational story in english",
-    "inspiring story",
-    "education motivation video",
-    "value of education",
-    "success motivation",
-    "real life motivational story",
-    "education power",
-    "never give up story",
-    "motivational short film",
-    "inspirational story of students",
-    "importance of education",
-    "student motivation video",
-    "hard work success story",
-    "life changing motivation",
-    "education success story",
-    "Moral story",
-    "motivational story",
-    "Educational story"
-  ],
-  "audio_language": "hi",
   "query": "github-flat",
   "via": "api",
   "tier": "B",
@@ -49,11 +22,14 @@
   },
   "pre_score": 7.5,
   "window": {
-    "start": null,
-    "end": null,
-    "score": 7.5,
-    "cats": [],
-    "text": ""
+    "start": 189.75,
+    "end": 226.87,
+    "score": 1.5,
+    "cats": [
+      "feeling"
+    ],
+    "text": "बटा, इत इतना मत थक अराम कर ले। दीपक बस म�도 बस मुस् वहाँ भी संगर्ष खतम नहीं रहा। कभी फीस भरने के लिए टुशिन पढ़ा था, कभी होटम में बर्तं धोता, , � लेकिन उसके सपने की आग बूजी नहीं।",
+    "text_en": "Saal dar saal bit te gaye, Deepak mình aapne gaon ke school se achche angkoon ke saath Phir usne k đangaar engineering ki pravesh pariksha di. Aapko laga, itna garib lad?ka kaise pass karega? Lekin Deepak ne sabko chauka diya. Usne chhatra vrutti hasil ki. Ab bhi sangharsh khatm nahi hua. Kabhi fees bharne ke liye, tution padha tha, kabhi hotel me batand dha, Lek?n uske sapne ki aag buji nahi."
   },
   "script": {
     "hook": "",
@@ -77,7 +53,7 @@
   "no_minors_confirmed": false,
   "frames_checked": false,
   "watched_final_render": false,
-  "needs_transcript": true,
+  "needs_transcript": false,
   "metadata": {
     "titles": [
       "The moment Story check still remembers"
@@ -91,5 +67,6 @@
     ],
     "ai_disclosure": true,
     "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
-  }
+  },
+  "project": "projects/Vv94q6PrRkM"
 }

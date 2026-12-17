@@ -30,16 +30,26 @@ def _segs(it, total, label):
     return out
 
 
-def transcribe(audio_path, model_size="small", pick=None):
+def _model_size():
+    """config/pipeline.yaml production.whisper_model (default medium: 'small' hallucinated on Hindi/Hinglish in tests)."""
+    try:
+        from .common import load_yaml
+        return (load_yaml("pipeline.yaml").get("production") or {}).get("whisper_model", "medium")
+    except Exception:
+        return "medium"
+
+
+def transcribe(audio_path, model_size=None, pick=None):
     """Native-language pass over the whole file. The English translation pass runs only over the window that
     pick(native) chooses (+/- 2 s); without pick it translates everything (2x the CPU time)."""
     import os
     from faster_whisper import WhisperModel
+    model_size = model_size or _model_size()
     print(f"loading whisper {model_size} (first run downloads it from Hugging Face)", flush=True)
     m = WhisperModel(model_size, device="cpu", compute_type="int8")
     audio = load_audio(audio_path); total = len(audio) / 16000
     print(f"audio {total:.0f} s, model {model_size}, threads {os.cpu_count()}", flush=True)
-    segs, info = m.transcribe(audio, vad_filter=True)
+    segs, info = m.transcribe(audio, vad_filter=True, condition_on_previous_text=False)
     native = _segs(segs, total, f"transcribe ({info.language})")
     en = native
     if info.language != "en":
@@ -47,12 +57,12 @@ def transcribe(audio_path, model_size="small", pick=None):
         w = pick(native) if pick else None
         if w:
             off = max(0.0, w[0] - 2.0); a = int(off * 16000); b = min(len(audio), int((w[1] + 2.0) * 16000))
-        tsegs, _ = m.transcribe(audio[a:b], task="translate", vad_filter=True)
+        tsegs, _ = m.transcribe(audio[a:b], task="translate", vad_filter=True, condition_on_previous_text=False, temperature=0.0)
         en = [{**s, "start": s["start"] + off, "end": s["end"] + off} for s in _segs(tsegs, (b - a) / 16000, "translate")]
     return {"language": info.language, "native": native, "en": en}
 
 
-def for_candidate(c, model_size="small", pick=None):
+def for_candidate(c, model_size=None, pick=None):
     from .common import ROOT
     local = ROOT / "sources" / f"{c['id']}.mp4"
     if local.exists():  # handed-off source (see es/handoff.py); no YouTube download needed

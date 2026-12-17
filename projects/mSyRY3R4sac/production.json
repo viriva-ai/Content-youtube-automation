@@ -1,11 +1,16 @@
 {
   "thumb_face": true,
-  "updated": "2026-12-17T21:44:31+05:30",
+  "updated": "2026-12-17T21:47:32+05:30",
   "rights_full_ok": true,
   "rights_checked_at": "2026-12-17T21:44:31+05:30",
   "rights_flags": [
     "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
   ],
   "license": "creative_commons",
-  "height": 1080
+  "height": 1080,
+  "source": "window",
+  "src_offset_s": 83.75,
+  "status": "failed",
+  "stage": "frames",
+  "reason": "frame check failed (burned-in text / tiny faces / head cut off / no face in crop): 4.0-57.44 s: possible burned-in subtitles (12/12 frames); two people of similar size in 5/12 frames: a vertical crop can cut out the speaker. Fix the crop in config.json or reject the source."
 }

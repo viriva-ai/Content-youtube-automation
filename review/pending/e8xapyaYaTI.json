@@ -5,33 +5,8 @@
   "channel_id": "UCPRfhV8KaEiPfQgyJHMo0Bw",
   "duration": 1949,
   "views": 730,
-  "likes": 3,
   "url": "https://www.youtube.com/watch?v=e8xapyaYaTI",
   "license": "creative_commons",
-  "definition": "hd",
-  "made_for_kids": false,
-  "licensed_content": false,
-  "published": "2026-10-10T08:00:16Z",
-  "tags": [
-    "Naina IPS story",
-    "IPS emotional story",
-    "Hindi emotional story",
-    "गरीब बहू की कहानी",
-    "Hindi kahani",
-    "motivational story Hindi",
-    "IPS officer story",
-    "emotional kahani",
-    "heart touching story",
-    "माँ बेटी की कहानी",
-    "women empowerment story",
-    "struggle to success",
-    "village story Hindi",
-    "Indian story",
-    "Hindi Shorts",
-    "emotional video Hindi",
-    "IPS madam story"
-  ],
-  "audio_language": null,
   "query": "ips officer struggle story",
   "via": "api",
   "tier": "B",
@@ -47,11 +22,15 @@
   },
   "pre_score": 5.5,
   "window": {
-    "start": null,
-    "end": null,
-    "score": 5.5,
-    "cats": [],
-    "text": ""
+    "start": 204.64,
+    "end": 254.56,
+    "score": 10.5,
+    "cats": [
+      "feeling",
+      "turn"
+    ],
+    "text": "Naina, you can do it. Now the dream wasn't just a dream. It had become a destination. Today, it's a test of hard work. Naina, you can do it. Now the dream wasn't just a dream. It had become a destination. Today, it's a test of hard work. The girl who had learned to fight against emotions, today she had come to test it.",
+    "text_en": "Naina, you can do it. Now the dream wasn't just a dream. It had become a destination. Today, it's a test of hard work. Naina, you can do it. Now the dream wasn't just a dream. It had become a destination. Today, it's a test of hard work. The girl who had learned to fight against emotions, today she had come to test it."
   },
   "script": {
     "hook": "",
@@ -75,7 +54,7 @@
   "no_minors_confirmed": false,
   "frames_checked": false,
   "watched_final_render": false,
-  "needs_transcript": true,
+  "needs_transcript": false,
   "metadata": {
     "titles": [
       "The moment कहानी एक एहसास still remembers"
@@ -89,5 +68,6 @@
     ],
     "ai_disclosure": true,
     "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
-  }
+  },
+  "project": "projects/e8xapyaYaTI"
 }

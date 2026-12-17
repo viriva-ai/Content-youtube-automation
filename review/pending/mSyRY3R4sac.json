@@ -5,46 +5,8 @@
   "channel_id": "UCwLvMOal6vZxdIJEerMF6Uw",
   "duration": 829,
   "views": 3319,
-  "likes": 104,
   "url": "https://www.youtube.com/watch?v=mSyRY3R4sac",
   "license": "creative_commons",
-  "definition": "hd",
-  "made_for_kids": false,
-  "licensed_content": false,
-  "published": "2019-02-24T17:26:43Z",
-  "tags": [
-    "Inclusion",
-    "Disability",
-    "IIS",
-    "India Inclusion Summit",
-    "IIS2018",
-    "Diversity",
-    "D&I",
-    "Community",
-    "Disabled",
-    "Person with Disability",
-    "PWD",
-    "Inclusive India",
-    "Bangalore",
-    "Event",
-    "SAP",
-    "Allegis",
-    "ANZ",
-    "Dell",
-    "EMC",
-    "CISCO",
-    "EnAble India",
-    "Om Metals",
-    "Entrepreneur",
-    "Businessman",
-    "Speech and Hearing Impaired",
-    "Deafness",
-    "Deaf Mute",
-    "SHI",
-    "Sign Language",
-    "American Sign Language"
-  ],
-  "audio_language": "en-GB",
   "query": "disabled achiever inspiring story india",
   "via": "api",
   "tier": "B",
@@ -60,11 +22,16 @@
   },
   "pre_score": 2.5,
   "window": {
-    "start": null,
-    "end": null,
-    "score": 2.5,
-    "cats": [],
-    "text": ""
+    "start": 87.75,
+    "end": 141.19,
+    "score": 21.5,
+    "cats": [
+      "family",
+      "gratitude",
+      "turn"
+    ],
+    "text": "These are 14 various types of inspirational leaders throughout the world. You can shut off the video now. Thank you, if you would please. Thank you. So I have a very interesting family story to share with all of you today. I was born in Kota, Rajasthan, here in India, very small village, well a small town, forgive me. I have an elder brother who is also deaf and I have three beautiful sisters hearing and then an elder brother who is deaf. With my parents, when they had the first daughter I was very excited. The second daughter, very happy. The third child being male, again it was in 1974 and when my mother found out he was deaf, he was devastated.",
+    "text_en": "These are 14 various types of inspirational leaders throughout the world. You can shut off the video now. Thank you, if you would please. Thank you. So I have a very interesting family story to share with all of you today. I was born in Kota, Rajasthan, here in India, very small village, well a small town, forgive me. I have an elder brother who is also deaf and I have three beautiful sisters hearing and then an elder brother who is deaf. With my parents, when they had the first daughter I was very excited. The second daughter, very happy. The third child being male, again it was in 1974 and when my mother found out he was deaf, he was devastated."
   },
   "script": {
     "hook": "",
@@ -88,9 +55,10 @@
   "no_minors_confirmed": false,
   "frames_checked": false,
   "watched_final_render": false,
-  "needs_transcript": true,
+  "needs_transcript": false,
   "metadata": {
     "titles": [
+      "What India Inclusion Summit's family gave up for this",
       "The moment India Inclusion Summit still remembers"
     ],
     "description": "Original clip: \"My Journey and 'Deaf gain'ing an accessible India | Vaibhav Kothari | IIS 2018\" by India Inclusion Summit\nhttps://www.youtube.com/watch?v=mSyRY3R4sac\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
@@ -102,5 +70,6 @@
     ],
     "ai_disclosure": true,
     "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
-  }
+  },
+  "project": "projects/mSyRY3R4sac"
 }

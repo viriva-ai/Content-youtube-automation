@@ -1,6 +1,6 @@
 {
   "thumb_face": true,
-  "updated": "2026-12-17T21:38:33+05:30",
+  "updated": "2026-12-17T22:25:34+05:30",
   "rights_full_ok": true,
   "rights_checked_at": "2026-12-17T21:34:23+05:30",
   "rights_flags": [
@@ -8,7 +8,14 @@
   ],
   "license": "creative_commons",
   "height": 1080,
+  "source_language": "hi",
+  "source": "window",
+  "src_offset_s": 245.91,
   "status": "failed",
-  "stage": "draft",
-  "reason": "no usable emotional window in the transcript"
+  "stage": "frames",
+  "reason": "frame check failed (burned-in text / tiny faces / head cut off / no face in crop): 4.0-41.31 s: speaker face visible in only 3/12 sampled frames; speaker head cut off by the frame/crop in 3/3 face frames. Fix the crop in config.json or reject the source.",
+  "busy": 1640390,
+  "long_status": "failed",
+  "long_stage": "draft",
+  "long_reason": "no emotional 150-420 s window in the transcript"
 }

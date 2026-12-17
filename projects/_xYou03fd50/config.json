@@ -1,0 +1,135 @@
+{
+  "src": "../../sources/_xYou03fd50.mp4",
+  "segs": [
+    [
+      4.0,
+      41.31,
+      296,
+      0,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      4.0,
+      6.0,
+      "s1",
+      "What happened, Koko?"
+    ],
+    [
+      6.0,
+      8.0,
+      "s1",
+      "Let's go home."
+    ],
+    [
+      8.0,
+      10.0,
+      "s1",
+      "Let's go home."
+    ],
+    [
+      10.0,
+      12.0,
+      "s1",
+      "Let's go home."
+    ],
+    [
+      12.0,
+      14.0,
+      "s1",
+      "Let's go home."
+    ],
+    [
+      14.0,
+      16.0,
+      "s1",
+      "Let's go home."
+    ],
+    [
+      16.0,
+      18.0,
+      "s1",
+      "Let's go home."
+    ],
+    [
+      18.0,
+      23.94,
+      "s1",
+      "Koko, let's go home."
+    ],
+    [
+      23.94,
+      25.94,
+      "s1",
+      "Koko, let's go home."
+    ],
+    [
+      25.94,
+      30.85,
+      "s1",
+      "Okay."
+    ],
+    [
+      30.85,
+      32.85,
+      "s1",
+      "Let's go home."
+    ],
+    [
+      32.85,
+      37.31,
+      "s1",
+      "I am very thankful to him."
+    ],
+    [
+      37.31,
+      39.31,
+      "s1",
+      "Nothing happened to him."
+    ],
+    [
+      39.31,
+      41.31,
+      "s1",
+      "No money, no money, no money."
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: MK Family Vlogs (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "source_language": "hi",
+  "src_offset_s": 245.91,
+  "source_meta": {
+    "id": "_xYou03fd50",
+    "title": "\"My Interview Journey: Rejection & Lessons Learned\" || मेरा जॉब नहीं हुआ रिजेक्ट हो गया इंटरव्यू",
+    "channel": "MK Family Vlogs",
+    "url": "https://www.youtube.com/watch?v=_xYou03fd50",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-41.31 s: speaker face visible in only 3/12 sampled frames; speaker head cut off by the frame/crop in 3/3 face frames"
+    ]
+  }
+}

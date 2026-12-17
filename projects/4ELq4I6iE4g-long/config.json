@@ -1,0 +1,235 @@
+{
+  "src": "../../sources/4ELq4I6iE4g-long.mp4",
+  "segs": [
+    [
+      0.0,
+      276.34,
+      0,
+      0,
+      0
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      0.0,
+      2.0,
+      "s1",
+      "bịjewelry"
+    ],
+    [
+      2.0,
+      4.0,
+      "s1",
+      "is the được"
+    ],
+    [
+      4.0,
+      33.87,
+      "s1",
+      "the"
+    ],
+    [
+      33.87,
+      35.87,
+      "s1",
+      "the"
+    ],
+    [
+      35.87,
+      37.87,
+      "s1",
+      "the"
+    ],
+    [
+      37.87,
+      41.87,
+      "s1",
+      "the ở"
+    ],
+    [
+      41.87,
+      43.87,
+      "s1",
+      "the"
+    ],
+    [
+      43.87,
+      45.87,
+      "s1",
+      "the"
+    ],
+    [
+      45.87,
+      47.87,
+      "s1",
+      "the"
+    ],
+    [
+      47.87,
+      49.87,
+      "s1",
+      "the"
+    ],
+    [
+      49.87,
+      51.87,
+      "s1",
+      "the"
+    ],
+    [
+      51.87,
+      53.87,
+      "s1",
+      "the"
+    ],
+    [
+      53.87,
+      55.87,
+      "s1",
+      "How far are you?"
+    ],
+    [
+      55.87,
+      57.87,
+      "s1",
+      "4-5 km."
+    ],
+    [
+      57.87,
+      66.66,
+      "s1",
+      "I have two."
+    ],
+    [
+      66.66,
+      68.66,
+      "s1",
+      "My husband and I have two children."
+    ],
+    [
+      68.66,
+      70.66,
+      "s1",
+      "My children study."
+    ],
+    [
+      70.66,
+      72.66,
+      "s1",
+      "And what does?"
+    ],
+    [
+      72.66,
+      74.66,
+      "s1",
+      "Now?"
+    ],
+    [
+      74.66,
+      76.66,
+      "s1",
+      "They used to work盾 on fields.りました."
+    ],
+    [
+      76.66,
+      78.66,
+      "s1",
+      "They used to go."
+    ],
+    [
+      78.66,
+      80.66,
+      "s1",
+      "Now they can't."
+    ],
+    [
+      80.66,
+      82.66,
+      "s1",
+      "Why?"
+    ],
+    [
+      82.66,
+      84.66,
+      "s1",
+      "They have heart surgery."
+    ],
+    [
+      84.66,
+      86.66,
+      "s1",
+      "So they can't."
+    ],
+    [
+      86.66,
+      88.66,
+      "s1",
+      "?"
+    ],
+    [
+      88.66,
+      105.55,
+      "s1",
+      "I do some household work, then I go to his work and do it there."
+    ],
+    [
+      105.55,
+      107.55,
+      "s1",
+      "Where do you work?"
+    ],
+    [
+      107.55,
+      109.55,
+      "s1",
+      "At brother Apal's place."
+    ],
+    [
+      268.34,
+      276.34,
+      "s1",
+      "How do you see the people coming from outside? How do you understand that these people are coming here?"
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: CCA - ChalChitra Abhiyaan (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "format": "long",
+  "source_language": "hi",
+  "window_score": 2.0,
+  "window_cats": [
+    "family"
+  ],
+  "src_offset_s": 0.0,
+  "source_meta": {
+    "id": "4ELq4I6iE4g",
+    "title": "पहाड़ी महिला के संघर्ष की कहानी|| The Story of a Mountain Woman's Struggle- A CCA report",
+    "channel": "CCA - ChalChitra Abhiyaan",
+    "url": "https://www.youtube.com/watch?v=4ELq4I6iE4g",
+    "tier_reason": "Creative Commons BY"
+  },
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "0.0-276.34 s: speaker face visible in only 6/20 sampled frames; speaker head cut off by the frame/crop in 2/6 face frames"
+    ]
+  }
+}

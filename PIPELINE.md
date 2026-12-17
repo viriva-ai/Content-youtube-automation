@@ -40,6 +40,11 @@ Routine prompt: `ready_to_upload/ROUTINE_PROMPT.txt` (must be pasted into routin
 | layout: top pink band (0-300 px) empty on sampled frames, inserts end (y 1140) above the hook (y 1170) | produce.layout_check |
 | thumbnail: real footage frame with one full large face, no insert, top band clean | produce.thumb_frame |
 | duplicate: source and title never used/uploaded; protected ids never re-uploaded | produce.stage_item, run_slot.py |
+| language: Whisper-detected source language must NOT be English (main path = Indian non-English speech translated to English); English sources are never re-dubbed; `source_language` is recorded on every item | produce (after transcription), stage_item |
+| English dub lines: <= 8 % broken lines (dangling endings, ",.", fragments, garbled phrases); filler lines dropped | es/quality.english_ok, clean_lines |
+| host/show intros: intro lines trimmed at window edges, inside the story -> fail; long: no-face logo slates/cutaways >= 1 s cut, none >= 2 s left | es/quality.clean_lines, produce.cut_slates, es/render_long.py |
+| long title card: placed in the first region (top / low / left / right) that overlaps no detected face; overlap -> fail | es/render_long.py, stage_item |
+| long tags/description: no "shorts" tags | stage_item |
 
 ## Formats
 - **Short** (es/render.py): 1080x1920. Top pink band empty (YouTube CC), speaker panel y 300-1145, inserts
@@ -86,6 +91,7 @@ long: long_status/long_stage/long_reason).
 - Custom thumbnails need channel phone verification (https://www.youtube.com/verify); until then thumbnails/set returns 403 and YouTube picks a frame.
 - Private analytics (retention) needs the YouTube Analytics API on Google project 165192673385; only public stats today.
 - search.list quota is small: the box runs `api_queries_per_run` (30) rotating queries; breadth comes from GitHub's flat search.
+- Source priority: Indian-language audio (API defaultAudioLanguage hi/ta/te/kn/ml/mr/bn/gu/pa/ur or Indic-script title) first; likely-English sources last. Queries: `discovery.indic_queries`.
 - Voice detection is pitch only (rough); ambiguous voices are rejected, not guessed. Hooks are rule-based: many sources are rejected for having no usable emotional title.
 - Insert images come from a free no-key service (image.pollinations.ai, 886x665 with a watermark): the watermark strip is cropped, then OCR must find no text; failures are regenerated or the item waits.
 - YouTube downloads use yt-dlp on the box (`yt-dlp.conf`); YouTube can rate-limit / bot-check the box.

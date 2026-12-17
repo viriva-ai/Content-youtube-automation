@@ -12,5 +12,9 @@
   "src_offset_s": 281.86,
   "status": "failed",
   "stage": "frames",
-  "reason": "frame check failed (burned-in text / tiny faces / head cut off / no face in crop): 4.0-58.0 s: speaker head cut off by the frame/crop in 8/11 face frames. Fix the crop in config.json or reject the source."
+  "reason": "frame check failed (burned-in text / tiny faces / head cut off / no face in crop): 4.0-58.0 s: speaker head cut off by the frame/crop in 8/11 face frames. Fix the crop in config.json or reject the source.",
+  "long_status": "failed",
+  "long_stage": "language",
+  "long_reason": "source is already English: no English AI re-dub",
+  "source_language": "en"
 }

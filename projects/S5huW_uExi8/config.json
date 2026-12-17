@@ -1,0 +1,106 @@
+{
+  "src": "../../sources/S5huW_uExi8.mp4",
+  "segs": [
+    [
+      4.0,
+      51.99,
+      472,
+      6,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      14.0,
+      27.82,
+      "s1",
+      "After that, I practiced at home and started feeding the girls in my village."
+    ],
+    [
+      27.82,
+      37.24,
+      "s1",
+      "The girls would call me and they were very upset and they would say, where are these girls going?"
+    ],
+    [
+      37.24,
+      44.24,
+      "s1",
+      "All these questionsんで"
+    ],
+    [
+      44.24,
+      46.24,
+      "s1",
+      "Who all should I have answered?"
+    ],
+    [
+      46.24,
+      48.24,
+      "s1",
+      "I was the only father in support"
+    ],
+    [
+      48.24,
+      49.24,
+      "s1",
+      "?"
+    ],
+    [
+      49.24,
+      49.32,
+      "s1",
+      "I started teaching girls"
+    ],
+    [
+      49.32,
+      51.24,
+      "s1",
+      "Today�� I go to my village to teach 3 buses outside"
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: CCA - ChalChitra Abhiyaan (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "source_language": "hi",
+  "src_offset_s": 272.7,
+  "source_meta": {
+    "id": "S5huW_uExi8",
+    "title": "एक मुस्लिम महिला कोच का संघर्ष | The Glorious Struggle of a Muslim Woman Coach -CCA",
+    "channel": "CCA - ChalChitra Abhiyaan",
+    "url": "https://www.youtube.com/watch?v=S5huW_uExi8",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": true,
+    "problems": []
+  },
+  "english_check": {
+    "ok": false,
+    "bad_lines": [
+      "All these questionsんで.",
+      "?",
+      "Today�� I go to my village to teach 3 buses outside."
+    ],
+    "lines": 8
+  }
+}

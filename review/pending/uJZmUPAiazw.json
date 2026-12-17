@@ -1,0 +1,74 @@
+{
+  "id": "uJZmUPAiazw",
+  "title": "IAS अधिकारी हितेश मीना कीहितेश मीना IAS: संघर्ष से सफलता तक की यात्रा!",
+  "channel": "Digital biography",
+  "channel_id": "UC_7F-JqbH-1fn3KRr8PBn3Q",
+  "duration": 177,
+  "views": 110,
+  "url": "https://www.youtube.com/watch?v=uJZmUPAiazw",
+  "license": "creative_commons",
+  "query": "github-flat",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 4.5,
+  "window": {
+    "start": 0.0,
+    "end": 53.58,
+    "score": 7.5,
+    "cats": [
+      "family",
+      "feeling"
+    ],
+    "text": "हितेश मीना एक ऐसा नाम जो बहुत चमकता है वो एक IA सवसर है वो राजस्थान के एक छोटे से आदिवासी गाव से है जिनदगी आसान नहीं थी बचपन में उनका गाव बहुत दूर था लोग गरीब थे लेकिन हितेश के पास एक सपना था वो कुछ अलग करना चाहते थे। हितेश के माता पिता साधारन किजान थे। बच्चों को पालने के लिए बहुत महनत करते थे। उन्हें शिक्षा की शक्ति पर विश्वास था। वो जानते थे कि अच्छी जिंदगी की यही कुंजी है। हितेश ने बहुत महनत से परहाई की। परहाई में वो हमेशा आगे रहे। वो जानते थे कि उन्हें अपने परिवार और समाज के लिए सपहल होना है। हितेश ने अपने गाम से ही स्कूल खतम किया। उसके बाद उन्होंने बैचलर औफ टेक्नोलोजी की डिग्री लिए। यह उनके लिए बहुत बढ़ा कदम था। अपने परिवार में वो पहले व्यट्ति थे जो college गए।",
+    "text_en": "Hitesh Meena, a very bright name, is an IAS officer. He is from a small tribal village in Rajasthan. Life was not easy in his childhood. His village was very far away. People were poor. But Hitesh had a dream. He wanted to do something different. Hitesh's parents were ordinary farmers. They worked very hard to raise their children. They believed in the power of education. They knew that this was the key to a good life. Hitesh studied very hard. He always stayed ahead in studies. He knew that he had to succeed for his family and the society. Hitesh finished school from his village. After that he took a degree in Bachelor of Technology. This was a big step for him. He was the first person in his family who went to college."
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": false,
+  "metadata": {
+    "titles": [
+      "What Digital biography's family gave up for this",
+      "The moment Digital biography still remembers"
+    ],
+    "description": "Original clip: \"IAS अधिकारी हितेश मीना कीहितेश मीना IAS: संघर्ष से सफलता तक की यात्रा!\" by Digital biography\nhttps://www.youtube.com/watch?v=uJZmUPAiazw\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  },
+  "project": "projects/uJZmUPAiazw"
+}

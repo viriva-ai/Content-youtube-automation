@@ -5,38 +5,8 @@
   "channel_id": "UCM2zcgmD0GuICJEaYaUkcJg",
   "duration": 314,
   "views": 31,
-  "likes": 1,
   "url": "https://www.youtube.com/watch?v=_xYou03fd50",
   "license": "creative_commons",
-  "definition": "hd",
-  "made_for_kids": false,
-  "licensed_content": false,
-  "published": "2025-09-03T16:12:35Z",
-  "tags": [
-    "career coaching",
-    "career development",
-    "career growth",
-    "career guidance",
-    "hindi podcast",
-    "how to handle rejection in interview",
-    "how to handle rejection in job interviews",
-    "interview prep",
-    "interview rejection",
-    "interview tips",
-    "job application",
-    "job hunt tips",
-    "job hunting",
-    "job interview rejection",
-    "job search",
-    "job search hacks",
-    "job search strategies",
-    "rejected from job interview",
-    "rejection interview",
-    "short video",
-    "why am i getting rejected in interviews",
-    "youtube shorts"
-  ],
-  "audio_language": "hi",
   "query": "github-flat",
   "via": "api",
   "tier": "B",
@@ -52,11 +22,15 @@
   },
   "pre_score": 5.5,
   "window": {
-    "start": null,
-    "end": null,
-    "score": 5.5,
-    "cats": [],
-    "text": ""
+    "start": 249.91,
+    "end": 287.22,
+    "score": 3.5,
+    "cats": [
+      "gratitude",
+      "struggle"
+    ],
+    "text": "What happened, Koko? Let's go home. Let's go home. Let's go home. Let's go home. Let's go home. Let's go home. Koko, let's go home. Koko, let's go home. Okay. Let's go home. I am very thankful to him. Nothing happened to him. No money, no money, no money.",
+    "text_en": "What happened, Koko? Let's go home. Let's go home. Let's go home. Let's go home. Let's go home. Let's go home. Koko, let's go home. Koko, let's go home. Okay. Let's go home. I am very thankful to him. Nothing happened to him. No money, no money, no money."
   },
   "script": {
     "hook": "",
@@ -80,7 +54,7 @@
   "no_minors_confirmed": false,
   "frames_checked": false,
   "watched_final_render": false,
-  "needs_transcript": true,
+  "needs_transcript": false,
   "metadata": {
     "titles": [
       "The moment MK Family Vlogs still remembers"
@@ -94,5 +68,6 @@
     ],
     "ai_disclosure": true,
     "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
-  }
+  },
+  "project": "projects/_xYou03fd50"
 }

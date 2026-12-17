@@ -1,0 +1,14 @@
+{
+  "thumb_face": true,
+  "updated": "2026-12-17T22:16:56+05:30",
+  "rights_full_ok": true,
+  "rights_checked_at": "2026-12-17T22:08:05+05:30",
+  "rights_flags": [
+    "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+  ],
+  "license": "creative_commons",
+  "source_language": "hi",
+  "long_status": "failed",
+  "long_stage": "frames",
+  "long_reason": "frame check failed (burned-in text / tiny faces / head cut off / no face in crop): 0.0-157.33 s: possible burned-in subtitles (19/20 frames); speaker head cut off by the frame/crop in 18/20 face frames. Fix the crop in config.json or reject the source."
+}

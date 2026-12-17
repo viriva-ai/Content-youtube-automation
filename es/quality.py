@@ -65,13 +65,24 @@ def wrap2(text, width=22):
 def make_hook(source_title, en_lines, gender):
     """Returns (hook, origin) or (None, reasons). gender in {'male','female'} picks He/She for transcript facts."""
     tried = []
-    head = re.split(r"[|:#()\[\]]|\s[-–—]\s", source_title or "")[0].strip(" !?.,'\"")
-    head = re.sub(r"[^A-Za-z0-9\s'.,!?&-]", "", head).strip()
-    head = re.sub(r"\s+", " ", head)
-    if head:
+    # bilingual titles ("हिंदी शीर्षक | English title - CCA"): try every English part of the title
+    st_ = re.sub(r"\s*[-–—]\s*(a\s+)?cca(\s+report)?\s*$", "", source_title or "", flags=re.I)
+    for part in re.split(r"[|:#()\[\]]|\s[-–—]\s", st_):
+        if re.search(r"[^\x00-\x7f]", part):
+            continue
+        head = re.sub(r"\b(cca|cca report|report|video volunteers|full video|watch)\b\s*$", "", part.strip(), flags=re.I)
+        head = re.sub(r"[^A-Za-z0-9\s'.,!?&-]", "", head).strip(" !?.,'\"-")
+        head = re.sub(r"\s+", " ", head)
+        if not head:
+            continue
+        if head.isupper() or head == head.lower():
+            head = head.capitalize()
         ok, why = hook_ok(head)
         if ok and wrap2(head):
             return head, "source title"
+        short = re.sub(r"^(the|a|an)\s+", "", head, flags=re.I)
+        if short != head and hook_ok(short.capitalize())[0] and wrap2(short.capitalize()):
+            return short[0].upper() + short[1:], "source title"
         tried.append(f"title '{head[:40]}': {', '.join(why) or 'does not fit 2 lines'}")
     P, poss = ("She", "her") if gender == "female" else ("He", "his") if gender == "male" else (None, None)
     # facts come from the source title (the uploader's own claim) and the spoken transcript, never invented
@@ -232,8 +243,16 @@ def line_problems(text):
         p.append("repeated word")
     if re.search(r"\b(some of (bad|good|the) \w+ stuff|was like,|i just was|you to \w+ your)\b", t, re.I):
         p.append("ungrammatical phrase")
-    if len(w) < 3:
+    if len(w) < 2:
         p.append("fragment")
+    if re.search(r"[^\x00-\x7f\u2018\u2019\u201c\u201d\u2014\u2013\u2026]", t):
+        p.append("non-English characters (translation hallucination)")
+    if re.search(r"(\b\w+\b[ ,]+)(\1){2,}", t + " ", re.I) or re.search(r"\b(\w+ \w+ \w+)\b.*\b\1\b.*\b\1\b", t, re.I):
+        p.append("looping repetition")
+    ws = [x.casefold() for x in w]
+    grams = [" ".join(ws[i:i + 4]) for i in range(len(ws) - 3)]
+    if len(grams) != len(set(grams)) and "looping repetition" not in p:
+        p.append("repeated phrase")
     return p
 
 

@@ -22,14 +22,16 @@
   },
   "pre_score": 4.5,
   "window": {
-    "start": 110.59,
-    "end": 161.73,
-    "score": 8.0,
+    "start": 109.63,
+    "end": 161.77,
+    "score": 23.0,
     "cats": [
-      "family"
+      "family",
+      "gratitude",
+      "loss"
     ],
-    "text": "Die Frau ist für den Namen meiner Vater beurteilt Für sie, wie sie ihn beurteilt Danke für Ihre Informationen Ja, Gott bless Sie Ja, herrlichen Glück für Sie Ich bin glücklich Ja, ich habe, dass Sie mich sehr sympathisiert haben, weil die Papa in Taiwan ist Wo sind die Bären? Natürlich, das sind die Details der Papa Das sind die Statistiken, die Sie heute Morgen vergessen können Danke vielmals Danke, Maria Gehen Sie nicht, es ist okay Gehen Sie nicht, es ist okay Sie haben nicht ein Beispiel, in dem Sie die Familie haben Wo alle die Frau von Fala zu Mara können Sie sagen, wo ist die Papa? Wo ist sie? Niemand weiß, wo ist die Mara Und die Frau, die die Papa haben",
-    "text_en": ""
+    "text": "The woman is searching for the name of my father for her to know where they buried him. Thank you for your information. May God bless you. How are you? Thank God. I am glad to see you. I really saw you and sympathized with you because of your father. This is the detail of your father. This is the death certificate that I was able to get for you this morning. Thank you very much. Just don't cry. It's okay. Don't cry. You don't serve as one example in your family where everybody can aim for father to mother. You don't know where your father has been buried. Nobody knows where your father has been buried.",
+    "text_en": "Thank you for your information. May God bless you. Hi, how are you? Thank God. I am glad to see you. I really saw you and sympathized with you because of your father. This is the detail of your father. This is the death certificate that I was able to get for you this morning. Thank you very much. Just don't cry. It's okay. Don't cry. You don't starve as one example in your family. Where everybody is able to feed their father. Don't cry. You don't know where your father is. Nobody knows where your father is. You don't know where your father is."
   },
   "script": {
     "hook": "",
@@ -56,6 +58,7 @@
   "needs_transcript": false,
   "metadata": {
     "titles": [
+      "New Internationalist lost everything, then this happene",
       "What New Internationalist's family gave up for this",
       "The moment New Internationalist still remembers"
     ],

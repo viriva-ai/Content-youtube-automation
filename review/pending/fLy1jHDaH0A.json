@@ -1,0 +1,84 @@
+{
+  "id": "fLy1jHDaH0A",
+  "title": "Socio Cultural Rights | मार्मिक कहानी  | हरे मंडप में तपन | #विधवा",
+  "channel": "Girish Billore Official ",
+  "channel_id": "UC0chUOyJsc4RjL8CG5-HdfQ",
+  "duration": 433,
+  "views": 7,
+  "likes": 2,
+  "url": "https://www.youtube.com/watch?v=fLy1jHDaH0A",
+  "license": "creative_commons",
+  "definition": "hd",
+  "made_for_kids": false,
+  "licensed_content": false,
+  "published": "2024-06-09T04:00:06Z",
+  "tags": [
+    "#InShot",
+    "विधवा जीवन पर केंद्रित",
+    "हिंदी कहानी पॉडकास्ट",
+    "भारतीय महिलाएं",
+    "सांस्कृतिक अधिकार",
+    "भारतीय विधवा",
+    "विधवाओं के अधिकार",
+    "विधवाओं के सांस्कृतिक अधिकार"
+  ],
+  "audio_language": "hi",
+  "query": "github-flat",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 4.0,
+  "window": {
+    "start": null,
+    "end": null,
+    "score": 4.0,
+    "cats": [],
+    "text": ""
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": true,
+  "metadata": {
+    "titles": [
+      "The moment Girish Billore Official  still remembers"
+    ],
+    "description": "Original clip: \"Socio Cultural Rights | मार्मिक कहानी  | हरे मंडप में तपन | #विधवा\" by Girish Billore Official \nhttps://www.youtube.com/watch?v=fLy1jHDaH0A\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  }
+}

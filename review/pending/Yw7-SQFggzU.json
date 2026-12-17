@@ -1,0 +1,87 @@
+{
+  "id": "Yw7-SQFggzU",
+  "title": "शामली: भीम आर्मी ने पहलगाम हमले पर निकाला मार्च ||  Bhim Army holds march against Pahalgam attack",
+  "channel": "CCA - ChalChitra Abhiyaan",
+  "channel_id": "UC_scirtU8pxRQjAuK8rG_Tw",
+  "duration": 444,
+  "views": 303,
+  "likes": 29,
+  "url": "https://www.youtube.com/watch?v=Yw7-SQFggzU",
+  "license": "creative_commons",
+  "definition": "hd",
+  "made_for_kids": false,
+  "licensed_content": true,
+  "published": "2025-04-30T04:37:26Z",
+  "tags": [
+    "shamli",
+    "candle march",
+    "pahalgam",
+    "attack",
+    "kashmir",
+    "paschim UP",
+    "West UP",
+    "bhim army",
+    "jai bhim"
+  ],
+  "audio_language": "en-GB",
+  "query": "trusted:CCA - ChalChitra Abhiyaan",
+  "via": "api",
+  "trusted_channel": "CCA - ChalChitra Abhiyaan",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "licensedContent=true (a Content ID partner claimed it) - confirm the uploader owns it",
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 6.0,
+  "window": {
+    "start": null,
+    "end": null,
+    "score": 6.0,
+    "cats": [],
+    "text": ""
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": true,
+  "metadata": {
+    "titles": [
+      "The moment CCA - ChalChitra Abhiyaan still remembers"
+    ],
+    "description": "Original clip: \"शामली: भीम आर्मी ने पहलगाम हमले पर निकाला मार्च ||  Bhim Army holds march against Pahalgam attack\" by CCA - ChalChitra Abhiyaan\nhttps://www.youtube.com/watch?v=Yw7-SQFggzU\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  }
+}

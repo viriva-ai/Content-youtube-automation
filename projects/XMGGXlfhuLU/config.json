@@ -1,0 +1,55 @@
+{
+  "src": "../../sources/XMGGXlfhuLU.mp4",
+  "segs": [
+    [
+      4.0,
+      58.2,
+      319,
+      165,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      32.0,
+      58.2,
+      "s1",
+      "Look at his father, when A.I's father died, and when his mother died, he was totally attached with his mother."
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: Daksh The Mission  (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "source_language": "hi",
+  "src_offset_s": 310.76,
+  "source_meta": {
+    "id": "XMGGXlfhuLU",
+    "title": "गाँव से Global तक का सफर 😢 | माँ का संघर्ष, परिवार का साथ और दर्दभरी कहानी | Podcast ",
+    "channel": "Daksh The Mission ",
+    "url": "https://www.youtube.com/watch?v=XMGGXlfhuLU",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": true,
+    "problems": []
+  }
+}

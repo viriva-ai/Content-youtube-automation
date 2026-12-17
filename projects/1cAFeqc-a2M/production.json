@@ -1,0 +1,15 @@
+{
+  "thumb_face": true,
+  "updated": "2026-12-17T22:45:48+05:30",
+  "busy": 1643384,
+  "rights_full_ok": true,
+  "rights_checked_at": "2026-12-17T22:33:43+05:30",
+  "rights_flags": [
+    "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+  ],
+  "license": "creative_commons",
+  "height": 1080,
+  "status": "failed",
+  "stage": "draft",
+  "reason": "no usable emotional window in the transcript"
+}

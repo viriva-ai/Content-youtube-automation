@@ -1,0 +1,63 @@
+{
+  "src": "../../sources/0VbkrSTPVyc.mp4",
+  "segs": [
+    [
+      4.0,
+      36.36,
+      483,
+      0,
+      780
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      3.97,
+      33.97,
+      "s1",
+      "After the"
+    ],
+    [
+      33.97,
+      35.97,
+      "s1",
+      "Thank you for watching."
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: Today24 (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "source_language": "hi",
+  "src_offset_s": 3.2199999999999998,
+  "source_meta": {
+    "id": "0VbkrSTPVyc",
+    "title": "छेड़छाड़ का विरोध करने पर ख़ूनी संघर्ष में लड़की के पिता की मौत | Today24",
+    "channel": "Today24",
+    "url": "https://www.youtube.com/watch?v=0VbkrSTPVyc",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-36.36 s: possible burned-in subtitles (12/12 frames); speaker head cut off by the frame/crop in 3/12 face frames"
+    ]
+  }
+}

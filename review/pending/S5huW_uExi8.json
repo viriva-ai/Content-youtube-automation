@@ -1,0 +1,75 @@
+{
+  "id": "S5huW_uExi8",
+  "title": "एक मुस्लिम महिला कोच का संघर्ष | The Glorious Struggle of a Muslim Woman Coach -CCA",
+  "channel": "CCA - ChalChitra Abhiyaan",
+  "channel_id": "UC_scirtU8pxRQjAuK8rG_Tw",
+  "duration": 389,
+  "views": 2957,
+  "url": "https://www.youtube.com/watch?v=S5huW_uExi8",
+  "license": "creative_commons",
+  "query": "trusted:CCA - ChalChitra Abhiyaan",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "licensedContent=true (a Content ID partner claimed it) - confirm the uploader owns it",
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 8.0,
+  "window": {
+    "start": 276.7,
+    "end": 324.69,
+    "score": 6.5,
+    "cats": [
+      "family",
+      "turn"
+    ],
+    "text": "LAUGHING Is it earning? These questions Who all do I answer? Only my father in support I started teaching girls my responsibilities Today from village",
+    "text_en": "After that, I practiced at home and started feeding the girls in my village. The girls would call me and they were very upset and they would say, where are these girls going? All these questionsんで Who all should I have answered? I was the only father in support ? I started teaching girls Today�� I go to my village to teach 3 buses outside"
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": false,
+  "metadata": {
+    "titles": [
+      "What CCA - ChalChitra Abhiyaan's family gave up for thi",
+      "The moment CCA - ChalChitra Abhiyaan still remembers"
+    ],
+    "description": "Original clip: \"एक मुस्लिम महिला कोच का संघर्ष | The Glorious Struggle of a Muslim Woman Coach -CCA\" by CCA - ChalChitra Abhiyaan\nhttps://www.youtube.com/watch?v=S5huW_uExi8\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  },
+  "project": "projects/S5huW_uExi8"
+}
