@@ -1,0 +1,128 @@
+[
+ {
+  "i": 0,
+  "spk": "s1",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "start": 6.5,
+  "dur": 7.073,
+  "slot_end": 13.5,
+  "text": "So they said, Nisha you are good, but CA, because vacancy is full, the next time if vacancy is there, we will call you.",
+  "src": [
+   1071.35,
+   1078.35
+  ]
+ },
+ {
+  "i": 1,
+  "spk": "s1",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "start": 13.693,
+  "dur": 3.641,
+  "slot_end": 17.5,
+  "text": "I was waiting for two months and all, again I got a call from them.",
+  "src": [
+   1078.35,
+   1082.35
+  ]
+ },
+ {
+  "i": 2,
+  "spk": "s1",
+  "voice": "af_heart",
+  "speed": 1.232,
+  "start": 17.5,
+  "dur": 4.284,
+  "slot_end": 21.5,
+  "text": "And I said, yeah, okay, I am okay with the interview, I will come and give the interview.",
+  "src": [
+   1082.35,
+   1086.35
+  ]
+ },
+ {
+  "i": 3,
+  "spk": "s1",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "start": 21.904,
+  "dur": 4.394,
+  "slot_end": 26.5,
+  "text": "So I travelled to Delhi and I gave a face to face interview in the GMR.",
+  "src": [
+   1086.35,
+   1091.35
+  ]
+ },
+ {
+  "i": 4,
+  "spk": "s1",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "start": 26.5,
+  "dur": 3.123,
+  "slot_end": 30.5,
+  "text": "And we won't believe, I got selected the very next day.",
+  "src": [
+   1091.35,
+   1095.35
+  ]
+ },
+ {
+  "i": 5,
+  "spk": "s1",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "start": 30.5,
+  "dur": 3.325,
+  "slot_end": 34.5,
+  "text": "I did an HR round and then I got selected over there.",
+  "src": [
+   1095.35,
+   1099.35
+  ]
+ },
+ {
+  "i": 6,
+  "spk": "s1",
+  "voice": "af_heart",
+  "speed": 1.097,
+  "start": 34.5,
+  "dur": 4.28,
+  "slot_end": 38.5,
+  "text": "It was a very proud moment for me because it's a very, very big organization.",
+  "src": [
+   1099.35,
+   1103.35
+  ]
+ },
+ {
+  "i": 7,
+  "spk": "s1",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "start": 38.9,
+  "dur": 3.256,
+  "slot_end": 42.5,
+  "text": "And getting at that profile, which I was really looking forward.",
+  "src": [
+   1103.35,
+   1107.35
+  ]
+ },
+ {
+  "i": 8,
+  "spk": "s1",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "start": 42.5,
+  "dur": 5.965,
+  "slot_end": 49.5,
+  "text": "And I don't want to believe, being a fresher, I got a job and in that profile it was very proud for me.",
+  "src": [
+   1107.35,
+   1114.35
+  ]
+ }
+]

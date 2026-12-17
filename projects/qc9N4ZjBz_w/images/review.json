@@ -1,0 +1,127 @@
+{
+  "project": "qc9N4ZjBz_w",
+  "images": [
+    {
+      "image": "qc9_call.jpg",
+      "window": [
+        13.99,
+        16.39
+      ],
+      "prompt": "Young Indian woman at home looking at her ringing phone, hopeful after two months of waiting. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "I was waiting for two months and all, again I got a call from them.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 165.3,
+      "brightness": 95.1,
+      "faces": 1,
+      "sha256": "4daaf9613e5930da68319dc5f8c721bdd101c9494348f647301ac016051effbd",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "qc9_delhi.jpg",
+      "window": [
+        22.2,
+        24.6
+      ],
+      "prompt": "Young Indian woman in formal clothes walking into a big corporate office in Delhi for a face-to-face interview. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "So I travelled to Delhi and I gave a face to face interview in the GMR.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 165.3,
+      "brightness": 97.8,
+      "faces": 1,
+      "sha256": "dcda7eb60df720108c49d7403ef5d23c8c31dedce398038228d1b907ab199c1d",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "qc9_selected.jpg",
+      "window": [
+        30.8,
+        33.2
+      ],
+      "prompt": "Young Indian woman shaking hands with an HR manager, just selected. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "I did an HR round and then I got selected over there.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 156.4,
+      "brightness": 122.6,
+      "faces": 2,
+      "sha256": "f7325dce9cee0245a068b476efe3f3a0e110e77eac3360824409638bd874e570",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "qc9_proud.jpg",
+      "window": [
+        42.8,
+        45.2
+      ],
+      "prompt": "Young Indian woman holding her first job offer letter, proud. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "And I don't want to believe, being a fresher, I got a job and in that profile it was very proud for me.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 129.4,
+      "brightness": 144.9,
+      "faces": 1,
+      "sha256": "40ec4bc99d034f710e625a724a534a0852e096525f809f6ab5f9bbe20c698b15",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    }
+  ],
+  "all_auto_pass": true,
+  "all_human_ok": false
+}

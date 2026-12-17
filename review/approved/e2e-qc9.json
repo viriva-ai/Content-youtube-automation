@@ -1,0 +1,73 @@
+{
+  "id": "qc9N4ZjBz_w",
+  "title": "Small Village to CMA Qualified: Nisha Singh's Real Story of Struggle & Consistency",
+  "channel": "CMA Rohan Sharma",
+  "channel_id": "UC74xCBSjKTNom0TUGtr7O0w",
+  "duration": 1457,
+  "views": 3380,
+  "url": "https://www.youtube.com/watch?v=qc9N4ZjBz_w",
+  "license": "creative_commons",
+  "query": "village to success story real",
+  "via": "yt-dlp-flat",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 6.5,
+  "window": {
+    "start": 1064.85,
+    "end": 1118.85,
+    "score": 16.5,
+    "cats": [
+      "gratitude",
+      "turn"
+    ],
+    "text": "he took my interview and that time already two students got selected who was one of CA and one was semi qualified CA so they said Nisha you are good but the vacancy is full the next time if any vacancy is there we will call I was waiting for two months and all again I got a call from them and I said ok I am ok with the interview I will come and give the interview so I travelled to the Delhi and I gave a face to face interview in the GMR and one believe I got selected in the very next day I did an HR round and then I got selected over there it was a very proud moment for me because it is a very big organization and getting that profile which I was really looking for word and I didn't want being a fresher I got a job and in that profile it was very very proud for me yes I did it and I am very much thankful to them",
+    "text_en": "So they said, Nisha you are good, but CA, because vacancy is full, the next time if vacancy is there, we will call you. I was waiting for two months and all, again I got a call from them. And I said, yeah, okay, I am okay with the interview, I will come and give the interview. So I travelled to Delhi and I gave a face to face interview in the GMR. And we won't believe, I got selected the very next day. I did an HR round and then I got selected over there. It was a very proud moment for me because it's a very, very big organization. And getting at that profile, which I was really looking forward. And I don't want to believe, being a fresher, I got a job and in that profile it was very proud for me."
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "e2e_test",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": true,
+  "reviewer": "E2E RENDER TEST ONLY - not a real approval, branch e2e-render-test",
+  "license_verified": true,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": false,
+  "metadata": {
+    "titles": [
+      "The moment CMA Rohan Sharma still remembers"
+    ],
+    "description": "Original clip: \"Small Village to CMA Qualified: Nisha Singh's Real Story of Struggle & Consistency\" by CMA Rohan Sharma\nhttps://www.youtube.com/watch?v=qc9N4ZjBz_w\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  },
+  "project": "projects/qc9N4ZjBz_w"
+}

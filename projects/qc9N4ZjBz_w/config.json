@@ -1,89 +1,115 @@
 {
-  "src": "../../sources/qc9N4ZjBz_w.mp4",
-  "segs": [
-    [
-      1064.85,
-      1118.85,
-      null,
-      null,
-      null
-    ]
-  ],
-  "voices": {
-    "s1": [
-      "am_michael",
-      0.95
-    ]
-  },
-  "lines": [
-    [
-      1071.35,
-      1078.35,
-      "s1",
-      "So they said, Nisha you are good, but CA, because vacancy is full, the next time if vacancy is there, we will call you."
-    ],
-    [
-      1078.35,
-      1082.35,
-      "s1",
-      "I was waiting for two months and all, again I got a call from them."
-    ],
-    [
-      1082.35,
-      1086.35,
-      "s1",
-      "And I said, yeah, okay, I am okay with the interview, I will come and give the interview."
-    ],
-    [
-      1086.35,
-      1091.35,
-      "s1",
-      "So I travelled to Delhi and I gave a face to face interview in the GMR."
-    ],
-    [
-      1091.35,
-      1095.35,
-      "s1",
-      "And we won't believe, I got selected the very next day."
-    ],
-    [
-      1095.35,
-      1099.35,
-      "s1",
-      "I did an HR round and then I got selected over there."
-    ],
-    [
-      1099.35,
-      1103.35,
-      "s1",
-      "It was a very proud moment for me because it's a very, very big organization."
-    ],
-    [
-      1103.35,
-      1107.35,
-      "s1",
-      "And getting at that profile, which I was really looking forward."
-    ],
-    [
-      1107.35,
-      1114.35,
-      "s1",
-      "And I don't want to believe, being a fresher, I got a job and in that profile it was very proud for me."
-    ]
-  ],
-  "title": [
-    "",
-    ""
-  ],
-  "title_slots": {},
-  "closing": "",
-  "credit": "Source: CMA Rohan Sharma (YouTube, CC BY) · English AI dub",
-  "inserts": [],
-  "image_prompts": {},
-  "todo": [
-    "check/clean the English lines (Whisper translation)",
-    "set speakers + Kokoro voices",
-    "write the 2-line hook band and closing caption",
-    "run prepare (crop), tts, plan-inserts, images"
+ "src": "../../sources/qc9N4ZjBz_w.mp4",
+ "segs": [
+  [
+   1064.85,
+   1118.85,
+   null,
+   null,
+   null
   ]
+ ],
+ "voices": {
+  "s1": [
+   "af_heart",
+   0.95
+  ]
+ },
+ "lines": [
+  [
+   1071.35,
+   1078.35,
+   "s1",
+   "So they said, Nisha you are good, but CA, because vacancy is full, the next time if vacancy is there, we will call you."
+  ],
+  [
+   1078.35,
+   1082.35,
+   "s1",
+   "I was waiting for two months and all, again I got a call from them."
+  ],
+  [
+   1082.35,
+   1086.35,
+   "s1",
+   "And I said, yeah, okay, I am okay with the interview, I will come and give the interview."
+  ],
+  [
+   1086.35,
+   1091.35,
+   "s1",
+   "So I travelled to Delhi and I gave a face to face interview in the GMR."
+  ],
+  [
+   1091.35,
+   1095.35,
+   "s1",
+   "And we won't believe, I got selected the very next day."
+  ],
+  [
+   1095.35,
+   1099.35,
+   "s1",
+   "I did an HR round and then I got selected over there."
+  ],
+  [
+   1099.35,
+   1103.35,
+   "s1",
+   "It was a very proud moment for me because it's a very, very big organization."
+  ],
+  [
+   1103.35,
+   1107.35,
+   "s1",
+   "And getting at that profile, which I was really looking forward."
+  ],
+  [
+   1107.35,
+   1114.35,
+   "s1",
+   "And I don't want to believe, being a fresher, I got a job and in that profile it was very proud for me."
+  ]
+ ],
+ "title": [
+  "\"Vacancy is full.\"",
+  "Two months later..."
+ ],
+ "title_slots": {},
+ "closing": "Keep going. Your call will come.",
+ "credit": "Source: CMA Rohan Sharma (YouTube, CC BY) · English AI dub",
+ "inserts": [
+  [
+   "qc9_call.jpg",
+   13.99,
+   16.39
+  ],
+  [
+   "qc9_delhi.jpg",
+   22.2,
+   24.6
+  ],
+  [
+   "qc9_selected.jpg",
+   30.8,
+   33.2
+  ],
+  [
+   "qc9_proud.jpg",
+   42.8,
+   45.2
+  ]
+ ],
+ "image_prompts": {
+  "qc9_call.jpg": "Young Indian woman at home looking at her ringing phone, hopeful after two months of waiting",
+  "qc9_delhi.jpg": "Young Indian woman in formal clothes walking into a big corporate office in Delhi for a face-to-face interview",
+  "qc9_selected.jpg": "Young Indian woman shaking hands with an HR manager, just selected",
+  "qc9_proud.jpg": "Young Indian woman holding her first job offer letter, proud"
+ },
+ "todo": [
+  "check/clean the English lines (Whisper translation)",
+  "set speakers + Kokoro voices",
+  "write the 2-line hook band and closing caption",
+  "run prepare (crop), tts, plan-inserts, images"
+ ]
 }
