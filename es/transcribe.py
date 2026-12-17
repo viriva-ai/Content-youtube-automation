@@ -21,27 +21,44 @@ def load_audio(path, sr=16000):
     return np.frombuffer(r.stdout, np.float32).copy()
 
 
-def transcribe(audio_path, model_size="small"):
+def _segs(it, total, label):
+    out, nxt = [], 120.0
+    for s in it:
+        out.append({"start": s.start, "end": s.end, "text": s.text.strip()})
+        if s.end >= nxt:  # progress, so a slow run is distinguishable from a hung one in the Actions log
+            print(f"  {label}: {s.end:.0f}/{total:.0f} s", flush=True); nxt += 120
+    return out
+
+
+def transcribe(audio_path, model_size="small", pick=None):
+    """Native-language pass over the whole file. The English translation pass runs only over the window that
+    pick(native) chooses (+/- 2 s); without pick it translates everything (2x the CPU time)."""
+    import os
     from faster_whisper import WhisperModel
+    print(f"loading whisper {model_size} (first run downloads it from Hugging Face)", flush=True)
     m = WhisperModel(model_size, device="cpu", compute_type="int8")
-    audio = load_audio(audio_path)
-    print(f"audio {len(audio) / 16000:.0f} s", flush=True)
+    audio = load_audio(audio_path); total = len(audio) / 16000
+    print(f"audio {total:.0f} s, model {model_size}, threads {os.cpu_count()}", flush=True)
     segs, info = m.transcribe(audio, vad_filter=True)
-    native = [{"start": s.start, "end": s.end, "text": s.text.strip()} for s in segs]
+    native = _segs(segs, total, f"transcribe ({info.language})")
     en = native
     if info.language != "en":
-        tsegs, _ = m.transcribe(audio, task="translate", vad_filter=True)
-        en = [{"start": s.start, "end": s.end, "text": s.text.strip()} for s in tsegs]
+        a, b, off = 0, len(audio), 0.0
+        w = pick(native) if pick else None
+        if w:
+            off = max(0.0, w[0] - 2.0); a = int(off * 16000); b = min(len(audio), int((w[1] + 2.0) * 16000))
+        tsegs, _ = m.transcribe(audio[a:b], task="translate", vad_filter=True)
+        en = [{**s, "start": s["start"] + off, "end": s["end"] + off} for s in _segs(tsegs, (b - a) / 16000, "translate")]
     return {"language": info.language, "native": native, "en": en}
 
 
-def for_candidate(c, model_size="small"):
+def for_candidate(c, model_size="small", pick=None):
     from .common import ROOT
     local = ROOT / "sources" / f"{c['id']}.mp4"
     if local.exists():  # handed-off source (see es/handoff.py); no YouTube download needed
-        return transcribe(local, model_size)
+        return transcribe(local, model_size, pick)
     with tempfile.TemporaryDirectory() as d:
         audio = fetch_audio(c["url"], d)
         if not audio:
             return None  # typical on GitHub runners: YouTube blocks per-video downloads
-        return transcribe(audio, model_size)
+        return transcribe(audio, model_size, pick)

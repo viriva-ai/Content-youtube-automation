@@ -98,7 +98,10 @@ def run_one(item_id, transcribe=True):
     if old is None:
         raise SystemExit(f"{item_id}: not in review/pending (approved items are never re-drafted)")
     from .transcribe import for_candidate
-    tr = for_candidate(old) if transcribe else None
+    def pick(native):
+        w = best_windows(native, niche["lexicon"], *niche.get("window_s", [30, 55]), top=1)
+        return (w[0]["start"], w[0]["end"]) if w else None
+    tr = for_candidate(old, pick=pick) if transcribe else None
     if tr is None:
         raise SystemExit(f"{item_id}: no transcript (source missing and download blocked)")
     print(f"transcribed {item_id}: language {tr['language']}, {len(tr['native'])} segments")

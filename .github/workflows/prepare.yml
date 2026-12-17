@@ -38,7 +38,9 @@ jobs:
         run: |
           VID=$(python -c "import json; print(json.load(open('review/pending/$ITEM.json'))['id'])")
           bash scripts/fetch_handoff.sh "$VID" ""
-      - run: python -m es draft --id "$ITEM"
+      - name: Transcribe (faster-whisper small, CPU) + pick window + project skeleton
+        timeout-minutes: 40
+        run: python -m es draft --id "$ITEM"
       - name: Commit results
         run: |
           git config user.name "pipeline-bot"
