@@ -1,0 +1,70 @@
+"""Turn candidates into review/pending items + a project skeleton (projects/<id>/config.json)."""
+from .common import ROOT, llm, load_yaml, parse_json_block, read_json, render_prompt, write_json
+from .score import best_windows
+from . import metadata, inserts
+
+DEFAULT_VOICE = ["am_michael", 0.95]
+
+
+def blank_script():
+    return {"hook": "", "setup": "", "bridges": [], "takeaway": "", "check_flags": ["WRITE BY HAND: no LLM key"]}
+
+
+def project_skeleton(c, transcript, w):
+    """v1-style project config. Crop boxes are filled by 'python -m es prepare' (needs the video file)."""
+    lines = [[round(s["start"], 2), round(s["end"], 2), "s1", s["text"]] for s in transcript["en"]
+             if s["start"] >= w["start"] - 0.5 and s["end"] <= w["end"] + 0.5]
+    return {"src": f"../../sources/{c['id']}.mp4",
+            "segs": [[round(w["start"], 2), round(w["end"], 2), None, None, None]],
+            "voices": {"s1": DEFAULT_VOICE}, "lines": lines,
+            "title": ["", ""], "title_slots": {}, "closing": "",
+            "credit": f"Source: {c.get('channel')} (YouTube, CC BY) · English AI dub",
+            "inserts": [], "image_prompts": {},
+            "todo": ["check/clean the English lines (Whisper translation)", "set speakers + Kokoro voices",
+                     "write the 2-line hook band and closing caption", "run prepare (crop), tts, plan-inserts, images"]}
+
+
+def draft_item(c, transcript, niche):
+    wins = best_windows(transcript["native"], niche["lexicon"], *niche.get("window_s", [30, 55]), top=1) if transcript else []
+    if transcript and not wins:
+        return None, None
+    w = wins[0] if wins else {"start": None, "end": None, "score": c.get("pre_score", 0), "cats": [], "text": ""}
+    if transcript:
+        w["text_en"] = " ".join(s["text"] for s in transcript["en"] if s["start"] >= w["start"] - 1 and s["end"] <= w["end"] + 1)
+    prompt = render_prompt("framing_script.md", license=c.get("tier_reason"), source_url=c["url"],
+                           speaker=c.get("channel"), transcript_en=w.get("text_en", "(transcript pending)"))
+    script = parse_json_block(llm(prompt)) or blank_script()
+    item = {**c, "window": w, "script": script, "status": "pending_review",
+            "voice": {"type": "ai_stock", "engine": "kokoro"}, "approved": False, "reviewer": None,
+            "license_verified": False, "facts_checked": False, "ai_disclosure_decided": False,
+            "no_minors_confirmed": False, "frames_checked": False, "watched_final_render": False,
+            "needs_transcript": transcript is None}
+    item["metadata"] = metadata.build(item)
+    proj = project_skeleton(c, transcript, w) if transcript else None
+    if proj:
+        item["project"] = f"projects/{c['id']}"
+    return item, proj
+
+
+def run(date, transcribe=False, limit=5):
+    niche = load_yaml("niche.yaml")
+    day = read_json(ROOT / "data" / "candidates" / f"{date}.json", {"candidates": []})
+    made = 0
+    for c in day["candidates"][:limit]:
+        if not (c.get("rights") or {}).get("ok", True):
+            continue
+        dest = ROOT / "review" / "pending" / f"{c['id']}.json"
+        if dest.exists() or (ROOT / "review" / "approved" / f"{c['id']}.json").exists() or (ROOT / "review" / "rejected" / f"{c['id']}.json").exists():
+            continue
+        tr = None
+        if transcribe:
+            from .transcribe import for_candidate
+            tr = for_candidate(c)
+        item, proj = draft_item(c, tr, niche)
+        if item:
+            write_json(dest, item)
+            if proj:
+                write_json(ROOT / "projects" / c["id"] / "config.json", proj)
+            made += 1
+    print(f"drafted {made} review items")
+    return made

@@ -1,0 +1,152 @@
+{
+ "src": "../../sources/G2-LJGOcaOs.mp4",
+ "segs": [
+  [
+   12.3,
+   19.85,
+   380,
+   0,
+   1170
+  ],
+  [
+   98.6,
+   112.9,
+   380,
+   40,
+   1170
+  ],
+  [
+   140.4,
+   145.15,
+   380,
+   0,
+   1170
+  ],
+  [
+   155.55,
+   161.6,
+   380,
+   40,
+   1170
+  ],
+  [
+   116.8,
+   128.45,
+   426,
+   40,
+   1170
+  ],
+  [
+   76,
+   81.95,
+   380,
+   0,
+   1170
+  ],
+  [
+   24.6,
+   26.2,
+   380,
+   20,
+   1170
+  ]
+ ],
+ "voices": {
+  "umar": [
+   "am_michael",
+   0.95
+  ]
+ },
+ "lines": [
+  [
+   12.36,
+   19.76,
+   "umar",
+   "This condition is from birth. It's called RP. Till now, there's no treatment for it.",
+   "This condition is from birth. It's called R P. Till now, there's no treatment for it."
+  ],
+  [
+   98.68,
+   107.82,
+   "umar",
+   "Sometimes Papa, sometimes someone else. The exams were in the morning, so in the morning they'd read the chapters out to me."
+  ],
+  [
+   107.82,
+   112.84,
+   "umar",
+   "And I would memorise it, all in that one single go."
+  ],
+  [
+   140.54,
+   145.12,
+   "umar",
+   "I left my studies for two, three years."
+  ],
+  [
+   155.62,
+   161.52,
+   "umar",
+   "But the problem was, there were no facilities. We simply didn't have them."
+  ],
+  [
+   116.86,
+   128.38,
+   "umar",
+   "In 2010, I came to know through the radio that there's JAWS for computers, or TalkBack for phones, through which you can read.",
+   "In twenty ten, I came to know through the radio that there's Jaws for computers, or TalkBack for phones, through which you can read."
+  ],
+  [
+   76.08,
+   81.84,
+   "umar",
+   "Then in 2016, I qualified NET and JRF. April 2016.",
+   "Then in twenty sixteen, I qualified net and J R F. April, twenty sixteen."
+  ]
+ ],
+ "title": [
+  "His eyes failed him.",
+  "His will didn't."
+ ],
+ "credit": "Source: Video Volunteers (YouTube, CC BY) · English AI dub",
+ "closing": "He found his way.",
+ "inserts": [
+  [
+   "v4_rp.jpg",
+   3.4,
+   5.8
+  ],
+  [
+   "v4_father.jpg",
+   12,
+   14.4
+  ],
+  [
+   "v4_quit.jpg",
+   22,
+   24.4
+  ],
+  [
+   "v4_radio.jpg",
+   33.6,
+   36
+  ],
+  [
+   "v4_success.jpg",
+   46,
+   48.4
+  ]
+ ],
+ "title_slots": {
+  "subject": "He",
+  "win": "cleared NET-JRF",
+  "obstacle": "His eyes failed him"
+ },
+ "source_meta": {
+  "id": "G2-LJGOcaOs",
+  "title": "Umar Rashid: An Inspiration, Fighting Disability and Growing High | Nadiya Shafi reports",
+  "channel": "VideoVolunteers",
+  "url": "https://www.youtube.com/watch?v=G2-LJGOcaOs",
+  "tier_reason": "Creative Commons BY"
+ }
+}

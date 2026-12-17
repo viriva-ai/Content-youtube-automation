@@ -1,0 +1,71 @@
+{
+  "updated": "2026-12-17T09:11:02+00:00",
+  "source": "@theperspective2610",
+  "shorts_used": 36,
+  "median_views_per_day": 451.2,
+  "category_weights": {
+    "family": 0.735,
+    "feeling": 1.5,
+    "struggle": 1.04,
+    "gratitude": 1.5,
+    "turn": 1.5
+  },
+  "category_n": {
+    "family": 21,
+    "feeling": 16,
+    "struggle": 3,
+    "gratitude": 8,
+    "turn": 4
+  },
+  "keyword_weights": {
+    "emotional": 0.849
+  },
+  "uncategorised_share": 0.19,
+  "top": [
+    {
+      "id": "ds1LA6Dv9m8",
+      "title": "A Proud Indian Mother’s Journey 🔥 | From Struggle to Success #shorts #motivation",
+      "views": 87214041,
+      "cats": [
+        "family",
+        "feeling",
+        "struggle",
+        "turn"
+      ]
+    },
+    {
+      "id": "R-ewn0n4tTc",
+      "title": "“Irfan Pathan on Brother Yusuf ❤️ | Unbreakable Bond #LallantopExclusive #shortvideo#motivation",
+      "views": 30689679,
+      "cats": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "LAdhozFI0z4",
+      "title": "\"Aryan Khan finds Rajat Bedi after 20 years  An emotional Bollywood story! ❤️🔥\" #shortvideo #shorts",
+      "views": 20666887,
+      "cats": [
+        "family",
+        "feeling"
+      ]
+    },
+    {
+      "id": "SDDCKRBPdpw",
+      "title": "Is Evil Necessary for Good  Javed Akhtar vs Islamic Scholar | The Problem of Evil Explained #shorts",
+      "views": 7635571,
+      "cats": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "LYXKIw9GWWA",
+      "title": "\"Dost ki family mein bhi apna ban gaya 💯 | Zakir Khan Podcast\" #shortvideo #shorts",
+      "views": 8725070,
+      "cats": [
+        "family"
+      ]
+    }
+  ],
+  "retention": "needs YouTube Analytics API (OAuth) - not configured"
+}

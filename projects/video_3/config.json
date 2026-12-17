@@ -1,0 +1,180 @@
+{
+ "src": "../../sources/wrwTWFwWH-w.mp4",
+ "segs": [
+  [
+   148.5,
+   152.6,
+   600,
+   0,
+   1170
+  ],
+  [
+   169.4,
+   181.25,
+   250,
+   60,
+   1170
+  ],
+  [
+   199.2,
+   203.05,
+   520,
+   0,
+   980,
+   1
+  ],
+  [
+   181.25,
+   189.1,
+   245,
+   40,
+   1170
+  ],
+  [
+   286.4,
+   295.75,
+   192,
+   50,
+   1170
+  ],
+  [
+   302.1,
+   314.9,
+   153,
+   60,
+   1170
+  ],
+  [
+   315.4,
+   319.8,
+   153,
+   36,
+   1170
+  ]
+ ],
+ "voices": {
+  "int": [
+   "am_fenrir",
+   1
+  ],
+  "dad": [
+   "am_michael",
+   0.92
+  ],
+  "bro": [
+   "am_puck",
+   1
+  ]
+ },
+ "lines": [
+  [
+   148.6,
+   152.6,
+   "int",
+   "Many, many congratulations. Your daughter has cleared the UPSC.",
+   "Many, many congratulations. Your daughter has cleared the U P S C."
+  ],
+  [
+   169.5,
+   181.2,
+   "dad",
+   "I'm so happy that my daughter cleared the UPSC. I'm very, very happy. The whole village, the whole town, the whole area is happy.",
+   "I'm so happy that my daughter cleared the U P S C. I'm very, very happy. The whole village, the whole town, the whole area is happy."
+  ],
+  [
+   199.3,
+   200.95,
+   "int",
+   "And what do you do?"
+  ],
+  [
+   201.1,
+   203,
+   "dad",
+   "I'm a farmer. I work in the fields."
+  ],
+  [
+   181.3,
+   184.8,
+   "int",
+   "So how did she prepare?"
+  ],
+  [
+   185.1,
+   189.05,
+   "dad",
+   "She did all the housework, and studied right here at home."
+  ],
+  [
+   286.5,
+   295.7,
+   "bro",
+   "Mostly she studied at night. She set herself a night shift, from eight in the evening to six in the morning. Ten hours a day."
+  ],
+  [
+   302.2,
+   307.35,
+   "bro",
+   "She would shut herself away in a closed room, and lose herself in her books."
+  ],
+  [
+   307.4,
+   314.85,
+   "bro",
+   "She just worked hard. It was her fourth attempt, and in the fourth attempt she got rank 403.",
+   "She just worked hard. It was her fourth attempt, and in the fourth attempt she got rank four hundred and three."
+  ],
+  [
+   315.5,
+   319.75,
+   "bro",
+   "She's the first officer from our village to clear the UPSC.",
+   "She's the first officer from our village to clear the U P S C."
+  ]
+ ],
+ "title": [
+  "A farmer's daughter",
+  "cracked UPSC at home"
+ ],
+ "credit": "Source: CCA - ChalChitra Abhiyaan (YouTube, CC BY) · English AI dub",
+ "closing": "Her family's pride.",
+ "inserts": [
+  [
+   "v3_farmer.jpg",
+   17.8,
+   20.2
+  ],
+  [
+   "v3_housework.jpg",
+   23.8,
+   26.2
+  ],
+  [
+   "v3_night.jpg",
+   29.6,
+   32
+  ],
+  [
+   "v3_room.jpg",
+   37.6,
+   40
+  ],
+  [
+   "v3_result.jpg",
+   45.2,
+   47.6
+  ]
+ ],
+ "title_slots": {
+  "subject": "A farmer's daughter",
+  "win": "cracked UPSC",
+  "obstacle": "Fourth attempt, studying at night"
+ },
+ "source_meta": {
+  "id": "wrwTWFwWH-w",
+  "title": "शामली की बेटी ने UPSC में मारी बाज़ी | Shamli's daughter's success in UPSC - CCA",
+  "channel": "CCA - ChalChitra Abhiyaan",
+  "url": "https://www.youtube.com/watch?v=wrwTWFwWH-w",
+  "tier_reason": "Creative Commons BY"
+ }
+}

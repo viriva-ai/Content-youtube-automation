@@ -1,0 +1,39 @@
+name: analytics
+# Daily 00:00 IST: learn emotion-category + keyword weights from public stats (API key only).
+# Weekly Monday 09:00 IST: queue/policy report.
+on:
+  schedule:
+    - cron: "30 18 * * *"    # 18:30 UTC = 00:00 IST (next day)
+    - cron: "30 3 * * 1"     # Monday 03:30 UTC = 09:00 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      CHANNEL_HANDLE: ${{ vars.CHANNEL_HANDLE }}
+      COMMIT_MSG: "analytics: update learned weights"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m es analytics
+      - if: ${{ github.event.schedule == '30 3 * * 1' }}
+        run: python -m es report
+      - name: Commit results
+        run: |
+          git config user.name "pipeline-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data reports review projects || true
+          git diff --cached --quiet && exit 0
+          git commit -m "$COMMIT_MSG"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done

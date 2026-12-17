@@ -1,0 +1,23 @@
+niche: "Struggle-to-success and family stories, told in English with original narration"
+queries:
+  - "struggle to success story interview hindi"
+  - "mother sacrifice story emotional"
+  - "father last words emotional interview"
+  - "from poverty to success india interview"
+  - "village to success story real"
+  - "rickshaw driver son success story"
+  - "emotional family story podcast"
+min_duration_s: 120      # long-form sources only; we cut 30-55 s windows
+window_s: [30, 55]
+# Emotion lexicon (English + Hinglish + Devanagari). Weights are rough; tune with real retention data.
+lexicon:
+  family: {weight: 2.0, terms: [mother, father, brother, sister, village, maa, mummy, papa, beta, beti, son, daughter, family, parivar, "माँ", "मां", "पापा", "बेटा", "बेटी", "परिवार", "पिता"]}
+  loss: {weight: 2.5, terms: [died, death, passed away, lost, funeral, "गुजर", "डेथ", "मौत", "खो दिया"]}
+  struggle: {weight: 2.0, terms: [struggle, poverty, no treatment, no facilities, left my studies, disability, blind, attempt, night shift, hungry, no money, debt, rejected, failed, kicked out, "संघर्ष", "पैसे नहीं", "भूखा", "निकाल दिया", "रिजेक्ट"]}
+  turn: {weight: 2.5, terms: [today, finally, qualified, cleared, rank, selected, cracked, officer, first time, proud, bought, built, became, "आज", "पहली बार", "खरीदे", "बन गया", "गर्व"]}
+  feeling: {weight: 1.5, terms: [cried, tears, emotional, fear, dream, "रो", "आंसू", "डर", "सपना", "सपने"]}
+  gratitude: {weight: 1.5, terms: [thank, because of him, because of her, owe, blessing, "शुक्रिया", "धन्यवाद", "आशीर्वाद"]}
+benchmark_handle: "@theperspective2610"   # analytics learns from this until our own channel has min_own_videos Shorts
+own_handle: ""            # set to our channel handle, e.g. "@OurChannel" (or repo variable CHANNEL_HANDLE)
+min_own_videos: 20
+channel_handle: "@theperspective2610"

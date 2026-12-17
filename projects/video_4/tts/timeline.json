@@ -1,0 +1,100 @@
+[
+ {
+  "i": 0,
+  "spk": "umar",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 0.12,
+  "dur": 5.797,
+  "slot_end": 7.46,
+  "text": "This condition is from birth. It's called RP. Till now, there's no treatment for it.",
+  "src": [
+   12.36,
+   19.76
+  ]
+ },
+ {
+  "i": 1,
+  "spk": "umar",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 7.63,
+  "dur": 7.813,
+  "slot_end": 16.77,
+  "text": "Sometimes Papa, sometimes someone else. The exams were in the morning, so in the morning they'd read the chapters out to me.",
+  "src": [
+   98.68,
+   107.82
+  ]
+ },
+ {
+  "i": 2,
+  "spk": "umar",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 16.77,
+  "dur": 3.418,
+  "slot_end": 21.79,
+  "text": "And I would memorise it, all in that one single go.",
+  "src": [
+   107.82,
+   112.84
+  ]
+ },
+ {
+  "i": 3,
+  "spk": "umar",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 21.99,
+  "dur": 2.632,
+  "slot_end": 26.57,
+  "text": "I left my studies for two, three years.",
+  "src": [
+   140.54,
+   145.12
+  ]
+ },
+ {
+  "i": 4,
+  "spk": "umar",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 26.67,
+  "dur": 4.412,
+  "slot_end": 32.57,
+  "text": "But the problem was, there were no facilities. We simply didn't have them.",
+  "src": [
+   155.62,
+   161.52
+  ]
+ },
+ {
+  "i": 5,
+  "spk": "umar",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 32.71,
+  "dur": 8.89,
+  "slot_end": 44.23,
+  "text": "In 2010, I came to know through the radio that there's JAWS for computers, or TalkBack for phones, through which you can read.",
+  "src": [
+   116.86,
+   128.38
+  ]
+ },
+ {
+  "i": 6,
+  "spk": "umar",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 44.38,
+  "dur": 5.596,
+  "slot_end": 50.14,
+  "text": "Then in 2016, I qualified NET and JRF. April 2016.",
+  "src": [
+   76.08,
+   81.84
+  ]
+ }
+]

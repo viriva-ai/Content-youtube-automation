@@ -1,0 +1,58 @@
+name: upload
+# Six staggered slots a day (IST 07:30, 10:30, 13:30, 16:30, 19:30, 22:30). DISABLED:
+# the job only runs when the repo variable UPLOAD_ENABLED is 'true', and es/upload.py additionally
+# requires config/schedule.yaml upload.enabled: true and the YT_* OAuth secrets. Uploads are PRIVATE only.
+on:
+  schedule:
+    - cron: "0 2 * * *"      # 07:30 IST
+    - cron: "0 5 * * *"      # 10:30 IST
+    - cron: "0 8 * * *"      # 13:30 IST
+    - cron: "0 11 * * *"     # 16:30 IST
+    - cron: "0 14 * * *"     # 19:30 IST
+    - cron: "0 17 * * *"     # 22:30 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: ${{ vars.UPLOAD_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      UPLOAD_ENABLED: ${{ vars.UPLOAD_ENABLED }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      COMMIT_MSG: "upload: log private upload"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pick the next gate-passing item
+        id: pick
+        run: |
+          python -m es schedule --next > next.json
+          cat next.json
+          python -c "import json; d=json.load(open('next.json')); print('item='+d.get('item','')); print('run_id='+str(d.get('run_id',''))); print('artifact='+d.get('artifact','')); print('project='+d.get('project',''))" >> $GITHUB_OUTPUT
+      - name: Fetch the rendered MP4 artifact
+        if: steps.pick.outputs.item != ''
+        run: gh run download "${{ steps.pick.outputs.run_id }}" -n "${{ steps.pick.outputs.artifact }}" -D "${{ steps.pick.outputs.project }}/out"
+      - name: Upload (private) if every lock is open
+        if: steps.pick.outputs.item != ''
+        run: python -m es schedule --live
+      - name: Commit results
+        run: |
+          git config user.name "pipeline-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data reports review projects || true
+          git diff --cached --quiet && exit 0
+          git commit -m "$COMMIT_MSG"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done

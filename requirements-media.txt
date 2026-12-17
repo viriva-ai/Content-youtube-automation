@@ -1,0 +1,7 @@
+# heavy deps for transcription, frame checks, dubbing and rendering (installed only by those jobs)
+numpy>=1.26
+pillow>=10
+soundfile>=0.12
+opencv-python-headless>=4.9
+faster-whisper>=1.0
+kokoro-onnx>=0.4

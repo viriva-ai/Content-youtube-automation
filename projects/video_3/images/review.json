@@ -1,0 +1,152 @@
+{
+  "project": "video_3",
+  "images": [
+    {
+      "image": "v3_farmer.jpg",
+      "window": [
+        17.8,
+        20.2
+      ],
+      "prompt": "Illustration of: I'm a farmer. I work in the fields. So how did she prepare?. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "I'm a farmer. I work in the fields. / So how did she prepare?",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 593.3,
+      "brightness": 129.4,
+      "faces": 1,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "v3_housework.jpg",
+      "window": [
+        23.8,
+        26.2
+      ],
+      "prompt": "Illustration of: She did all the housework, and studied right here at home.. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "She did all the housework, and studied right here at home.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 633.1,
+      "brightness": 103.6,
+      "faces": 1,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "v3_night.jpg",
+      "window": [
+        29.6,
+        32
+      ],
+      "prompt": "Illustration of: Mostly she studied at night. She set herself a night shift, from eight in the evening to six in the morning. Ten hours a day.. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "Mostly she studied at night. She set herself a night shift, from eight in the evening to six in the morning. Ten hours a day.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 233.8,
+      "brightness": 33.8,
+      "faces": 1,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "v3_room.jpg",
+      "window": [
+        37.6,
+        40
+      ],
+      "prompt": "Illustration of: She would shut herself away in a closed room, and lose herself in her books.. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "She would shut herself away in a closed room, and lose herself in her books.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 302.1,
+      "brightness": 54.4,
+      "faces": 1,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "v3_result.jpg",
+      "window": [
+        45.2,
+        47.6
+      ],
+      "prompt": "Illustration of: She just worked hard. It was her fourth attempt, and in the fourth attempt she got rank 403.. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "She just worked hard. It was her fourth attempt, and in the fourth attempt she got rank 403.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 364.0,
+      "brightness": 69.8,
+      "faces": 3,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    }
+  ],
+  "all_auto_pass": true,
+  "all_human_ok": false
+}

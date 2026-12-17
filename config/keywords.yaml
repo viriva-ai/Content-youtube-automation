@@ -1,0 +1,30 @@
+# Keyword + title rules. Weights start at 1.0 and are nudged by es/analytics.py (data/learned.json).
+base_tags: [shorts, true story, real life story, emotional story, inspiring story, india, motivation]
+category_tags:
+  family: [family, parents, real family story]
+  loss: [loss, grief, heartbreaking true story]
+  struggle: [struggle story, never give up, hard work pays off]
+  turn: [success story, proud moment, dream come true]
+  feeling: [emotional moment, tears of joy, touching story]
+  gratitude: [gratitude, respect]
+category_hashtags:
+  family: "#Family"
+  loss: "#RealStory"
+  struggle: "#NeverGiveUp"
+  turn: "#SuccessStory"
+  feeling: "#Emotional"
+  gratitude: "#Respect"
+# Words that make a viewer stop in the first second. Each one found in a title adds a small bonus.
+power_words: [first, only, never, still, finally, nobody, everything, alone, night, years, rank, village, farmer, father, mother, daughter, son, blind, eyes]
+# Title patterns. Slots come ONLY from the reviewer (config.json title_slots); a pattern with an empty
+# slot is skipped, so no title can claim something the clip does not show. The 2-line hook band the
+# reviewer wrote is always a candidate and gets a bonus.
+# {subject} = who, {win} = what they achieved, {obstacle} = what was against them.
+title_patterns:
+  struggle+turn: ["{obstacle}. Still {win}.", "{subject}: {obstacle}. Then {win}."]
+  loss+turn: ["After {obstacle}, {subject} {win}"]
+  turn: ["{subject} {win}", "How {subject} {win}"]
+  any: []
+band_bonus: 1.0
+max_title_chars: 60      # YouTube allows 100; Shorts shelves cut around 40-60
+max_tags_chars: 450      # YouTube limit is 500 characters for all tags

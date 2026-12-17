@@ -1,0 +1,156 @@
+{
+  "project": "video_4",
+  "images": [
+    {
+      "image": "v4_rp.jpg",
+      "window": [
+        3.4,
+        5.8
+      ],
+      "prompt": "Illustration of: This condition is from birth. It's called RP. Till now, there's no treatment for it.. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "This condition is from birth. It's called RP. Till now, there's no treatment for it.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [
+        "1 text-like band(s): check for garbled lettering"
+      ],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 158.5,
+      "brightness": 35.2,
+      "faces": 1,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "v4_father.jpg",
+      "window": [
+        12,
+        14.4
+      ],
+      "prompt": "Illustration of: Sometimes Papa, sometimes someone else. The exams were in the morning, so in the morning they'd read the chapters out to me.. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "Sometimes Papa, sometimes someone else. The exams were in the morning, so in the morning they'd read the chapters out to me.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 422.3,
+      "brightness": 61.5,
+      "faces": 2,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "v4_quit.jpg",
+      "window": [
+        22,
+        24.4
+      ],
+      "prompt": "Illustration of: I left my studies for two, three years.. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "I left my studies for two, three years.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 256.8,
+      "brightness": 54.5,
+      "faces": 1,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "v4_radio.jpg",
+      "window": [
+        33.6,
+        36
+      ],
+      "prompt": "Illustration of: In 2010, I came to know through the radio that there's JAWS for computers, or TalkBack for phones, through which you can read.. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "In 2010, I came to know through the radio that there's JAWS for computers, or TalkBack for phones, through which you can read.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [
+        "1 text-like band(s): check for garbled lettering"
+      ],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 285.9,
+      "brightness": 37.6,
+      "faces": 1,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "v4_success.jpg",
+      "window": [
+        46,
+        48.4
+      ],
+      "prompt": "Illustration of: Then in 2016, I qualified NET and JRF. April 2016.. photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "Then in 2016, I qualified NET and JRF. April 2016.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 261.5,
+      "brightness": 72.6,
+      "faces": 2,
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    }
+  ],
+  "all_auto_pass": true,
+  "all_human_ok": false
+}

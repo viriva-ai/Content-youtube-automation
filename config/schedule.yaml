@@ -1,0 +1,10 @@
+# Upload schedule. UPLOADS ARE OFF. Three locks (see es/upload.py): this flag, the UPLOAD_ENABLED repo
+# variable, and the YT_* OAuth secrets. Even when all are open, videos go up as PRIVATE only.
+upload:
+  enabled: false
+  privacy: private           # code refuses anything else; publishing stays manual in YouTube Studio
+  max_per_day: 6
+  min_gap_minutes: 150
+  slot_window_min: 75        # GitHub cron can start late; a run counts for a slot within this window
+  slots_ist: ["07:30", "10:30", "13:30", "16:30", "19:30", "22:30"]
+  # The cron lines in .github/workflows/upload.yml are these slots converted to UTC (IST - 5:30).

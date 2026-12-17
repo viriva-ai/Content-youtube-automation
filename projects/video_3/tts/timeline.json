@@ -1,0 +1,142 @@
+[
+ {
+  "i": 0,
+  "spk": "int",
+  "voice": "am_fenrir",
+  "speed": 1,
+  "start": 0.12,
+  "dur": 4.109,
+  "slot_end": 4.1,
+  "text": "Many, many congratulations. Your daughter has cleared the UPSC.",
+  "src": [
+   148.6,
+   152.6
+  ]
+ },
+ {
+  "i": 1,
+  "spk": "dad",
+  "voice": "am_michael",
+  "speed": 0.92,
+  "start": 4.349,
+  "dur": 9.318,
+  "slot_end": 15.9,
+  "text": "I'm so happy that my daughter cleared the UPSC. I'm very, very happy. The whole village, the whole town, the whole area is happy.",
+  "src": [
+   169.5,
+   181.2
+  ]
+ },
+ {
+  "i": 2,
+  "spk": "int",
+  "voice": "am_fenrir",
+  "speed": 1,
+  "start": 16.05,
+  "dur": 0.978,
+  "slot_end": 17.7,
+  "text": "And what do you do?",
+  "src": [
+   199.3,
+   200.95
+  ]
+ },
+ {
+  "i": 3,
+  "spk": "dad",
+  "voice": "am_michael",
+  "speed": 1.018,
+  "start": 17.85,
+  "dur": 2.203,
+  "slot_end": 19.75,
+  "text": "I'm a farmer. I work in the fields.",
+  "src": [
+   201.1,
+   203
+  ]
+ },
+ {
+  "i": 4,
+  "spk": "int",
+  "voice": "am_fenrir",
+  "speed": 1,
+  "start": 20.173,
+  "dur": 1.196,
+  "slot_end": 23.35,
+  "text": "So how did she prepare?",
+  "src": [
+   181.3,
+   184.8
+  ]
+ },
+ {
+  "i": 5,
+  "spk": "dad",
+  "voice": "am_michael",
+  "speed": 0.92,
+  "start": 23.65,
+  "dur": 3.448,
+  "slot_end": 27.6,
+  "text": "She did all the housework, and studied right here at home.",
+  "src": [
+   185.1,
+   189.05
+  ]
+ },
+ {
+  "i": 6,
+  "spk": "bro",
+  "voice": "am_puck",
+  "speed": 1,
+  "start": 27.75,
+  "dur": 6.853,
+  "slot_end": 36.95,
+  "text": "Mostly she studied at night. She set herself a night shift, from eight in the evening to six in the morning. Ten hours a day.",
+  "src": [
+   286.5,
+   295.7
+  ]
+ },
+ {
+  "i": 7,
+  "spk": "bro",
+  "voice": "am_puck",
+  "speed": 1,
+  "start": 37.1,
+  "dur": 3.754,
+  "slot_end": 42.25,
+  "text": "She would shut herself away in a closed room, and lose herself in her books.",
+  "src": [
+   302.2,
+   307.35
+  ]
+ },
+ {
+  "i": 8,
+  "spk": "bro",
+  "voice": "am_puck",
+  "speed": 1,
+  "start": 42.3,
+  "dur": 5.447,
+  "slot_end": 49.75,
+  "text": "She just worked hard. It was her fourth attempt, and in the fourth attempt she got rank 403.",
+  "src": [
+   307.4,
+   314.85
+  ]
+ },
+ {
+  "i": 9,
+  "spk": "bro",
+  "voice": "am_puck",
+  "speed": 1,
+  "start": 49.9,
+  "dur": 3.496,
+  "slot_end": 54.15,
+  "text": "She's the first officer from our village to clear the UPSC.",
+  "src": [
+   315.5,
+   319.75
+  ]
+ }
+]

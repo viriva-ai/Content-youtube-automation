@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# media never goes into this public repo
+sources/
+models/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+projects/*/out/
+projects/*/tts/*.wav
+# AI images are kept out until the repo is private (review.json + prompts.json are committed)
+projects/*/images/*.jpg
+projects/*/images/*.png
+# secrets
+.env
+*.secret
+client_secret*.json
+token*.json

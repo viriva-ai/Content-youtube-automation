@@ -1,0 +1,64 @@
+# Source whitelist. A candidate is only drafted if its channel/licence lands in an allowed tier.
+# Tiers (lower = safer):
+#   A  owned / written permission on file (permissions/<channel>.md must exist)
+#   B  Creative Commons BY (YouTube "CC BY" licence) - attribution required, remix allowed
+#   C  public-domain / government-open (verify per item; NOT Indian govt works by default)
+#   X  blocked - never draft, never voice
+tiers:
+  A:
+    channels: []          # add channel ids after a written OK is saved under permissions/
+  B:
+    require_license: creative_commons
+  C:
+    channels: []
+blocked:
+  # Labels / studios / big podcasts that run Content ID aggressively or forbid reuse in their terms.
+  owners:
+    - T-Series
+    - YRF
+    - Yash Raj Films
+    - Dharma Productions
+    - Zee Music Company
+    - Zee Studios
+    - Sony Music India
+    - Sony Pictures Networks India
+    - Saregama
+    - Tips Official
+    - Eros Now
+    - Shemaroo
+    - Goldmines
+    - ANI
+    - The Lallantop
+    - India Today
+    - BeerBiceps
+    - TRS Clips
+    - Raj Shamani
+    - Figuring Out
+    - Sandeep Maheshwari
+    - Josh Talks
+    - TEDx Talks       # CC BY-NC-ND: no commercial use, no derivatives
+    - TED
+    - BBC News Hindi
+    - Aaj Tak
+    - NDTV
+    - ABP News
+    - News18
+    - Zee News
+  title_terms:
+    - full movie
+    - official trailer
+    - song
+    - lyrical
+    - jukebox
+discovery:
+  # Searches are run with YouTube's Creative Commons filter for tier B.
+  cc_filter: true
+  max_results_per_query: 25
+rights:
+  min_height: 720            # reject below 720p
+  min_face_h: 0.09           # reject if the speaker's face is under 9% of frame height (webcam / wide shots)
+  min_face_share: 0.4        # face must be visible in >=40% of sampled frames of the window we use
+  max_subtitle_share: 0.5    # >=50% of frames with caption-like bands in the lower 40% = burned-in subtitles
+  minor_terms: [child, children, kid, kids, baby, minor, schoolgirl, school girl, schoolboy, school boy, class 5, class 6, class 7, class 8, class 9, class 10, orphan, "बच्चा", "बच्चे", "बच्ची", "नाबालिग", "मासूम", "अनाथ"]
+  reupload_terms: [copyright disclaimer, fair use, all rights reserved, reupload, re-upload, credit goes to, credits to, "news18", "aaj tak", "abp news", "zee news", "ndtv", "republic bharat", "tv9", compilation]
+
