@@ -7,7 +7,7 @@ Channel: **Felt Stories @feltstories4u** (UCe-7PBcPtGx4Z6v1Jq-qD7w). Isolated fr
 ## Who does what
 | Where | What | Command / file |
 |---|---|---|
-| GitHub Actions `discover.yml`, 05:30 IST | broad CC search pages for ALL queries (yt-dlp, no key, no downloads) + title screen -> `data/candidates/flat-<date>.json` | `python -m es discover --flat` |
+| GitHub Actions `discover.yml`, **every 15 min, 24/7** (`*/15 * * * *`) | one rotating batch of 24 queries (cursor in `data/candidates/discovery_state.json`) out of all ~267 queries, with one rotating CC search mode (relevance, upload date, 4-20 min, >20 min, deep 200) -> title screen -> append NEW ids to the persistent deduplicated queue `data/candidates/discovery_queue.json`; `flat-<date>.json` = ranked snapshot of the queue | `python -m es discover --flat` |
 | (GitHub search conditions) | CC filter on every search; all queries (niche.yaml queries + pipeline.yaml queries/extra_queries/indic_queries); blocked owners, channel types and title terms (sources.yaml); min duration; off-niche words incl. news/politics/protest, motivational talks, generic podcasts/interviews without a personal story, natak/drama/skits, horror, fiction narration; Indian-language titles sorted first. Licence per video, HD, minors, re-upload and language are checked on the box (need the API / audio) | es/discover.flat_run |
 | Box discovery extras | trusted CC community channels (`discovery.trusted_channels`, e.g. CCA - ChalChitra Abhiyaan) listed via API, + API enrichment of GitHub ids | es/discover.run |
 | GitHub Actions `ci.yml` | unit tests on every push | `pytest` |
@@ -22,7 +22,7 @@ Routine prompt: `ready_to_upload/ROUTINE_PROMPT.txt` (must be pasted into routin
 1. `run_slot.py --live` uploads one staged item of the slot's kind (11:30 + 20:30 Short, 17:30 long) only if
    `automated_pass` is true AND every check listed under `checks:` in pipeline.yaml is true (or a human approved it).
    Caps: 2 Shorts + 1 long per day, >= 180 min apart, slot window 75 min.
-2. Worker: `daily_prep.py --no-produce` once a day (fetches GitHub's flat file with `git show origin/main:...`,
+2. Worker: `daily_prep.py --no-produce` once a day (fetches GitHub's persistent queue `discovery_queue.json` and flat file with `git show origin/main:...`, merges them into the local queue; `discover` enriches the top `queue_enrich_per_run` (300) waiting ids, Indic priority first, skipping ids in `data/seen.json`;
    falls back to a local flat search; API `videos.list` enrichment + full rights screen; drafts to review/pending;
    public analytics; login check) -> `produce.py` (Short) -> `run_slot.py --live` -> `produce.py --long` -> `run_slot.py --live`.
    Log: `ready_to_upload/worker.log`. Lock: `ready_to_upload/worker.lock`.
@@ -97,3 +97,16 @@ long: long_status/long_stage/long_reason).
 - Voice detection is pitch only (rough); ambiguous voices are rejected, not guessed. Hooks are rule-based: many sources are rejected for having no usable emotional title.
 - Insert images come from a free no-key service (image.pollinations.ai, 886x665 with a watermark): the watermark strip is cropped, then OCR must find no text; failures are regenerated or the item waits.
 - YouTube downloads use yt-dlp on the box (`yt-dlp.conf`); YouTube can rate-limit / bot-check the box.
+
+## 24/7 discovery queue (18 Dec 2026)
+- GitHub Actions cannot run more often than every 5 minutes, and scheduled runs are delayed/skipped under load, so
+  discovery runs every 15 minutes (96 runs/day). 24 searches per run take ~1-2 min; `concurrency: discover` prevents overlap.
+- Rotation: run N searches queries `[cursor, cursor+24)` and mode `N % 7`; the cursor advances only if YouTube answered.
+  All queries x 7 modes = ~1,870 searches, a full cycle in about 78 runs (~20 h). Every mode keeps the CC filter
+  (`sp=` checked: no overlap with unfiltered search). CC + view-count/rating sort gave almost nothing new; upload-date
+  *filters* drop the CC flag, so they are not used.
+- Queue item: `id, title, channel, duration, first_seen, query, mode, indic_priority` (2 = Indian-script title,
+  1 = transliterated/Indic-query, 0 = other), `pre_score, status: pending`. `seen_ids` = every id ever looked at
+  (kept or title-rejected) so nothing is re-queued. Bounds: `queue_max_items` 6000, `queue_max_age_days` 60.
+- The box never writes back to the queue; it tracks processed ids locally in `data/seen.json`. Uploads stay regulated
+  by the slots (11:30 Short, 17:30 long, 20:30 Short IST; max 2 Shorts + 1 long/day; >= 180 min gap).

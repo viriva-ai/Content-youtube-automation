@@ -20,7 +20,21 @@ schedule:                      # IST. Change times here; the routine must run at
 discovery:                     # Creative Commons search only (videoLicense=creativeCommon). Rights rules live in sources.yaml/niche.yaml.
   max_results_per_query: 50    # YouTube API max per page (1 search.list call per query)
   api_queries_per_run: 30      # box: API searches per day, rotating through ALL queries (search.list has a small daily bucket)
-  flat_results_per_query: 40   # GitHub Actions: yt-dlp CC search page results per query (no API quota); box enriches the ids
+  flat_results_per_query: 100  # GitHub Actions: yt-dlp CC search page results per query (no API quota); box enriches the ids
+  flat_deep_results: 200       # results per query in the cc_relevance_deep mode
+  flat_batch_size: 24          # queries per GitHub run (every 15 min, 24/7); the cursor rotates through all queries
+  search_modes:                # rotated one per run; every sp= keeps the Creative Commons filter (es/discover.SEARCH_MODES)
+    - cc_relevance
+    - cc_upload_date
+    - cc_relevance_4to20min
+    - cc_relevance_over20min
+    - cc_upload_date_4to20min
+    - cc_upload_date_over20min
+    - cc_relevance_deep
+  queue_enrich_per_run: 300    # box: highest-priority queued ids enriched per discover run (rest stay queued)
+  queue_max_items: 6000        # persistent queue cap (lowest priority tail pruned; ids stay in seen_ids)
+  queue_max_age_days: 60
+  seen_ids_max: 60000
   draft_limit: 15              # new review/pending drafts per day
   region: IN
   # Indian community-video channels whose uploads are often CC BY (each video's licence is still checked).
@@ -136,6 +150,180 @@ discovery:                     # Creative Commons search only (videoLicense=crea
     - "real story hindi interview village woman"
     - "sangharsh ki kahani interview gaon"
     - "garib se ias interview hindi emotional"
+
+  # Added 18 Dec 2026: wider 24/7 discovery (GitHub rotating batches). Same title/rights/niche screens apply.
+  wide_queries:
+    # --- Hindi (Devanagari) ---
+    - "मेरी जिंदगी की कहानी इंटरव्यू"
+    - "मेरी संघर्ष की कहानी"
+    - "गरीब परिवार की बेटी इंटरव्यू"
+    - "मजदूर की कहानी इंटरव्यू"
+    - "किसान की आपबीती"
+    - "एकल महिला का संघर्ष इंटरव्यू"
+    - "दिहाड़ी मजदूर की जिंदगी"
+    - "रिक्शा चालक की जिंदगी इंटरव्यू"
+    - "सफाई कर्मचारी की कहानी"
+    - "गांव की शिक्षिका की कहानी"
+    - "बुजुर्ग की यादें इंटरव्यू"
+    - "बीमारी से जंग मेरी कहानी"
+    - "बाढ़ पीड़ित की कहानी"
+    - "पहली बार घर में ग्रेजुएट"
+    - "झुग्गी से सफलता तक कहानी"
+    - "महिला किसान की कहानी"
+    - "पिता की याद में बेटा इंटरव्यू"
+    - "मां की मेहनत बेटे की सफलता"
+    - "चाय वाले की कहानी इंटरव्यू"
+    - "प्रवासी मजदूर की कहानी"
+    - "दिव्यांग महिला की कहानी इंटरव्यू"
+    - "आत्मनिर्भर महिला की कहानी गांव"
+    - "गांव की महिला सरपंच की कहानी"
+    - "कम्युनिटी रिपोर्टर की कहानी"
+    # --- Hindi transliterated / Hinglish ---
+    - "meri zindagi ki kahani interview"
+    - "meri sangharsh ki kahani"
+    - "garib ghar ki beti interview"
+    - "mazdoor ki kahani interview"
+    - "kisan ki aapbiti"
+    - "single mother struggle story hindi interview"
+    - "riksha driver life story hindi"
+    - "safai karmchari ki kahani"
+    - "gaon ki teacher ki kahani"
+    - "bimari se jung meri kahani"
+    - "baadh pidit ki kahani"
+    - "jhopadpatti se safalta tak"
+    - "mahila kisan ki kahani"
+    - "maa ki mehnat bete ki safalta"
+    - "chai wale ki kahani"
+    - "pravasi mazdoor ki kahani"
+    - "divyang mahila ki kahani"
+    - "gaon ki mahila sarpanch story"
+    - "atma nirbhar mahila ki kahani"
+    - "gareeb maa ka sangharsh interview"
+    - "papa ne mazdoori karke padhaya"
+    - "village woman success story hindi interview"
+    # --- Tamil ---
+    - "என் வாழ்க்கை கதை நேர்காணல்"
+    - "போராடி வென்ற பெண் கதை"
+    - "விவசாயி மகன் கதை"
+    - "தாய் போராட்டம் கதை"
+    - "கிராமத்து பெண் வெற்றி கதை"
+    - "மாற்றுத்திறனாளி வெற்றி கதை"
+    - "தூய்மை பணியாளர் வாழ்க்கை கதை"
+    - "en vazhkai kadhai interview"
+    - "tamil real life story interview struggle"
+    - "tamil village woman success story"
+    # --- Telugu ---
+    - "నా జీవిత కథ పోరాటం"
+    - "అమ్మ కష్టం ఇంటర్వ్యూ"
+    - "రైతు కుటుంబం కథ"
+    - "గ్రామీణ మహిళ విజయ కథ"
+    - "కూలీ కుటుంబం కథ"
+    - "naa jeevitha katha interview"
+    - "telugu real life story interview struggle"
+    - "telugu village woman success story"
+    # --- Kannada ---
+    - "ನನ್ನ ಬದುಕಿನ ಕಥೆ ಸಂದರ್ಶನ"
+    - "ಅಮ್ಮನ ಹೋರಾಟ ಕಥೆ"
+    - "ರೈತ ಮಹಿಳೆ ಕಥೆ"
+    - "ಗ್ರಾಮೀಣ ಮಹಿಳೆ ಯಶೋಗಾಥೆ"
+    - "ಕೂಲಿ ಕಾರ್ಮಿಕ ಕಥೆ"
+    - "nanna badukina kathe interview"
+    - "kannada real life story interview struggle"
+    # --- Marathi ---
+    - "माझ्या आयुष्याची कहाणी मुलाखत"
+    - "आईचा संघर्ष कहाणी"
+    - "शेतकरी कुटुंब कहाणी"
+    - "गावातील महिला यशोगाथा"
+    - "कष्टकरी महिलेची कहाणी"
+    - "majhi kahani sangharsh interview"
+    - "marathi real life story interview struggle"
+    # --- Bengali ---
+    - "আমার জীবনের সংগ্রাম সাক্ষাৎকার"
+    - "মায়ের কষ্টের গল্প"
+    - "কৃষক পরিবারের গল্প"
+    - "গ্রামের মেয়ের সাফল্যের গল্প"
+    - "পরিযায়ী শ্রমিকের গল্প"
+    - "amar jiboner golpo interview"
+    - "bengali real life story interview struggle"
+    # --- Gujarati ---
+    - "મારી જીવન કહાની સંઘર્ષ મુલાકાત"
+    - "માતાનો સંઘર્ષ"
+    - "ખેડૂત પરિવારની કહાની"
+    - "ગામડાની મહિલાની સફળતા"
+    - "gujarati real life story interview struggle"
+    # --- Punjabi ---
+    - "ਮੇਰੀ ਜ਼ਿੰਦਗੀ ਦੀ ਕਹਾਣੀ ਇੰਟਰਵਿਊ"
+    - "ਮਾਂ ਦਾ ਸੰਘਰਸ਼"
+    - "ਕਿਸਾਨ ਪਰਿਵਾਰ ਦੀ ਕਹਾਣੀ"
+    - "ਪਿੰਡ ਦੀ ਕੁੜੀ ਦੀ ਕਹਾਣੀ"
+    - "punjabi real life story interview struggle"
+    # --- Malayalam ---
+    - "എന്റെ ജീവിത കഥ പോരാട്ടം അഭിമുഖം"
+    - "അമ്മയുടെ കഷ്ടപ്പാട്"
+    - "കർഷക കുടുംബത്തിന്റെ കഥ"
+    - "ഗ്രാമത്തിലെ സ്ത്രീയുടെ വിജയകഥ"
+    - "malayalam real life story interview struggle"
+    # --- Odia ---
+    - "ମୋ ଜୀବନ କାହାଣୀ ସଂଘର୍ଷ"
+    - "ମା'ର ସଂଘର୍ଷ କାହାଣୀ"
+    - "ଗାଁ ଝିଅର ସଫଳତା କାହାଣୀ"
+    - "odia real life story interview struggle"
+    # --- Urdu ---
+    - "میری کہانی جدوجہد انٹرویو"
+    - "ماں کی قربانی کی کہانی"
+    - "غریب کی کامیابی کی کہانی"
+    - "urdu real life story interview struggle"
+    # --- rural / grassroots / human interest (English) ---
+    - "farmer suicide widow story india"
+    - "woman farmer success story interview india"
+    - "single mother raised children alone india story"
+    - "single mother daily wage story"
+    - "auto driver life story interview india"
+    - "rickshaw driver life story interview"
+    - "sanitation worker life story interview"
+    - "manual scavenging survivor story"
+    - "construction worker family story india"
+    - "migrant worker interview story lockdown"
+    - "brick kiln worker story"
+    - "potter artisan story india"
+    - "handloom weaver life story"
+    - "cobbler family story india"
+    - "blacksmith village story"
+    - "village school teacher inspiring story india"
+    - "rural doctor village story interview"
+    - "anganwadi worker story"
+    - "asha worker story india"
+    - "student studied under streetlight story"
+    - "first in family to go to college india"
+    - "daughter of labourer became doctor story"
+    - "overcame disability became officer story"
+    - "flood survivor family story india"
+    - "earthquake survivor story india"
+    - "burn survivor story india"
+    - "thalassemia patient story india"
+    - "elderly couple life story interview india"
+    - "grandmother remembers her life interview"
+    - "community correspondent story rural india"
+    - "rural reporter village story"
+    - "self help group women story india"
+    - "tribal woman success story india"
+    - "dalit woman success story interview"
+    - "ragpicker child became engineer story"
+    - "street child success story india"
+    - "tea garden worker story"
+    - "fisherman widow story"
+    - "shepherd life story india"
+    - "salt pan worker story"
+    - "beedi worker woman story"
+    - "domestic helper daughter story"
+    - "watchman son story success"
+    - "parents sold land for my education story"
+    - "my father was a daily wage labourer"
+    - "my mother worked as a maid story"
+    - "lost everything started again story india"
+    - "life after accident survivor story india"
+    - "acid attack survivor interview india"
+    - "human interest story rural india interview"
 
 production:
   draft_window_seconds: [30, 55]   # see niche.yaml window_s (used by es draft)

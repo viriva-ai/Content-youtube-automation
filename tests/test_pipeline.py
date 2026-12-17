@@ -160,3 +160,34 @@ def test_handoff_refuses_failing_licence(tmp_path, monkeypatch):
     info["license"] = "Creative Commons Attribution license (reuse allowed)"
     c, res = handoff.verify_license("https://www.youtube.com/watch?v=v", runner)
     assert res["ok"], res
+
+
+def test_discovery_queue_rotates_dedupes_and_ranks(monkeypatch, tmp_path):
+    import json, shutil
+    from es import discover, common
+    root = tmp_path
+    (root / "config").mkdir(); (root / "data" / "candidates").mkdir(parents=True)
+    for f in ("niche.yaml", "sources.yaml", "pipeline.yaml"):
+        shutil.copy(common.ROOT / "config" / f, root / "config" / f)
+    monkeypatch.setattr(discover, "ROOT", root)
+    monkeypatch.setattr(discover, "QUEUE", root / "data" / "candidates" / "discovery_queue.json")
+    monkeypatch.setattr(discover, "STATE", root / "data" / "candidates" / "discovery_state.json")
+    calls = []
+    def fake(cmd, **k):
+        calls.append(cmd[-1])
+        n = len(calls)
+        entries = [{"id": "same", "title": "Mother struggle story", "duration": 600},
+                   {"id": f"v{n}", "title": "मेरी संघर्ष कहानी इंटरव्यू", "duration": 600},
+                   {"id": f"s{n}", "title": "Mother story", "duration": 30}]
+        return types.SimpleNamespace(returncode=0, stdout=json.dumps({"entries": entries}), stderr="")
+    monkeypatch.setenv("FELT_FLAT_BATCH", "3")
+    a = discover.flat_run(today="2026-12-18", runner=fake)
+    b = discover.flat_run(today="2026-12-18", runner=fake)
+    q = json.loads(discover.QUEUE.read_text()); st = json.loads(discover.STATE.read_text())
+    ids = [c["id"] for c in q["items"]]
+    assert len(ids) == len(set(ids)) and ids.count("same") == 1
+    assert not any(i.startswith("s") and i != "same" for i in ids)          # too short stays screened out
+    assert st["cursor"] == 6 and st["runs"] == 2 and st["last_mode"] == "cc_upload_date"
+    assert "sp=CAISAjAB" in calls[-1] and "sp=EgIwAQ%3D%3D" in calls[0]
+    assert discover._rank(q["items"])[0]["indic_priority"] == 2
+    assert len(a) == 4 and len(b) == 3

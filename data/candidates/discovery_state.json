@@ -1,0 +1,66 @@
+{
+  "cursor": 48,
+  "runs": 2,
+  "updated": "2026-12-17T19:43:28+00:00",
+  "queries_total": 267,
+  "batch_size": 24,
+  "modes": [
+    "cc_relevance",
+    "cc_upload_date",
+    "cc_relevance_4to20min",
+    "cc_relevance_over20min",
+    "cc_upload_date_4to20min",
+    "cc_upload_date_over20min",
+    "cc_relevance_deep"
+  ],
+  "last_mode": "cc_upload_date",
+  "last_batch": [
+    "mother son emotional story real",
+    "overcame poverty interview hindi",
+    "struggle story hindi interview",
+    "success story in hindi real life",
+    "blind student success story",
+    "acid attack survivor story",
+    "cancer survivor story india",
+    "orphan success story india",
+    "village to city success journey",
+    "army officer emotional story",
+    "teacher changed my life story",
+    "community radio story india",
+    "video volunteers story",
+    "rural women change story",
+    "inspiring farmer story india",
+    "my mother sacrificed everything story",
+    "my father worked as a labourer emotional",
+    "i lost my father story interview",
+    "i lost my mother emotional story",
+    "widow raised her children alone story",
+    "how i survived cancer my story",
+    "survivor shares her story india",
+    "survivor shares his story",
+    "my journey from poverty"
+  ],
+  "last_new": 417,
+  "last_results": 2390,
+  "last_failed_searches": 0,
+  "queue_count": 751,
+  "cycles_done": 0.18,
+  "history": [
+    {
+      "at": "2026-12-17T19:41:32+00:00",
+      "mode": "cc_relevance",
+      "queries": 24,
+      "results": 1925,
+      "new": 334,
+      "failed": 0
+    },
+    {
+      "at": "2026-12-17T19:43:28+00:00",
+      "mode": "cc_upload_date",
+      "queries": 24,
+      "results": 2390,
+      "new": 417,
+      "failed": 0
+    }
+  ]
+}

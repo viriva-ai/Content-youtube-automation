@@ -1,26 +1,38 @@
 name: discover
-# Daily 05:30 IST on GitHub Actions (no API key, no video downloads, no uploads):
-# Creative-Commons YouTube search pages for every query in config/niche.yaml + config/pipeline.yaml
-# (yt-dlp flat search) -> title-level screen (blocked owners/terms, off-niche, too short) ->
-# data/candidates/flat-<date>.json. The box fetches that file, enriches the ids with the YouTube API
-# (videos.list), runs the full rights screen, drafts, produces and uploads locally.
+# 24/7 Creative Commons discovery on GitHub Actions, every 15 minutes (no API key, no video downloads, no uploads).
+# GitHub's shortest cron interval is 5 minutes, and scheduled runs are often delayed or skipped under load, so 15 min is
+# the fastest dependable cadence. Each run searches ONE rotating batch (discovery.flat_batch_size, 24) of the ~267
+# queries with ONE rotating search mode (CC + relevance / upload date / duration buckets / deep page), so a run takes
+# about 1-2 minutes, stays well clear of YouTube throttling, and keeps finding fresh videos instead of repeating the
+# same top results. New ids pass the title-level screen (blocked owners/terms, off-niche, too short) and are appended
+# to the persistent deduplicated queue data/candidates/discovery_queue.json (cursor: discovery_state.json).
+# The box pulls the queue, enriches ids with the YouTube API (videos.list), runs the full rights screen, produces and
+# uploads only at the scheduled slots.
 on:
   schedule:
-    - cron: "0 0 * * *"      # 00:00 UTC = 05:30 IST
+    - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      batch:
+        description: "queries in this run (blank = discovery.flat_batch_size)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
-  group: repo-writes
+  group: discover
   cancel-in-progress: false
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     env:
-      COMMIT_MSG: "discover: daily CC search (flat ids for the box)"
+      COMMIT_MSG: "discover: 24/7 CC search batch -> discovery queue"
+      FELT_FLAT_BATCH: ${{ github.event.inputs.batch }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -28,12 +40,16 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m es discover --flat
       - name: Summary
-        run: python -c "import json,glob; f=sorted(glob.glob('data/candidates/flat-*.json'))[-1]; d=json.load(open(f)); print(f, d['queries'], 'queries', sum(d['results_per_query'].values()), 'results', len(d['ids']), 'kept', d['title_screen_rejects'])"
-      - name: Commit results
+        run: python -c "import json; q=json.load(open('data/candidates/discovery_queue.json')); s=json.load(open('data/candidates/discovery_state.json')); print('mode', s['last_mode'], '| batch', s['batch_size'], '/', s['queries_total'], 'queries | new', s['last_new'], '| queue', q['count'], '(', q.get('indic_items'), 'indic ) | seen', len(q['seen_ids']), '| next cursor', s['cursor'])"
+      - name: Commit queue
         run: |
           git config user.name "pipeline-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/candidates/flat-*.json || true
+          git add data/candidates/discovery_queue.json data/candidates/discovery_state.json data/candidates/flat-*.json
           git diff --cached --quiet && exit 0
           git commit -m "$COMMIT_MSG"
-          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done; echo "::error::push failed 3 times"; exit 1
+          B="${{ github.event.repository.default_branch }}"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin "$B" && git push origin "HEAD:$B" && exit 0
+            git rebase --abort 2>/dev/null || true; sleep $((i * 5))
+          done; echo "::error::push failed 5 times"; exit 1
