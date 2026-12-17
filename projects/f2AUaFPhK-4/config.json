@@ -1,0 +1,62 @@
+{
+  "src": "../../sources/f2AUaFPhK-4.mp4",
+  "segs": [
+    [
+      4.0,
+      34.0,
+      500,
+      109,
+      780
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      12.0,
+      20.0,
+      "s1",
+      "So I think NDSC as an exam, scholarship holder and all those things, this is the time when I think that paid off."
+    ],
+    [
+      20.0,
+      27.0,
+      "s1",
+      "So time gets built up, I don't have this time."
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: Anuj Jindal (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "src_offset_s": 263.43,
+  "source_meta": {
+    "id": "f2AUaFPhK-4",
+    "title": "RBI Grade B | Success Story of Niraj Patil | Cleared RBI Grade B 2021",
+    "channel": "Anuj Jindal",
+    "url": "https://www.youtube.com/watch?v=f2AUaFPhK-4",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-34.0 s: two people of similar size in 12/12 frames: a vertical crop can cut out the speaker"
+    ]
+  }
+}

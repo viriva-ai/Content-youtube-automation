@@ -52,23 +52,41 @@ def render_long(project):
     fc += "".join(f"[v{i}]" for i in range(len(C["segs"]))) + f"concat=n={len(C['segs'])}:v=1:a=0,trim=0:{CLIP},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={END}[out]"
     print("audio mix done; building base video", flush=True)
     subprocess.run(f'ffmpeg -nostdin -y -v error {ins} -filter_complex "{fc}" -map "[out]" -an -c:v libx264 -preset veryfast -crf 17 "{OUT}/base.mp4"', shell=True, check=True)
-    # title card (hook) on a dark gradient, upper area
+    # title card (hook): placed where it covers no face (faces measured on the footage during the card)
+    from . import frames as esf
     hook = C.get("hook") or " ".join(C.get("title", []))
-    ft, fs_ = _font(78), _font(40, False)
-    card = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
-    g = np.zeros((420, W, 4), np.uint8); g[..., 3] = (np.linspace(200, 0, 420)[:, None]).astype(np.uint8); card = Image.fromarray(g, "RGBA")
+    cap0 = __import__("cv2").VideoCapture(str(OUT / "base.mp4"))
+    fboxes = []
+    for t in (0.3, 1.2, 2.1, 3.0, 3.9, 4.4):
+        cap0.set(0, t * 1000); ok, img = cap0.read()
+        if ok:
+            for (x, y, w_, h_) in esf.faces(img):
+                fboxes.append((x - 0.15 * w_, y - 0.45 * h_, x + 1.15 * w_, y + 1.25 * h_))
+    cap0.release()
+    boxes = [("top", (160, 40, 1760, 380)), ("low", (160, 500, 1760, 860)), ("left", (40, 80, 900, 860)), ("right", (1020, 80, 1880, 860))]
+    hit = lambda b: sum(1 for f in fboxes if not (f[2] < b[0] or f[0] > b[2] or f[3] < b[1] or f[1] > b[3]))
+    name, box = min(boxes, key=lambda nb: (hit(nb[1]), [n for n, _ in boxes].index(nb[0])))
+    overlap = hit(box)
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    card = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dc = ImageDraw.Draw(card)
-    words, lines, cur = hook.split(), [], ""
-    for w_ in words:
-        if dc.textlength((cur + " " + w_).strip(), font=ft) <= 1700:
-            cur = (cur + " " + w_).strip()
-        else:
-            lines.append(cur); cur = w_
-    lines.append(cur)
-    for k, l in enumerate(lines[:2]):
-        dc.text(((W - dc.textlength(l, font=ft)) / 2, 70 + k * 96), l, font=ft, fill="white", stroke_width=4, stroke_fill=(60, 0, 90))
-    sub = "A true story, told in English"
-    dc.text(((W - dc.textlength(sub, font=fs_)) / 2, 70 + min(2, len(lines)) * 96 + 14), sub, font=fs_, fill=(255, 210, 230))
+    for fsize in (78, 70, 62, 56):
+        ft = _font(fsize); words, lines, cur = hook.split(), [], ""
+        for w_ in words:
+            if dc.textlength((cur + " " + w_).strip(), font=ft) <= bw - 60:
+                cur = (cur + " " + w_).strip()
+            else:
+                lines.append(cur); cur = w_
+        lines.append(cur)
+        th = len(lines) * int(fsize * 1.22) + 70
+        if th <= bh:
+            break
+    y0 = box[1] + (bh - th) // 2
+    dc.rounded_rectangle((box[0], y0 - 20, box[2], y0 + th + 10), 28, fill=(10, 0, 25, 150))
+    for k, l in enumerate(lines):
+        dc.text((box[0] + (bw - dc.textlength(l, font=ft)) / 2, y0 + k * int(fsize * 1.22)), l, font=ft, fill="white", stroke_width=4, stroke_fill=(60, 0, 90))
+    fs_ = _font(38, False); sub = "A true story, told in English"
+    dc.text((box[0] + (bw - dc.textlength(sub, font=fs_)) / 2, y0 + len(lines) * int(fsize * 1.22) + 12), sub, font=fs_, fill=(255, 210, 230))
     fcred = _font(26, False)
     credit = Image.new("RGBA", (W, 50), (0, 0, 0, 0)); dcr = ImageDraw.Draw(credit)
     ct = C["credit"]; dcr.text((W - 30 - dcr.textlength(ct, font=fcred), 10), ct, font=fcred, fill=(255, 255, 255, 200))
@@ -101,7 +119,7 @@ def render_long(project):
     INS = [tuple(i) for i in C["inserts"]]
     insimgs = {n: Image.open(P / "images" / n).convert("RGB").resize((1440, 1080), Image.LANCZOS) for n, _, _ in INS}
     (OUT / "overlays.json").write_text(json.dumps({"captions": caps, "inserts": INS, "clip": CLIP, "segs": C["segs"],
-                                                   "format": "long", "title_card_s": TITLE_S,
+                                                   "format": "long", "title_card_s": TITLE_S, "title_card_box": [name, *box], "title_card_face_overlap": overlap,
                                                    "caption_box": [0, 890, W, 150], "credit_box": [0, 1030, W, 50]}, indent=1))
     dec = subprocess.Popen(f'ffmpeg -nostdin -v error -i "{OUT}/base.mp4" -f rawvideo -pix_fmt rgb24 -', shell=True, stdout=subprocess.PIPE)
     enc = subprocess.Popen(f'ffmpeg -nostdin -y -v error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -i "{OUT}/mix_raw.wav" '
@@ -143,5 +161,17 @@ def render_long(project):
             print(f"  frame {fi_}/{NT}", flush=True)
     enc.stdin.close(); enc.wait()
     dec.stdout.close(); dec.kill(); dec.wait()
+    # logo slates / cutaways: seconds of base footage (no inserts) in runs of >= 2 s without any face
+    cap1 = __import__("cv2").VideoCapture(str(OUT / "base.mp4")); run_, nof = 0, 0.0
+    for s_ in range(int(CLIP)):
+        cap1.set(0, (s_ + 0.5) * 1000); ok, img = cap1.read()
+        if ok and not esf.faces(img):
+            run_ += 1
+        else:
+            nof += run_ if run_ >= 2 else 0; run_ = 0
+    nof += run_ if run_ >= 2 else 0
+    cap1.release()
+    ovj = json.loads((OUT / "overlays.json").read_text()); ovj["no_face_runs_s"] = float(nof)
+    (OUT / "overlays.json").write_text(json.dumps(ovj, indent=1))
     (OUT / "render.json").write_text(json.dumps({"format": "long", "clip": CLIP, "total": TOTAL, "images": "automatic checks only (not human review)"}, indent=1))
     print("RENDERED", OUT / "final.mp4")

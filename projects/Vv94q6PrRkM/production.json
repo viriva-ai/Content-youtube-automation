@@ -1,4 +1,17 @@
 {
   "thumb_face": true,
-  "updated": "2026-12-17T20:54:12+05:30"
+  "updated": "2026-12-17T21:14:53+05:30",
+  "rights_full_ok": true,
+  "rights_checked_at": "2026-12-17T20:57:37+05:30",
+  "rights_flags": [
+    "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+  ],
+  "license": "creative_commons",
+  "height": 2160,
+  "status": "failed",
+  "stage": "draft",
+  "reason": "no usable emotional window in the transcript",
+  "long_status": "failed",
+  "long_stage": "creative",
+  "long_reason": "no emotional story hook: no emotional story title in source title or transcript"
 }

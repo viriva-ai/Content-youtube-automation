@@ -1,0 +1,73 @@
+{
+  "id": "BcvkUQgD8qw",
+  "title": "Mother tells her emotional story",
+  "channel": "CPSU/CSA",
+  "channel_id": "UCbC5acQ56IrVs_WRpUTC-sA",
+  "duration": 156,
+  "views": 352,
+  "url": "https://www.youtube.com/watch?v=BcvkUQgD8qw",
+  "license": "creative_commons",
+  "query": "github-flat",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 7.5,
+  "window": {
+    "start": 0.0,
+    "end": 37.88,
+    "score": 2.0,
+    "cats": [
+      "family"
+    ],
+    "text": "I'm Margaret Taylor. I have a son who's 51 years of age. He has Down syndrome. He's not heavily affected by that. He has a very strong personality and definite ideas about what he wants and he finds change very difficult to cope with. It would disrupt him terribly if he has to move and lose the staff he knows and trusts. I can't count the ways.",
+    "text_en": "I'm Margaret Taylor. I have a son who's 51 years of age. He has Down syndrome. He's not heavily affected by that. He has a very strong personality and definite ideas about what he wants and he finds change very difficult to cope with. It would disrupt him terribly if he has to move and lose the staff he knows and trusts. I can't count the ways."
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": false,
+  "metadata": {
+    "titles": [
+      "What CPSU/CSA's family gave up for this",
+      "The moment CPSU/CSA still remembers"
+    ],
+    "description": "Original clip: \"Mother tells her emotional story\" by CPSU/CSA\nhttps://www.youtube.com/watch?v=BcvkUQgD8qw\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  },
+  "project": "projects/BcvkUQgD8qw"
+}

@@ -1,0 +1,164 @@
+{
+  "src": "../../sources/5QkvTpLHKHY.mp4",
+  "segs": [
+    [
+      4.0,
+      58.0,
+      252,
+      60,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      4.0,
+      5.0,
+      "s1",
+      "So-"
+    ],
+    [
+      5.0,
+      6.0,
+      "s1",
+      "That's true."
+    ],
+    [
+      6.0,
+      7.0,
+      "s1",
+      "Did they ever mess with you?"
+    ],
+    [
+      7.0,
+      8.0,
+      "s1",
+      "Yes."
+    ],
+    [
+      8.0,
+      10.0,
+      "s1",
+      "I done been molested and raped."
+    ],
+    [
+      10.0,
+      12.0,
+      "s1",
+      "Oh, at 12, 13, 14?"
+    ],
+    [
+      12.0,
+      16.0,
+      "s1",
+      "The molestation, believe it or not, the one with me started from the five"
+    ],
+    [
+      16.0,
+      21.0,
+      "s1",
+      "years old to eight years old of a friend of the family, his- a friend of the"
+    ],
+    [
+      21.0,
+      24.0,
+      "s1",
+      "family, his son, you know what I'm saying?"
+    ],
+    [
+      24.0,
+      29.0,
+      "s1",
+      "And his daughter, their daughter was molesting my brother and it's because"
+    ],
+    [
+      29.0,
+      32.0,
+      "s1",
+      "they were being molested in the house or they- they passed this poison on."
+    ],
+    [
+      32.0,
+      36.0,
+      "s1",
+      "You know, and my mother, I'm getting to- I'm getting to that."
+    ],
+    [
+      36.0,
+      37.0,
+      "s1",
+      "Okay."
+    ],
+    [
+      37.0,
+      41.0,
+      "s1",
+      "So they, you know, they drinking and why they drinking and playing the"
+    ],
+    [
+      41.0,
+      45.0,
+      "s1",
+      "guitar and, you know, having a good old time in the back room and"
+    ],
+    [
+      45.0,
+      48.0,
+      "s1",
+      "telling the kids to go in the other room and all this other shit."
+    ],
+    [
+      48.0,
+      50.0,
+      "s1",
+      "This is what's going on."
+    ],
+    [
+      50.0,
+      54.0,
+      "s1",
+      "And I knew that my father, if my father knew, because my daddy was very,"
+    ],
+    [
+      54.0,
+      58.0,
+      "s1",
+      "very protective over me, I knew if my father found out what that boy was"
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source:  BOSS TALK 101 (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "src_offset_s": 281.86,
+  "source_meta": {
+    "id": "5QkvTpLHKHY",
+    "title": "CECE REACTS Cecelia Robinson: I Lost my Father & Mother to Cancer my Brother was Killed (Part 3)",
+    "channel": " BOSS TALK 101",
+    "url": "https://www.youtube.com/watch?v=5QkvTpLHKHY",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-58.0 s: speaker head cut off by the frame/crop in 8/11 face frames"
+    ]
+  }
+}

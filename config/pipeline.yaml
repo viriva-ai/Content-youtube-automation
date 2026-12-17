@@ -112,7 +112,7 @@ discovery:                     # Creative Commons search only (videoLicense=crea
 
 production:
   draft_window_seconds: [30, 55]   # see niche.yaml window_s (used by es draft)
-  max_source_minutes: 12         # longer sources take too long to transcribe on the box; skipped
+  max_source_minutes: 25         # whole source is transcribed on the box first; longer ones are left to long_video
   max_items_per_run: 6             # sources tried per produce.py run before giving up for the day
   insert_count: 5                  # short AI inserts per Short (v1 timing rules in es/inserts.py)
   min_duration_s: 15
@@ -127,6 +127,9 @@ checks:                         # all must pass before a Short is staged. Turnin
   hook_quality: true             # es/quality.hook_ok: emotional story title, no fragments/format titles
   voice_gender_detected: true    # es/quality.speaker_gender: clear male/female pitch, else item rejected
   caption_layout: true           # top band empty on sampled frames, inserts end above the hook
+  english_lines_ok: true         # es/quality.english_ok: broken dub lines (dangling ends, ",.", fragments) fail the item
+  no_intro_or_slate: true        # host/show intro lines trimmed (inside the story -> fail); long: no-face slates cut, none left
+  title_card_clear_of_faces: true # long: hook title card placed where no face is (measured), else fail
   insert_timing: true            # 2.0-2.6 s each, <= 27 % of the clip (es/inserts.py)
   images_auto_pass: true         # every AI insert passes es/images.validate (incl. OCR lettering/watermark)
   real_footage_thumbnail: true   # thumbnail is a footage frame with no AI insert on screen

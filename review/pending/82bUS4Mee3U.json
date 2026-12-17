@@ -1,0 +1,73 @@
+{
+  "id": "82bUS4Mee3U",
+  "title": "'Finding My Father’s Grave' / Reporter Mariama B Jalloh",
+  "channel": "New Internationalist",
+  "channel_id": "UCMmyuYx0_fHRLMXVcK8YfHw",
+  "duration": 470,
+  "views": 522,
+  "url": "https://www.youtube.com/watch?v=82bUS4Mee3U",
+  "license": "creative_commons",
+  "query": "github-flat",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 4.5,
+  "window": {
+    "start": 110.59,
+    "end": 161.73,
+    "score": 8.0,
+    "cats": [
+      "family"
+    ],
+    "text": "Die Frau ist für den Namen meiner Vater beurteilt Für sie, wie sie ihn beurteilt Danke für Ihre Informationen Ja, Gott bless Sie Ja, herrlichen Glück für Sie Ich bin glücklich Ja, ich habe, dass Sie mich sehr sympathisiert haben, weil die Papa in Taiwan ist Wo sind die Bären? Natürlich, das sind die Details der Papa Das sind die Statistiken, die Sie heute Morgen vergessen können Danke vielmals Danke, Maria Gehen Sie nicht, es ist okay Gehen Sie nicht, es ist okay Sie haben nicht ein Beispiel, in dem Sie die Familie haben Wo alle die Frau von Fala zu Mara können Sie sagen, wo ist die Papa? Wo ist sie? Niemand weiß, wo ist die Mara Und die Frau, die die Papa haben",
+    "text_en": ""
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": false,
+  "metadata": {
+    "titles": [
+      "What New Internationalist's family gave up for this",
+      "The moment New Internationalist still remembers"
+    ],
+    "description": "Original clip: \"'Finding My Father’s Grave' / Reporter Mariama B Jalloh\" by New Internationalist\nhttps://www.youtube.com/watch?v=82bUS4Mee3U\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  },
+  "project": "projects/82bUS4Mee3U"
+}

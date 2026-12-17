@@ -1,11 +1,17 @@
 {
   "thumb_face": true,
-  "updated": "2026-12-17T20:55:02+05:30",
+  "updated": "2026-12-17T21:01:49+05:30",
   "rights_full_ok": true,
   "rights_checked_at": "2026-12-17T20:55:02+05:30",
   "rights_flags": [
     "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
   ],
   "license": "creative_commons",
-  "height": 1080
+  "height": 1080,
+  "status": "failed",
+  "stage": "draft",
+  "reason": "no usable emotional window in the transcript",
+  "long_status": "failed",
+  "long_stage": "frames",
+  "long_reason": "frame check failed (burned-in text / tiny faces / head cut off / no face in crop): 4.0-242.58 s: speaker face visible in only 7/20 sampled frames; speaker head cut off by the frame/crop in 4/7 face frames. Fix the crop in config.json or reject the source."
 }

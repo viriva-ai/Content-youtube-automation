@@ -5,37 +5,8 @@
   "channel_id": "UC-8g0HshRxIlzz1pCgfDLZw",
   "duration": 1014,
   "views": 2530,
-  "likes": 76,
   "url": "https://www.youtube.com/watch?v=f2AUaFPhK-4",
   "license": "creative_commons",
-  "definition": "hd",
-  "made_for_kids": false,
-  "licensed_content": true,
-  "published": "2021-10-30T04:30:10Z",
-  "tags": [
-    "rbi success story",
-    "rbi topper interview",
-    "rbi grade b",
-    "rbi topper strategy",
-    "rbi grade b topper strategy",
-    "rbi grade b exam strategy",
-    "RBI exam strategy",
-    "rbi grade b toppers interview",
-    "rbi grade b interview",
-    "rbi grade b topper interview",
-    "rbi grade b officer interview",
-    "rbi grade b topper",
-    "RBI Grade B Interview",
-    "RBI Officers exam",
-    "rbi grade b exam",
-    "rbi strategy",
-    "rbi preparation",
-    "Anuj Jindal",
-    "Anujjindal.in",
-    "rbi grade b 2021 strategy",
-    "strategy to clear rbi grade b"
-  ],
-  "audio_language": "en",
   "query": "village to success story real",
   "via": "api",
   "tier": "B",
@@ -52,11 +23,14 @@
   },
   "pre_score": 7.0,
   "window": {
-    "start": null,
-    "end": null,
-    "score": 7.0,
-    "cats": [],
-    "text": ""
+    "start": 267.43,
+    "end": 297.43,
+    "score": 2.5,
+    "cats": [
+      "turn"
+    ],
+    "text": "नहीं नहीं prend a few- you are going to be the future teachers of this country you should be aware of this. I think NTSC as an exam scholarship holder and all those things , this is the time when I think that paid off so time has given confidence built up that I know this, I don't have this time and I think mock test reverse engineering very popular especially UPSC and is very very useful",
+    "text_en": "So I think NDSC as an exam, scholarship holder and all those things, this is the time when I think that paid off. So time gets built up, I don't have this time."
   },
   "script": {
     "hook": "",
@@ -80,7 +54,7 @@
   "no_minors_confirmed": false,
   "frames_checked": false,
   "watched_final_render": false,
-  "needs_transcript": true,
+  "needs_transcript": false,
   "metadata": {
     "titles": [
       "The moment Anuj Jindal still remembers"
@@ -94,5 +68,6 @@
     ],
     "ai_disclosure": true,
     "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
-  }
+  },
+  "project": "projects/f2AUaFPhK-4"
 }

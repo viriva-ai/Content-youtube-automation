@@ -1,0 +1,191 @@
+{
+  "project": "g053VUujsDA-long",
+  "images": [
+    {
+      "image": "img1.jpg",
+      "window": [
+        33.9,
+        36.2
+      ],
+      "prompt": "A wordless painted scene showing: Its because of the bad stuff that I did.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "It's because of the bad stuff that I did.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [
+        "no face found: fine for back views or hands, otherwise check by eye"
+      ],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 70.5,
+      "brightness": 84.3,
+      "faces": 0,
+      "sha256": "76dc5c506b1acd36fbd8d5bc104726c628ad932e0633b3e477af4f9bb97ffea2",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "img2.jpg",
+      "window": [
+        66.73,
+        69.03
+      ],
+      "prompt": "A wordless painted scene showing: What did you find your friend, man? You want me to lie?. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "What did you find your friend, man? You want me to lie?",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 70.3,
+      "brightness": 64.3,
+      "faces": 1,
+      "sha256": "4745e52415b2515e08f3ed9a90263c52dca2b050dd58cfdbed4bb2cd08c6b0cc",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "img3.jpg",
+      "window": [
+        94.91,
+        97.21
+      ],
+      "prompt": "A wordless painted scene showing: I just dont.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "I just don't.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 61.8,
+      "brightness": 83.0,
+      "faces": 1,
+      "sha256": "1d4cbe37abcc2a304fd0ddb1e3b5e7daa7aa1aebedff09bb6e87d8e1e4ad1aee",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": "image file changed since approval: look again"
+    },
+    {
+      "image": "img4.jpg",
+      "window": [
+        148.67,
+        150.97
+      ],
+      "prompt": "A wordless painted scene showing: You feel me? My wife, of course, she with my daughter.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "You feel me? / My wife, of course, she with my daughter.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 68.0,
+      "brightness": 70.4,
+      "faces": 2,
+      "sha256": "f831dd5acf58daca444ca0ce8361bcc9e6a5e708f7cc9bc0972066b775b20cb9",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "img5.jpg",
+      "window": [
+        172.38,
+        174.68
+      ],
+      "prompt": "A wordless painted scene showing: So its like Im the one got to go back and forth.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "So it's like I'm the one got to go back and forth.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [
+        "no face found: fine for back views or hands, otherwise check by eye"
+      ],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 90.7,
+      "brightness": 69.2,
+      "faces": 0,
+      "sha256": "edf9f833434bb55bd88dd5230d38d2c76bf6c46ac4f281abe89e75f8ad52ee84",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": ""
+    },
+    {
+      "image": "img6.jpg",
+      "window": [
+        206.35,
+        208.65
+      ],
+      "prompt": "A wordless painted scene showing: He aint even say no. Hes just crying. So I already knew what it was.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "He ain't even say no. / He's just crying. / So I already knew what it was.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 75.1,
+      "brightness": 84.1,
+      "faces": 1,
+      "sha256": "ea49f7ba85777d3b80d38ce2020e5dbd60edf8c8b8829f3744f4b0c030975b64",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": "image file changed since approval: look again"
+    }
+  ],
+  "all_auto_pass": true,
+  "all_human_ok": false
+}

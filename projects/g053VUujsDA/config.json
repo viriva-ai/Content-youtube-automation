@@ -1,0 +1,164 @@
+{
+  "src": "../../sources/g053VUujsDA.mp4",
+  "segs": [
+    [
+      4.0,
+      58.4,
+      444,
+      0,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      4.0,
+      7.68,
+      "s1",
+      "Yeah, well, I was in the house stressing come a daughter just died."
+    ],
+    [
+      8.56,
+      10.88,
+      "s1",
+      "I wasn't even at the hospital"
+    ],
+    [
+      10.88,
+      14.92,
+      "s1",
+      "because the hospitals was like 30 minutes apart from each other."
+    ],
+    [
+      15.6,
+      18.36,
+      "s1",
+      "My daughter was at Joe DiMaggio in Hollywood."
+    ],
+    [
+      18.56,
+      21.44,
+      "s1",
+      "My mom was at Miami Jackson and in Miami."
+    ],
+    [
+      22.16,
+      25.36,
+      "s1",
+      "So I'm going from this hospital to that hospital"
+    ],
+    [
+      26.16,
+      28.04,
+      "s1",
+      "and my wife was from Jamaica as well."
+    ],
+    [
+      28.04,
+      31.48,
+      "s1",
+      "So I'm going to this hospital and that hospital, this hospital."
+    ],
+    [
+      31.48,
+      33.24,
+      "s1",
+      "I'm back and forth."
+    ],
+    [
+      33.24,
+      35.52,
+      "s1",
+      "So my siblings, of course, they with mama."
+    ],
+    [
+      36.6,
+      39.4,
+      "s1",
+      "You feel me? My wife, of course, you with my daughter."
+    ],
+    [
+      40.32,
+      42.36,
+      "s1",
+      "I have to be on both scenes."
+    ],
+    [
+      42.72,
+      46.24,
+      "s1",
+      "So every now and then, my brother, my go see, they need my sister."
+    ],
+    [
+      46.24,
+      49.08,
+      "s1",
+      "No, my country, they need different hospitals, different hospitals, man."
+    ],
+    [
+      49.16,
+      52.24,
+      "s1",
+      "You feel me? So 30, 30 minutes, 30 minutes."
+    ],
+    [
+      52.24,
+      53.68,
+      "s1",
+      "No, I'm saying so."
+    ],
+    [
+      53.68,
+      55.8,
+      "s1",
+      "But my wife, she didn't leave."
+    ],
+    [
+      55.8,
+      57.08,
+      "s1",
+      "She didn't want to see my mom."
+    ],
+    [
+      57.08,
+      58.4,
+      "s1",
+      "That's her daughter. You feel me?"
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source:  BOSS TALK 101 (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "src_offset_s": 111.89,
+  "source_meta": {
+    "id": "g053VUujsDA",
+    "title": "Keith Wallace on I Lost My Daughter and Mother on the same Day R.I.H 🙏🏾",
+    "channel": " BOSS TALK 101",
+    "url": "https://www.youtube.com/watch?v=g053VUujsDA",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-58.4 s: speaker head cut off by the frame/crop in 10/12 face frames"
+    ]
+  }
+}

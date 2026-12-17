@@ -5,32 +5,8 @@
   "channel_id": "UCTOqvzzP2Amxy4b0fzxDnvw",
   "duration": 457,
   "views": 80,
-  "likes": 18,
   "url": "https://www.youtube.com/watch?v=DamPGzX3PrY",
   "license": "creative_commons",
-  "definition": "hd",
-  "made_for_kids": false,
-  "licensed_content": false,
-  "published": "2026-01-21T12:30:06Z",
-  "tags": [
-    "#EmotionalVlog",
-    "#StruggleVlog",
-    "#SadDailyVlog",
-    "#गरीबब्लॉगर",
-    "#MotivationStory",
-    "#RealLifeStory",
-    "#IndianYouTuber",
-    "#गरीबीकीकहानी",
-    "#LifeStruggle",
-    "#HardLife",
-    "#गरीबयूट्यूबर",
-    "#SmallYouTuber",
-    "#dailyvlog",
-    "#reallifestyle",
-    "#trendingvlog",
-    "#sadvlog"
-  ],
-  "audio_language": "hi",
   "query": "github-flat",
   "via": "api",
   "tier": "B",
@@ -46,11 +22,14 @@
   },
   "pre_score": 9.5,
   "window": {
-    "start": null,
-    "end": null,
-    "score": 9.5,
-    "cats": [],
-    "text": ""
+    "start": 0.5,
+    "end": 31.3,
+    "score": 2.5,
+    "cats": [
+      "turn"
+    ],
+    "text": "अलो फ्रेंट कैसे आप लोग हमाई चनर पर आप लोग का स्वागत है कैसे बड्या आज में जार हूँ जंगल के अंदर लक्निया लेने और ये देख सकते हैं ये यह आप बज्रिमबली का मंदिर पड़ता है और यहां से नीचे जंगल की और जाया जाता है अब ही मैं यहां से जाूँँ का में बाई लोग याज में और मैं लेट होग याज हूँ और देखे ये रास्टा यहां जंगल का काफी जादा गना जंगल है बज्या लोग।",
+    "text_en": ""
   },
   "script": {
     "hook": "",
@@ -74,7 +53,7 @@
   "no_minors_confirmed": false,
   "frames_checked": false,
   "watched_final_render": false,
-  "needs_transcript": true,
+  "needs_transcript": false,
   "metadata": {
     "titles": [
       "The moment mr kartik vlog92 still remembers"
@@ -88,5 +67,6 @@
     ],
     "ai_disclosure": true,
     "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
-  }
+  },
+  "project": "projects/DamPGzX3PrY"
 }

@@ -1,0 +1,982 @@
+[
+ {
+  "i": 0,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 0.12,
+  "dur": 3.603,
+  "slot_end": 5.72,
+  "text": "And he called me, my daughter had already slept in the past.",
+  "src": [
+   0.0,
+   5.72
+  ]
+ },
+ {
+  "i": 1,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 6.16,
+  "dur": 2.141,
+  "slot_end": 8.84,
+  "text": "He called me that night at 10 o'clock.",
+  "src": [
+   6.16,
+   8.84
+  ]
+ },
+ {
+  "i": 2,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 10.04,
+  "dur": 1.823,
+  "slot_end": 11.48,
+  "text": "He didn't say no, he was just crying.",
+  "src": [
+   10.04,
+   11.48
+  ]
+ },
+ {
+  "i": 3,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 11.983,
+  "dur": 1.889,
+  "slot_end": 14.2,
+  "text": "So I already knew what it was.",
+  "src": [
+   11.48,
+   14.2
+  ]
+ },
+ {
+  "i": 4,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.126,
+  "start": 14.44,
+  "dur": 1.053,
+  "slot_end": 15.16,
+  "text": "You feel the same?",
+  "src": [
+   14.44,
+   15.16
+  ]
+ },
+ {
+  "i": 5,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 15.613,
+  "dur": 2.332,
+  "slot_end": 18.6,
+  "text": "So at that moment, I just was like,.",
+  "src": [
+   15.16,
+   18.6
+  ]
+ },
+ {
+  "i": 6,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.106,
+  "start": 21.84,
+  "dur": 1.374,
+  "slot_end": 22.88,
+  "text": "I ain't got nothing, bro.",
+  "src": [
+   21.84,
+   22.88
+  ]
+ },
+ {
+  "i": 7,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 23.334,
+  "dur": 2.124,
+  "slot_end": 24.64,
+  "text": "Like I did some of bad stuff, man.",
+  "src": [
+   22.88,
+   24.64
+  ]
+ },
+ {
+  "i": 8,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 25.6,
+  "dur": 1.822,
+  "slot_end": 27.08,
+  "text": "I did some of bad stuff, though.",
+  "src": [
+   25.6,
+   27.08
+  ]
+ },
+ {
+  "i": 9,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 27.542,
+  "dur": 1.818,
+  "slot_end": 28.76,
+  "text": "I knew my mom wasn't going to make it.",
+  "src": [
+   27.08,
+   28.76
+  ]
+ },
+ {
+  "i": 10,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 29.479,
+  "dur": 3.215,
+  "slot_end": 33.16,
+  "text": "I ain't even pray for not to sound heartless or nothing.",
+  "src": [
+   28.76,
+   33.16
+  ]
+ },
+ {
+  "i": 11,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 33.6,
+  "dur": 2.369,
+  "slot_end": 39.03,
+  "text": "It's because of the bad stuff that I did.",
+  "src": [
+   33.6,
+   39.03
+  ]
+ },
+ {
+  "i": 12,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 39.03,
+  "dur": 2.107,
+  "slot_end": 41.15,
+  "text": "Yeah, we on boss talk one on one.",
+  "src": [
+   39.03,
+   41.15
+  ]
+ },
+ {
+  "i": 13,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 41.257,
+  "dur": 1.24,
+  "slot_end": 42.19,
+  "text": "Yeah, we gonna talk.",
+  "src": [
+   41.15,
+   42.19
+  ]
+ },
+ {
+  "i": 14,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 42.617,
+  "dur": 1.82,
+  "slot_end": 44.39,
+  "text": "I want to ask you about that day.",
+  "src": [
+   42.19,
+   44.39
+  ]
+ },
+ {
+  "i": 15,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.187,
+  "start": 44.557,
+  "dur": 1.95,
+  "slot_end": 46.23,
+  "text": "And I know you I don't take you there alone.",
+  "src": [
+   44.39,
+   46.23
+  ]
+ },
+ {
+  "i": 16,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 46.627,
+  "dur": 1.876,
+  "slot_end": 49.43,
+  "text": "But you to lose your mother and.",
+  "src": [
+   46.23,
+   49.43
+  ]
+ },
+ {
+  "i": 17,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 49.43,
+  "dur": 4.211,
+  "slot_end": 53.63,
+  "text": "Your daughter on the same day that was extraordinary when I researched you.",
+  "src": [
+   49.43,
+   53.63
+  ]
+ },
+ {
+  "i": 18,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 53.761,
+  "dur": 1.789,
+  "slot_end": 58.07,
+  "text": "And you know, I try to figure.",
+  "src": [
+   53.63,
+   58.07
+  ]
+ },
+ {
+  "i": 19,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.973,
+  "start": 58.07,
+  "dur": 1.486,
+  "slot_end": 59.31,
+  "text": "Out how you made it through it.",
+  "src": [
+   58.07,
+   59.31
+  ]
+ },
+ {
+  "i": 20,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 59.676,
+  "dur": 1.035,
+  "slot_end": 60.31,
+  "text": "You know what I'm saying?",
+  "src": [
+   59.31,
+   60.31
+  ]
+ },
+ {
+  "i": 21,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.271,
+  "start": 60.831,
+  "dur": 3.033,
+  "slot_end": 63.59,
+  "text": "It had to be God even get you to where you could even make it through.",
+  "src": [
+   60.31,
+   63.59
+  ]
+ },
+ {
+  "i": 22,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 63.983,
+  "dur": 1.18,
+  "slot_end": 66.43,
+  "text": "Something like that.",
+  "src": [
+   63.59,
+   66.43
+  ]
+ },
+ {
+  "i": 23,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 66.43,
+  "dur": 3.148,
+  "slot_end": 77.22,
+  "text": "What did you find your friend, man? You want me to lie?",
+  "src": [
+   66.43,
+   77.22
+  ]
+ },
+ {
+  "i": 24,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 77.22,
+  "dur": 2.316,
+  "slot_end": 80.5,
+  "text": "No, I want you to tell the truth about it.",
+  "src": [
+   77.22,
+   80.5
+  ]
+ },
+ {
+  "i": 25,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 80.5,
+  "dur": 2.098,
+  "slot_end": 83.54,
+  "text": "I mean, to because for that to happen.",
+  "src": [
+   80.5,
+   83.54
+  ]
+ },
+ {
+  "i": 26,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 83.54,
+  "dur": 2.567,
+  "slot_end": 86.58,
+  "text": "I mean, on the same in the same moment and.",
+  "src": [
+   83.54,
+   86.58
+  ]
+ },
+ {
+  "i": 27,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 86.62,
+  "dur": 1.966,
+  "slot_end": 88.9,
+  "text": "Being the type of guy that you were.",
+  "src": [
+   86.62,
+   88.9
+  ]
+ },
+ {
+  "i": 28,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 88.9,
+  "dur": 1.44,
+  "slot_end": 90.1,
+  "text": "How did you make it through it?",
+  "src": [
+   88.9,
+   90.1
+  ]
+ },
+ {
+  "i": 29,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.996,
+  "start": 90.46,
+  "dur": 1.167,
+  "slot_end": 91.3,
+  "text": "You know what I mean?",
+  "src": [
+   90.1,
+   91.3
+  ]
+ },
+ {
+  "i": 30,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 91.747,
+  "dur": 1.315,
+  "slot_end": 94.61,
+  "text": "I didn't make it through it.",
+  "src": [
+   91.3,
+   94.61
+  ]
+ },
+ {
+  "i": 31,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 94.61,
+  "dur": 0.965,
+  "slot_end": 95.21,
+  "text": "I just don't.",
+  "src": [
+   94.61,
+   95.21
+  ]
+ },
+ {
+  "i": 32,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 148.37,
+  "dur": 0.942,
+  "slot_end": 149.05,
+  "text": "You feel me?",
+  "src": [
+   148.37,
+   149.05
+  ]
+ },
+ {
+  "i": 33,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 149.432,
+  "dur": 2.388,
+  "slot_end": 152.09,
+  "text": "My wife, of course, she with my daughter.",
+  "src": [
+   149.05,
+   152.09
+  ]
+ },
+ {
+  "i": 34,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 152.09,
+  "dur": 1.762,
+  "slot_end": 154.49,
+  "text": "I have to be on both scenes.",
+  "src": [
+   152.09,
+   154.49
+  ]
+ },
+ {
+  "i": 35,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 154.49,
+  "dur": 2.186,
+  "slot_end": 157.57,
+  "text": "So every night they go see their niece.",
+  "src": [
+   154.49,
+   157.57
+  ]
+ },
+ {
+  "i": 36,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 157.57,
+  "dur": 1.907,
+  "slot_end": 159.05,
+  "text": "My sister never comes to their knees.",
+  "src": [
+   157.57,
+   159.05
+  ]
+ },
+ {
+  "i": 37,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 159.597,
+  "dur": 2.609,
+  "slot_end": 160.93,
+  "text": "Different hospitals, different, different hospitals, man.",
+  "src": [
+   159.05,
+   160.93
+  ]
+ },
+ {
+  "i": 38,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 162.326,
+  "dur": 0.931,
+  "slot_end": 161.41,
+  "text": "You feel me, so?",
+  "src": [
+   160.93,
+   161.41
+  ]
+ },
+ {
+  "i": 39,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 163.377,
+  "dur": 0.917,
+  "slot_end": 162.29,
+  "text": "How far apart?",
+  "src": [
+   161.41,
+   162.29
+  ]
+ },
+ {
+  "i": 40,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 164.414,
+  "dur": 2.1,
+  "slot_end": 164.01,
+  "text": "30? 30, 30 minutes, 30 minutes.",
+  "src": [
+   162.29,
+   164.01
+  ]
+ },
+ {
+  "i": 41,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 166.634,
+  "dur": 1.062,
+  "slot_end": 165.49,
+  "text": "No, I'm saying so.",
+  "src": [
+   164.01,
+   165.49
+  ]
+ },
+ {
+  "i": 42,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 167.815,
+  "dur": 1.321,
+  "slot_end": 167.61,
+  "text": "But my wife, Shane, leave.",
+  "src": [
+   165.49,
+   167.61
+  ]
+ },
+ {
+  "i": 43,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 169.256,
+  "dur": 2.7,
+  "slot_end": 170.13,
+  "text": "She ain't want to see my mom and this her daughter, you feel me?",
+  "src": [
+   167.61,
+   170.13
+  ]
+ },
+ {
+  "i": 44,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 172.076,
+  "dur": 2.692,
+  "slot_end": 173.69,
+  "text": "So it's like I'm the one got to go back and forth.",
+  "src": [
+   170.13,
+   173.69
+  ]
+ },
+ {
+  "i": 45,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.234,
+  "start": 174.888,
+  "dur": 2.168,
+  "slot_end": 176.57,
+  "text": "So I just said, man, help everybody.",
+  "src": [
+   173.69,
+   176.57
+  ]
+ },
+ {
+  "i": 46,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.016,
+  "start": 177.175,
+  "dur": 2.005,
+  "slot_end": 178.85,
+  "text": "I went home, you know what I'm saying?",
+  "src": [
+   176.73,
+   178.85
+  ]
+ },
+ {
+  "i": 47,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 179.3,
+  "dur": 3.397,
+  "slot_end": 184.33,
+  "text": "And it was it was like it was like quiet, but it was loud.",
+  "src": [
+   178.85,
+   184.33
+  ]
+ },
+ {
+  "i": 48,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 184.33,
+  "dur": 0.942,
+  "slot_end": 185.73,
+  "text": "You feel me?",
+  "src": [
+   184.33,
+   185.73
+  ]
+ },
+ {
+  "i": 49,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 185.73,
+  "dur": 1.412,
+  "slot_end": 187.17,
+  "text": "Nobody went on there.",
+  "src": [
+   185.73,
+   187.17
+  ]
+ },
+ {
+  "i": 50,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 187.262,
+  "dur": 1.129,
+  "slot_end": 189.49,
+  "text": "So it was quiet.",
+  "src": [
+   187.17,
+   189.49
+  ]
+ },
+ {
+  "i": 51,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 189.49,
+  "dur": 1.27,
+  "slot_end": 190.93,
+  "text": "But it was like loud.",
+  "src": [
+   189.49,
+   190.93
+  ]
+ },
+ {
+  "i": 52,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 190.93,
+  "dur": 2.054,
+  "slot_end": 195.93,
+  "text": "It was like so it was like so loud.",
+  "src": [
+   190.93,
+   195.93
+  ]
+ },
+ {
+  "i": 53,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 195.93,
+  "dur": 1.072,
+  "slot_end": 199.05,
+  "text": "And he called me.",
+  "src": [
+   195.93,
+   199.05
+  ]
+ },
+ {
+  "i": 54,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 199.05,
+  "dur": 2.187,
+  "slot_end": 202.13,
+  "text": "My daughter had already slept in past.",
+  "src": [
+   199.05,
+   202.13
+  ]
+ },
+ {
+  "i": 55,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 202.21,
+  "dur": 2.141,
+  "slot_end": 206.05,
+  "text": "He called me that night at 10 o'clock.",
+  "src": [
+   202.21,
+   206.05
+  ]
+ },
+ {
+  "i": 56,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 206.05,
+  "dur": 1.089,
+  "slot_end": 206.77,
+  "text": "He ain't even say no.",
+  "src": [
+   206.05,
+   206.77
+  ]
+ },
+ {
+  "i": 57,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 207.259,
+  "dur": 0.851,
+  "slot_end": 207.49,
+  "text": "He's just crying.",
+  "src": [
+   206.77,
+   207.49
+  ]
+ },
+ {
+  "i": 58,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 208.23,
+  "dur": 1.889,
+  "slot_end": 210.45,
+  "text": "So I already knew what it was.",
+  "src": [
+   207.49,
+   210.45
+  ]
+ },
+ {
+  "i": 59,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 210.45,
+  "dur": 1.067,
+  "slot_end": 211.17,
+  "text": "You feel I'm saying?",
+  "src": [
+   210.45,
+   211.17
+  ]
+ },
+ {
+  "i": 60,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 211.637,
+  "dur": 3.774,
+  "slot_end": 218.45,
+  "text": "So at that moment, I just was like, and I didn't care about.",
+  "src": [
+   211.17,
+   218.45
+  ]
+ },
+ {
+  "i": 61,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 218.45,
+  "dur": 0.798,
+  "slot_end": 218.89,
+  "text": "Nothing, bro.",
+  "src": [
+   218.45,
+   218.89
+  ]
+ },
+ {
+  "i": 62,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 219.368,
+  "dur": 2.247,
+  "slot_end": 221.77,
+  "text": "Like I did some of my bad stuff, man.",
+  "src": [
+   218.89,
+   221.77
+  ]
+ },
+ {
+  "i": 63,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.265,
+  "start": 221.77,
+  "dur": 1.607,
+  "slot_end": 223.09,
+  "text": "I did some of my bad stuff, dawg.",
+  "src": [
+   221.77,
+   223.09
+  ]
+ },
+ {
+  "i": 64,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.3,
+  "start": 223.497,
+  "dur": 1.745,
+  "slot_end": 224.45,
+  "text": "I knew my mom wasn't going to make.",
+  "src": [
+   223.09,
+   224.45
+  ]
+ },
+ {
+  "i": 65,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 225.361,
+  "dur": 1.341,
+  "slot_end": 227.29,
+  "text": "I ain't even pray for.",
+  "src": [
+   224.45,
+   227.29
+  ]
+ },
+ {
+  "i": 66,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 227.29,
+  "dur": 2.043,
+  "slot_end": 229.65,
+  "text": "Not to sound heartless or nothing.",
+  "src": [
+   227.29,
+   229.65
+  ]
+ },
+ {
+  "i": 67,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.977,
+  "start": 229.65,
+  "dur": 2.278,
+  "slot_end": 231.61,
+  "text": "It's because of the bad stuff that I did.",
+  "src": [
+   229.65,
+   231.61
+  ]
+ },
+ {
+  "i": 68,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 232.048,
+  "dur": 1.162,
+  "slot_end": 233.13,
+  "text": "I'm saying I knew.",
+  "src": [
+   231.65,
+   233.13
+  ]
+ },
+ {
+  "i": 69,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 233.33,
+  "dur": 3.575,
+  "slot_end": 239.5,
+  "text": "But I I I felt I was God because of my daughter, not.",
+  "src": [
+   233.13,
+   239.5
+  ]
+ }
+]

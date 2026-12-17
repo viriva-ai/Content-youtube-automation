@@ -1,0 +1,56 @@
+[
+  {
+    "image": "img1.jpg",
+    "window": [
+      33.9,
+      36.2
+    ],
+    "prompt": "A wordless painted scene showing: Its because of the bad stuff that I did.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  },
+  {
+    "image": "img2.jpg",
+    "window": [
+      66.73,
+      69.03
+    ],
+    "prompt": "A wordless painted scene showing: What did you find your friend, man? You want me to lie?. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  },
+  {
+    "image": "img3.jpg",
+    "window": [
+      94.91,
+      97.21
+    ],
+    "prompt": "A wordless painted scene showing: I just dont.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  },
+  {
+    "image": "img4.jpg",
+    "window": [
+      148.67,
+      150.97
+    ],
+    "prompt": "A wordless painted scene showing: You feel me? My wife, of course, she with my daughter.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  },
+  {
+    "image": "img5.jpg",
+    "window": [
+      172.38,
+      174.68
+    ],
+    "prompt": "A wordless painted scene showing: So its like Im the one got to go back and forth.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  },
+  {
+    "image": "img6.jpg",
+    "window": [
+      206.35,
+      208.65
+    ],
+    "prompt": "A wordless painted scene showing: He aint even say no. Hes just crying. So I already knew what it was.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  }
+]

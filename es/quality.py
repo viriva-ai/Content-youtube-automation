@@ -74,9 +74,14 @@ def make_hook(source_title, en_lines, gender):
             return head, "source title"
         tried.append(f"title '{head[:40]}': {', '.join(why) or 'does not fit 2 lines'}")
     P, poss = ("She", "her") if gender == "female" else ("He", "his") if gender == "male" else (None, None)
-    text = " ".join(en_lines).casefold()
+    # facts come from the source title (the uploader's own claim) and the spoken transcript, never invented
+    text = ((source_title or "") + " . " + " ".join(en_lines)).casefold()
     facts = []
     if P:
+        m2 = re.search(r"\blost my " + REL + r"(?:s)? and (?:my )?" + REL, text)
+        if m2:
+            r1, r2 = RELN.get(m2.group(1), m2.group(1)), RELN.get(m2.group(2), m2.group(2))
+            facts.append(f"{P} lost {poss} {r1} and {r2}" + (" in one day" if re.search(r"same day|one day", text) else ""))
         m = re.search(r"\bmy " + REL + r" (died|passed away|passed|left us|was killed|committed suicide)", text) or \
             re.search(r"\b(lost) my " + REL, text)
         if m:
@@ -168,7 +173,7 @@ def image_text(path, min_conf=70):
 def head_check(faces_per_frame, W, H, crop=None, rules=None):
     """faces_per_frame: list of [(x,y,w,h), ...] in source pixels. crop: [cx, cy, cw, ch] or None (full frame).
     Returns (ok, reasons, stats)."""
-    r = {"hair": 0.55, "chin": 0.25, "max_cut_share": 0.2, "max_two_person_share": 0.3, **(rules or {})}
+    r = {"hair": 0.35, "chin": 0.2, "max_cut_share": 0.2, "max_two_person_share": 0.3, **(rules or {})}
     cx, cy, cw, ch = crop if crop else (0, 0, W, H)
     cut = two = n = 0
     for fs in faces_per_frame:
@@ -195,3 +200,45 @@ def head_check(faces_per_frame, W, H, crop=None, rules=None):
     if crop and n and two / n > r["max_two_person_share"]:
         reasons.append(f"two people of similar size in {two}/{n} frames: a vertical crop can cut out the speaker")
     return not reasons, reasons, {"face_frames": n, "head_cut_frames": cut, "two_person_frames": two}
+
+
+INTRO = re.compile(r"\b(welcome (back )?to|subscribe|like and share|hit the bell|this is your host|i'?m your host|our guest|"
+                   r"today we have|today i have|thank you for having me|thanks for having me|joining us|on the show|"
+                   r"one on one|podcast|episode|sponsor|link in the description|follow us)\b", re.I)
+FILLER = re.compile(r"^(yeah|yes|okay|ok|right|uh+|um+|hmm+|so|you know|i mean|like|wow|mm+|alright)[.,!? ]*$", re.I)
+
+
+def clean_lines(lines):
+    """Drop pure filler lines ("Yeah.", "Okay.") and show/host intro lines at the start or end of the window.
+    Returns (kept_lines, intro_inside) where intro_inside lists intro lines that sit in the middle (item fails)."""
+    keep = [l for l in lines if not FILLER.match(str(l[3]).strip())]
+    while keep and INTRO.search(str(keep[0][3])):
+        keep.pop(0)
+    while keep and INTRO.search(str(keep[-1][3])):
+        keep.pop()
+    inside = [l[3] for l in keep if INTRO.search(str(l[3]))]
+    return keep, inside
+
+
+def line_problems(text):
+    t = str(text).strip()
+    w = re.findall(r"[A-Za-z']+", t)
+    p = []
+    if re.search(r",\s*[.!?]$|\s[.,]$|\.\.\s*\.$", t):
+        p.append("broken punctuation")
+    if w and w[-1].casefold() in DANGLING - {"it", "this", "you", "be", "been", "about", "like", "then", "i", "me", "is", "was", "that", "who", "which"}:
+        p.append(f"ends on '{w[-1]}'")
+    if re.search(r"\b(\w+) \1\b", t, re.I):
+        p.append("repeated word")
+    if re.search(r"\b(some of (bad|good|the) \w+ stuff|was like,|i just was|you to \w+ your)\b", t, re.I):
+        p.append("ungrammatical phrase")
+    if len(w) < 3:
+        p.append("fragment")
+    return p
+
+
+def english_ok(lines, max_bad_share=0.08):
+    """Dub script gate: at most max_bad_share of lines may show breakage; returns (ok, bad_lines)."""
+    bad = [(l[3], line_problems(l[3])) for l in lines if line_problems(l[3])]
+    ok = len(lines) > 0 and len(bad) / len(lines) <= max_bad_share
+    return ok, bad

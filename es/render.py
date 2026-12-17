@@ -58,6 +58,7 @@ def tts(project):
         start = max(ms, prev_end + 0.12)
         avail = max(me, nxt) - start + (0.35 if i + 1 < len(L) else 0)
         avail = min(avail, CLIP - start) if i + 1 == len(L) else avail
+        avail = max(avail, 0.25)  # overlapping Whisper lines can leave no room; speed then caps at 1.3
         for _ in range(4):
             a, sr = k.create(say, voice=v, speed=sp, lang="en-us"); a = trim(a, sr); d = len(a) / sr
             if d <= avail or sp >= 1.3:
