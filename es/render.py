@@ -6,8 +6,9 @@ Project layout (projects/<id>/):
   images/       AI inserts (4:3) + review.json
   tts/          Kokoro lines + timeline.json          (stage: tts)
   out/          base.mp4, mix_raw.wav, final.mp4       (stage: render)  - never committed
-Style: 1080x1920, pink-purple hook band, 1080x845 speaker panel at y=300 over a blurred copy, captions at
-y=1400, credit at y=1840, 1080x810 letterboxed inserts at y=555 with 8% slow zoom and 0.2 s fades,
+Style: 1080x1920, pink-purple band left empty because YouTube Shorts CC sits on top, hook title in the
+lower black area at y=1170, 1080x845 speaker panel at y=300 over a blurred copy, captions at
+y=1460, credit at y=1840, 1080x600 letterboxed inserts at y=540 so they end above the hook title, with 8% slow zoom and 0.2 s fades,
 generated Am-F-C-G piano/pad with ducking, 2.5 s held ending with darken + closing caption, loudnorm -14.
 """
 import glob, json, os, pathlib, subprocess
@@ -111,7 +112,7 @@ def _font(sz, bold=True):
     return ImageFont.truetype(c[0], sz)
 
 
-def render(project, allow_unreviewed_images=False):
+def render(project, allow_unreviewed_images=False, auto_checked=False):
     import numpy as np, soundfile as sf
     from PIL import Image, ImageDraw
     P, C, offs, CLIP = _load(project)
@@ -120,10 +121,22 @@ def render(project, allow_unreviewed_images=False):
     if errs:
         raise SystemExit("insert rules failed (v1 style): " + "; ".join(errs))
     rv = json.loads((P / "images" / "review.json").read_text()) if (P / "images" / "review.json").exists() else {}
-    if not allow_unreviewed_images and not rv.get("all_human_ok"):
+    if auto_checked and not allow_unreviewed_images:
+        # Automated-checks mode (daily engine): every insert must pass images.validate and match the checked file.
+        # This is NOT human approval; it is recorded separately in out/render.json.
+        from .images import file_sha
+        rows = {r_["image"]: r_ for r_ in rv.get("images", [])}
+        for n_, _, _ in C["inserts"]:
+            row = rows.get(n_) or {}
+            if row.get("auto") != "pass":
+                raise SystemExit(f"{n_} did not pass the automatic image checks: " + "; ".join(row.get("problems", []) or ["missing"]))
+            if not row.get("sha256") or file_sha(P / "images" / n_) != row["sha256"]:
+                raise SystemExit(f"{n_} changed after the automatic image check; re-run images review")
+        allow_unreviewed_images = None  # skip the human-approval block below
+    if allow_unreviewed_images is False and not rv.get("all_human_ok"):
         raise SystemExit("images/review.json is not human-approved; run 'python -m es images review' and set human_ok "
                          "(or pass --preview for a private preview render)")
-    if not allow_unreviewed_images:
+    if allow_unreviewed_images is False:
         from .images import file_sha
         rows = {r_["image"]: r_ for r_ in rv.get("images", [])}
         for n_, _, _ in C["inserts"]:
@@ -161,10 +174,13 @@ def render(project, allow_unreviewed_images=False):
     x = np.linspace(0, 1, 1080)[None, :]; y = np.linspace(0, 1, 300)[:, None]
     c1 = np.array([255, 79, 154]); c2 = np.array([122, 47, 247]); mixc = (x * 0.75 + y * 0.25)[..., None]
     g[..., :3] = (c1 * (1 - mixc) + c2 * mixc).astype(np.uint8); g[..., 3] = 255
-    band = Image.fromarray(g, "RGBA"); d = ImageDraw.Draw(band); f1 = _font(64)
+    band = Image.fromarray(g, "RGBA")
+    # Leave the top band empty. YouTube Shorts closed captions are drawn over it.
+    f1 = _font(56)
+    title_im = Image.new("RGBA", (1080, 180), (0, 0, 0, 0)); dt = ImageDraw.Draw(title_im)
     for k_, line in enumerate(C["title"]):
-        w = d.textlength(line, font=f1); assert w < 1040, line
-        d.text(((1080 - w) / 2, 62 + k_ * 84), line, font=f1, fill="white", stroke_width=3, stroke_fill=(60, 0, 90))
+        w = dt.textlength(line, font=f1); assert w < 1040, line
+        dt.text(((1080 - w) / 2, 8 + k_ * 72), line, font=f1, fill="white", stroke_width=3, stroke_fill=(60, 0, 90))
     credit = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); dc = ImageDraw.Draw(credit); fc_ = _font(26, False)
     ct = C["credit"]; assert dc.textlength(ct, font=fc_) < 1060, "credit line too long"
     dc.text(((1080 - dc.textlength(ct, font=fc_)) / 2, 14), ct, font=fc_, fill=(255, 255, 255, 190))
@@ -193,7 +209,7 @@ def render(project, allow_unreviewed_images=False):
     caps.append((CLIP + 0.3, TOTAL, C["closing"]))
     capims = {c: cap_img(c) for _, _, c in caps}
     INS = [tuple(i) for i in C["inserts"]]
-    insimgs = {n: Image.open(P / "images" / n).convert("RGB").resize((1080, 810), Image.LANCZOS) for n, _, _ in INS}
+    insimgs = {n: Image.open(P / "images" / n).convert("RGB").resize((1080, 600), Image.LANCZOS) for n, _, _ in INS}
     (OUT / "overlays.json").write_text(json.dumps({"captions": caps, "inserts": INS, "clip": CLIP, "segs": SEGS}, indent=1))
     dec = subprocess.Popen(f'ffmpeg -nostdin -v error -i "{OUT}/base.mp4" -f rawvideo -pix_fmt rgb24 -', shell=True, stdout=subprocess.PIPE)
     enc = subprocess.Popen(f'ffmpeg -nostdin -y -v error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r {FPS} -i - -i "{OUT}/mix_raw.wav" '
@@ -212,19 +228,19 @@ def render(project, allow_unreviewed_images=False):
         for n, a, b in INS:
             if a <= tsec < b:
                 p = (tsec - a) / (b - a); z = 1.0 + 0.08 * p
-                src = insimgs[n]; iw = int(1080 * z); ih = int(810 * z)
-                im = src.resize((iw, ih), Image.BILINEAR).crop(((iw - 1080) // 2, (ih - 810) // 2, (iw - 1080) // 2 + 1080, (ih - 810) // 2 + 810))
+                src = insimgs[n]; iw = int(1080 * z); ih = int(600 * z)
+                im = src.resize((iw, ih), Image.BILINEAR).crop(((iw - 1080) // 2, (ih - 600) // 2, (iw - 1080) // 2 + 1080, (ih - 600) // 2 + 600))
                 alpha = min(1, (tsec - a) / 0.2, (b - tsec) / 0.2)
-                canvas = Image.new("RGB", (1080, 1920), (0, 0, 0)); canvas.paste(im, (0, 555))
+                canvas = Image.new("RGB", (1080, 1920), (0, 0, 0)); canvas.paste(im, (0, 540))
                 fr = Image.blend(fr, canvas, alpha)
         if tsec >= CLIP:
             dk = min(1, (tsec - CLIP) / 1.5) * 0.45
             fr = Image.blend(fr, Image.new("RGB", fr.size, (0, 0, 0)), dk)
         fr = fr.convert("RGBA")
-        fr.alpha_composite(band, (0, 0)); fr.alpha_composite(credit, (0, 1840))
+        fr.alpha_composite(band, (0, 0)); fr.alpha_composite(title_im, (0, 1170)); fr.alpha_composite(credit, (0, 1840))
         for a, b, c in caps:
             if a <= tsec < b:
-                fr.alpha_composite(capims[c], (0, 1400))
+                fr.alpha_composite(capims[c], (0, 1460))
         enc.stdin.write(fr.convert("RGB").tobytes()); fi_ += 1
         if fi_ % 300 == 0:
             print(f"  frame {fi_}/{NT}", flush=True)

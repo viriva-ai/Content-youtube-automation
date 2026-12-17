@@ -1,31 +1,29 @@
 {
-  "updated": "2026-12-17T09:11:02+00:00",
+  "updated": "2026-12-17T11:37:05+00:00",
   "source": "@theperspective2610",
   "shorts_used": 36,
-  "median_views_per_day": 451.2,
+  "median_views_per_day": 450.5,
   "category_weights": {
-    "family": 0.735,
+    "family": 0.754,
     "feeling": 1.5,
     "struggle": 1.04,
-    "gratitude": 1.5,
     "turn": 1.5
   },
   "category_n": {
-    "family": 21,
+    "family": 17,
     "feeling": 16,
     "struggle": 3,
-    "gratitude": 8,
     "turn": 4
   },
   "keyword_weights": {
     "emotional": 0.849
   },
-  "uncategorised_share": 0.19,
+  "uncategorised_share": 0.33,
   "top": [
     {
       "id": "ds1LA6Dv9m8",
       "title": "A Proud Indian Mother’s Journey 🔥 | From Struggle to Success #shorts #motivation",
-      "views": 87214041,
+      "views": 87214042,
       "cats": [
         "family",
         "feeling",
@@ -36,8 +34,9 @@
     {
       "id": "R-ewn0n4tTc",
       "title": "“Irfan Pathan on Brother Yusuf ❤️ | Unbreakable Bond #LallantopExclusive #shortvideo#motivation",
-      "views": 30689679,
+      "views": 30689730,
       "cats": [
+        "family",
         "feeling"
       ]
     },
@@ -53,15 +52,13 @@
     {
       "id": "SDDCKRBPdpw",
       "title": "Is Evil Necessary for Good  Javed Akhtar vs Islamic Scholar | The Problem of Evil Explained #shorts",
-      "views": 7635571,
-      "cats": [
-        "gratitude"
-      ]
+      "views": 7635572,
+      "cats": []
     },
     {
       "id": "LYXKIw9GWWA",
       "title": "\"Dost ki family mein bhi apna ban gaya 💯 | Zakir Khan Podcast\" #shortvideo #shorts",
-      "views": 8725070,
+      "views": 8725082,
       "cats": [
         "family"
       ]

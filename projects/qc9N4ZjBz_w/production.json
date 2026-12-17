@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "reason": "lse, \"reasons\": [\"possible burned-in subtitles (12/12 frames)\"]}\ncrop boxes: [[750, 97, 1170]]\n[ WARN:0@0.726] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now\nframe check failed (burned-in text / tiny faces / no face in crop): 1070.6-1115.5 s: possible burned-in subtitles (12/12 frames). Fix the crop in config.json or reject the source.",
+  "updated": "2026-12-17T20:54:43+05:30",
+  "rights_full_ok": true,
+  "rights_checked_at": "2026-12-17T17:11:20+05:30",
+  "rights_flags": [
+    "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+  ],
+  "license": "creative_commons",
+  "height": 2026,
+  "stage": "frames",
+  "thumb_face": true
+}

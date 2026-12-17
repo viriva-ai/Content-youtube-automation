@@ -1,0 +1,210 @@
+{
+  "src": "../../sources/FKgcZRafRe0.mp4",
+  "segs": [
+    [
+      4.0,
+      58.0,
+      498,
+      36,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      4.0,
+      6.0,
+      "s1",
+      "and internet of things"
+    ],
+    [
+      6.0,
+      8.0,
+      "s1",
+      "and deep learning."
+    ],
+    [
+      8.0,
+      10.0,
+      "s1",
+      "Okay. PM"
+    ],
+    [
+      10.0,
+      12.0,
+      "s1",
+      "is on Dravel, Mr. Modi"
+    ],
+    [
+      12.0,
+      14.0,
+      "s1",
+      "is supposed to visit Nepal."
+    ],
+    [
+      14.0,
+      16.0,
+      "s1",
+      "Have you, are you aware of it?"
+    ],
+    [
+      16.0,
+      18.0,
+      "s1",
+      "No, I am not sure."
+    ],
+    [
+      18.0,
+      20.0,
+      "s1",
+      "Okay. And"
+    ],
+    [
+      20.0,
+      22.0,
+      "s1",
+      "what is your view"
+    ],
+    [
+      22.0,
+      24.0,
+      "s1",
+      "on China and India"
+    ],
+    [
+      24.0,
+      26.0,
+      "s1",
+      "relationship"
+    ],
+    [
+      26.0,
+      28.0,
+      "s1",
+      "after this Russia-Ukrain"
+    ],
+    [
+      28.0,
+      30.0,
+      "s1",
+      "war?"
+    ],
+    [
+      30.0,
+      32.0,
+      "s1",
+      "In my view, the aggression of China"
+    ],
+    [
+      32.0,
+      34.0,
+      "s1",
+      "will increase."
+    ],
+    [
+      34.0,
+      36.0,
+      "s1",
+      "Because the Russia-Ukrain war has"
+    ],
+    [
+      36.0,
+      38.0,
+      "s1",
+      "shown the world that West is not"
+    ],
+    [
+      38.0,
+      40.0,
+      "s1",
+      "capable enough right now to intervene"
+    ],
+    [
+      40.0,
+      42.0,
+      "s1",
+      "in such aggression. What about India and"
+    ],
+    [
+      42.0,
+      44.0,
+      "s1",
+      "China? I am asking about their relationship."
+    ],
+    [
+      44.0,
+      46.0,
+      "s1",
+      "Ma'am, the aggression of China"
+    ],
+    [
+      46.0,
+      48.0,
+      "s1",
+      "will increase in terms of India's borders."
+    ],
+    [
+      48.0,
+      50.0,
+      "s1",
+      "Fine. Thank you."
+    ],
+    [
+      50.0,
+      52.0,
+      "s1",
+      "Okay, pass."
+    ],
+    [
+      52.0,
+      54.0,
+      "s1",
+      "Your interview is over. Thank you, sir."
+    ],
+    [
+      54.0,
+      56.0,
+      "s1",
+      "You have done quite well."
+    ],
+    [
+      56.0,
+      58.0,
+      "s1",
+      "Good, very good energy. Thanks."
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: Shankar IAS Academy (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "src_offset_s": 1381.76,
+  "source_meta": {
+    "id": "FKgcZRafRe0",
+    "title": "VIKAS RUHELA | AIR 221 | UPSC Topper 2021| IAS Topper 2021 Mock Interview",
+    "channel": "Shankar IAS Academy",
+    "url": "https://www.youtube.com/watch?v=FKgcZRafRe0",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": true,
+    "problems": []
+  }
+}

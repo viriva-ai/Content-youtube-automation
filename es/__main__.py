@@ -3,7 +3,7 @@ from .common import ROOT, load_yaml, read_json, write_json
 
 p = argparse.ArgumentParser(prog="python -m es")
 sub = p.add_subparsers(dest="cmd", required=True)
-sub.add_parser("discover")
+dv = sub.add_parser("discover"); dv.add_argument("--flat", action="store_true", help="GitHub Actions: yt-dlp CC search + title screen only (no key, no downloads)")
 d = sub.add_parser("draft"); d.add_argument("--date", default=dt.date.today().isoformat()); d.add_argument("--transcribe", action="store_true"); d.add_argument("--limit", type=int, default=5); d.add_argument("--id", help="re-draft one pending item from its handed-off source")
 rt = sub.add_parser("rights", help="rights screen for a yt-dlp info.json"); rt.add_argument("info_json", nargs="+")
 fr = sub.add_parser("frames", help="tiny-face / burned-subtitle check"); fr.add_argument("video"); fr.add_argument("--start", type=float); fr.add_argument("--end", type=float); fr.add_argument("--crop", help="cx,cy,cw")
@@ -12,7 +12,8 @@ t = sub.add_parser("tts"); t.add_argument("project")
 pi = sub.add_parser("plan-inserts"); pi.add_argument("project"); pi.add_argument("--n", type=int, default=5)
 ci = sub.add_parser("check-inserts"); ci.add_argument("project")
 im = sub.add_parser("images", help="prompts | generate | review"); im.add_argument("action", choices=["prompts", "generate", "review"]); im.add_argument("project")
-rn = sub.add_parser("render"); rn.add_argument("project"); rn.add_argument("--preview", action="store_true", help="allow unreviewed images (private preview only)")
+rn = sub.add_parser("render"); rn.add_argument("project"); rn.add_argument("--preview", action="store_true", help="allow unreviewed images (private preview only)"); rn.add_argument("--auto-checked", action="store_true", help="daily engine: images must pass automatic checks (not human approval)")
+rl_ = sub.add_parser("render-long", help="16:9 long video (automatic image checks)"); rl_.add_argument("project")
 pk = sub.add_parser("package", help="build upload metadata (title/tags/description)"); pk.add_argument("project"); pk.add_argument("--item")
 g = sub.add_parser("gate"); g.add_argument("item_id")
 sc = sub.add_parser("schedule"); sc.add_argument("--live", action="store_true", help="really upload (still needs all three locks)"); sc.add_argument("--video-dir"); sc.add_argument("--next", action="store_true", help="print the next ready item as JSON")
@@ -22,7 +23,7 @@ ho = sub.add_parser("handoff", help="box side: verify licence, download source, 
 a = p.parse_args()
 
 if a.cmd == "discover":
-    from . import discover; discover.run()
+    from . import discover; discover.flat_run() if a.flat else discover.run()
 elif a.cmd == "draft":
     from . import draft
     if a.id:
@@ -45,11 +46,17 @@ elif a.cmd == "prepare":
     src = (P / cfg["src"]).resolve()
     rules = load_yaml("sources.yaml").get("rights", {})
     bad = []
+    layout = "long" if cfg.get("format") == "long" else "short"
     for sg in cfg["segs"]:
-        if sg[2] is None:
-            sg[2:5] = frames.auto_crop(src, sg[0], sg[1])
-            cfg["crop_auto"] = True  # auto crop can frame the wrong person (e.g. the interviewer): a human confirms
-        rep = frames.analyze(src, sg[0], sg[1], rules=rules, crop=sg[2:5])
+        if layout == "long":
+            sg[2:5] = [0, 0, 0]
+            rep = frames.analyze(src, sg[0], sg[1], n=20, rules=rules, crop=None, layout="long")
+        elif sg[2] is None:
+            sg[2:5], rep = frames.reframe(src, sg[0], sg[1], rules=rules)
+            cfg["crop_auto"] = True
+        else:
+            rep = frames.analyze(src, sg[0], sg[1], rules=rules, crop=sg[2:5])
+        rep.pop("_faces", None)
         print("frames", sg[:2], json.dumps(rep))
         if not rep.get("ok", True):
             bad.append(f"{sg[0]}-{sg[1]} s: " + "; ".join(rep.get("reasons", [])))
@@ -57,7 +64,7 @@ elif a.cmd == "prepare":
     write_json(P / "config.json", cfg); print("crop boxes:", [s[2:5] for s in cfg["segs"]])
     if bad:
         import os
-        msg = "frame check failed (burned-in text / tiny faces / no face in crop): " + " | ".join(bad)
+        msg = "frame check failed (burned-in text / tiny faces / head cut off / no face in crop): " + " | ".join(bad)
         if os.environ.get("PREVIEW"):
             print("WARNING (preview render only):", msg)
         else:
@@ -94,7 +101,9 @@ elif a.cmd == "images":
         for r_ in out["images"]:
             print(r_["image"], r_["auto"].upper(), r_.get("sharpness"), r_.get("faces"), "; ".join(r_.get("problems", []) + r_.get("notes", [])))
 elif a.cmd == "render":
-    from . import render; render.render(a.project, a.preview)
+    from . import render; render.render(a.project, a.preview, a.auto_checked)
+elif a.cmd == "render-long":
+    from . import render_long; render_long.render_long(a.project)
 elif a.cmd == "package":
     from . import metadata, keywords
     from .score import segment_scores

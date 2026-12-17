@@ -1,0 +1,157 @@
+{
+  "project": "Wc-CSzmfwio",
+  "images": [
+    {
+      "image": "img1.jpg",
+      "window": [
+        10.3,
+        12.7
+      ],
+      "prompt": "Illustration of: After that I did some odd jobs in India and then I was looking for a better opportunity.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "After that I did some odd jobs in India and then I was looking for a better opportunity.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 67.1,
+      "brightness": 100.4,
+      "faces": 1,
+      "sha256": "c5c35b532676bc65b1848692d57f156c298fcfd9b919c69218b8115d45af6791",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": "image file changed since approval: look again"
+    },
+    {
+      "image": "img2.jpg",
+      "window": [
+        20.3,
+        22.7
+      ],
+      "prompt": "Illustration of: Somehow I came to know that in the short time I had to earn more money because of the responsibilities of the family.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "Somehow I came to know that in the short time I had to earn more money because of the responsibilities of the family.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 79.0,
+      "brightness": 80.3,
+      "faces": 3,
+      "sha256": "51dec18747840ab150efd380e73a7c0e06812acf3c709513c9e7ce413f414e29",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": "image file changed since approval: look again"
+    },
+    {
+      "image": "img3.jpg",
+      "window": [
+        29.3,
+        31.7
+      ],
+      "prompt": "Illustration of: That time my father and my two elder brothers were great winners.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "That time my father and my two elder brothers were great winners.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 77.8,
+      "brightness": 64.0,
+      "faces": 3,
+      "sha256": "ef3b68301423d1c99b56040932fbc1bb5ed835d4ddf3ea5637b15b8fbea29a10",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": "image file changed since approval: look again"
+    },
+    {
+      "image": "img4.jpg",
+      "window": [
+        35.3,
+        37.7
+      ],
+      "prompt": "Illustration of: They were earning money for the family and I thought that I had to also contribute in a good manner.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "They were earning money for the family and I thought that I had to also contribute in a good manner.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 65.9,
+      "brightness": 52.9,
+      "faces": 3,
+      "sha256": "fa633973f6a85597cbc42cf5b79d11cd5163ecdfc3bb513a54d5f178d98eb79b",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": "image file changed since approval: look again"
+    },
+    {
+      "image": "img5.jpg",
+      "window": [
+        42.3,
+        44.7
+      ],
+      "prompt": "Illustration of: So I tried to make money in short time.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+      "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry",
+      "spoken_line": "So I tried to make money in short time.",
+      "auto": "pass",
+      "problems": [],
+      "notes": [],
+      "size": [
+        1152,
+        864
+      ],
+      "sharpness": 70.1,
+      "brightness": 84.2,
+      "faces": 1,
+      "sha256": "e4243a0093d59ae158acec122b9aa1e7ac1d80df75043905cbff84c99cd79ac9",
+      "human_ok": false,
+      "human_checks": {
+        "full_head_in_frame": null,
+        "hands_limbs_normal": null,
+        "no_garbled_text": null,
+        "matches_spoken_line": null,
+        "culturally_right": null
+      },
+      "reviewer_note": "image file changed since approval: look again"
+    }
+  ],
+  "all_auto_pass": true,
+  "all_human_ok": false
+}

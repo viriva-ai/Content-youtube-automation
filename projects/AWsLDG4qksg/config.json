@@ -1,0 +1,110 @@
+{
+  "src": "../../sources/AWsLDG4qksg.mp4",
+  "segs": [
+    [
+      4.0,
+      56.8,
+      750,
+      165,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      4.0,
+      9.44,
+      "s1",
+      "when you saw like there were more than 2000 students qualified and you took one attempt"
+    ],
+    [
+      9.44,
+      15.28,
+      "s1",
+      "in your group three right and thereafter you are going to compete with all the qualified CMA even"
+    ],
+    [
+      15.28,
+      21.04,
+      "s1",
+      "with rank holder as well right so like you you told like you were not clear about what"
+    ],
+    [
+      21.04,
+      26.88,
+      "s1",
+      "will happen in campus so you just go with you went in the interview in negative thought but you got"
+    ],
+    [
+      26.88,
+      33.2,
+      "s1",
+      "selected there so how how was feeling of your parents after getting offer from essential?"
+    ],
+    [
+      33.2,
+      38.4,
+      "s1",
+      "So my parents were very happy like they were like wrong with like the institute have posted a photo"
+    ],
+    [
+      38.4,
+      42.64,
+      "s1",
+      "along with the rankers my photo was also there so I told them these were the rankers so my parents"
+    ],
+    [
+      42.64,
+      47.68,
+      "s1",
+      "were really very proud and so I was not negative in the interview I was negative after means"
+    ],
+    [
+      47.68,
+      52.24,
+      "s1",
+      "I got the result like what I would do about the campus then my friend recommended your classes"
+    ],
+    [
+      52.24,
+      56.8,
+      "s1",
+      "and then I joined then I became confident for interview I was very positive the interview"
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: CMA Rohan Sharma (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "src_offset_s": 95.2,
+  "source_meta": {
+    "id": "AWsLDG4qksg",
+    "title": "This CMA Student Got Placed at Accenture | Here's How She Did It | Campus Placement Sucess Story",
+    "channel": "CMA Rohan Sharma",
+    "url": "https://www.youtube.com/watch?v=AWsLDG4qksg",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "4.0-56.8 s: possible burned-in subtitles (12/12 frames)"
+    ]
+  }
+}

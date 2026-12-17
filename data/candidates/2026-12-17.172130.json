@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-17",
+  "via": "api",
+  "stats": {
+    "searched": 3,
+    "duplicates": 0
+  },
+  "reject_reasons": {
+    "possible minor on screen": 1,
+    "too short": 1,
+    "blocked title term": 1
+  },
+  "candidates": [],
+  "rejected": [
+    {
+      "id": "KOgzQ087n6s",
+      "title": "माँ दौलत के लिए 3 बच्चों को छोड़ गई… 16 साल बाद जब लौटी तो क्या हुआ? 💔 | Emotional Family Story",
+      "channel": "Hidden History Files 2.0",
+      "channel_id": "UC3rfWWDizPTmRSwdu-EvOWw",
+      "duration": 1141,
+      "views": 2521,
+      "likes": 16,
+      "url": "https://www.youtube.com/watch?v=KOgzQ087n6s",
+      "license": "creative_commons",
+      "definition": "hd",
+      "made_for_kids": false,
+      "licensed_content": false,
+      "published": "2026-12-03T05:55:21Z",
+      "tags": [
+        "emotional story",
+        "hindi kahani",
+        "heart touching story",
+        "maa ki kahani",
+        "mother story",
+        "family drama",
+        "emotional family story",
+        "hindi emotional story",
+        "maa ne bachon ko chhoda",
+        "16 saal baad maa wapas aayi",
+        "brother sister story",
+        "bhai behan ki kahani",
+        "sad story",
+        "moral story",
+        "hindi moral kahani",
+        "maa aur bachche",
+        "family emotional video",
+        "mother regret story",
+        "inspirational story",
+        "life lesson story",
+        "hindi drama",
+        "heart touching kahani",
+        "Hidden History Files 2.0"
+      ],
+      "audio_language": "hi",
+      "query": "mother sacrifice story emotional",
+      "via": "api",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": false,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [
+          "possible minor on screen ('children')"
+        ],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 5.5
+    },
+    {
+      "id": "7Tg_gMZNQdg",
+      "title": "Randy Jackson credits Joe Jackson’s strong ethics for their success.",
+      "channel": "Uylee's Boutique ®, 🎶plus music  ",
+      "channel_id": "UCZQeop2RRirQndSvg8TdZfA",
+      "duration": 21,
+      "views": 468619,
+      "likes": 11270,
+      "url": "https://www.youtube.com/watch?v=7Tg_gMZNQdg",
+      "license": "creative_commons",
+      "definition": "hd",
+      "made_for_kids": false,
+      "licensed_content": true,
+      "published": "2025-05-15T06:10:24Z",
+      "tags": [],
+      "audio_language": "en",
+      "query": "father last words emotional interview",
+      "via": "api",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": false,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [
+          "too short (21s)"
+        ],
+        "flags": [
+          "licensedContent=true (a Content ID partner claimed it) - confirm the uploader owns it",
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 4.0
+    },
+    {
+      "id": "5LNGTQtrPMA",
+      "title": "Lương Tháng Nào Cũng Gửi Hết Cho Má, Đêm Mưa Mái Nhà Dột Mới Biết Sự Thật #shorts #kindness # #drama",
+      "channel": "Mẫn Nhi",
+      "channel_id": "UCPiXE1ok0S6_T4l-tGfUs5g",
+      "duration": 93,
+      "views": 23652,
+      "likes": 288,
+      "url": "https://www.youtube.com/watch?v=5LNGTQtrPMA",
+      "license": "creative_commons",
+      "definition": "hd",
+      "made_for_kids": false,
+      "licensed_content": false,
+      "published": "2026-09-21T13:30:15Z",
+      "tags": [
+        "Phim Ngắn AI",
+        "Healing",
+        "Phật Pháp",
+        "family drama",
+        "healing short film",
+        "Man nhi",
+        "leaking roof repair",
+        "emotional short film 2026",
+        "drama gia đình",
+        "câu chuyện cuộc sống",
+        "hoàn cảnh khó khăn",
+        "lòng hiếu thảo",
+        "sự thật phũ phàng",
+        "chuyện cảm động",
+        "short drama",
+        "vietnamese shorts",
+        "câu chuyện ý nghĩa",
+        "bài học cuộc sống",
+        "mẹ và con",
+        "life story",
+        "difficult circumstances",
+        "leaky roof",
+        "filial piety",
+        "touching story",
+        "Vietnamese shorts",
+        "meaningful story",
+        "life lesson",
+        "poverty",
+        "mother and child"
+      ],
+      "audio_language": "vi",
+      "query": "emotional family story podcast",
+      "via": "api",
+      "tier": "X",
+      "tier_reason": "blocked title term: #shorts",
+      "rights": {
+        "ok": false,
+        "tier": "X",
+        "tier_reason": "blocked title term: #shorts",
+        "reasons": [
+          "blocked title term: #shorts",
+          "too short (93s)"
+        ],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 0.0
+    }
+  ]
+}

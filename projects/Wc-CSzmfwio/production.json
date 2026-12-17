@@ -1,0 +1,29 @@
+{
+  "rights_full_ok": true,
+  "rights_checked_at": "2026-12-17T18:12:28+05:30",
+  "rights_flags": [
+    "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+  ],
+  "license": "creative_commons",
+  "height": 1080,
+  "updated": "2026-12-17T18:28:30+05:30",
+  "source": "window",
+  "src_offset_s": 35.89,
+  "tts_sig": "[[[4.0, 14.0, \"s1\", \"I came to Saudi Arabia because I graduated in 2008.\"], [14.0, 24.0, \"s1\", \"After that I did some odd jobs in India and then I was looking for a better opportunity.\"], [24.0, 33.0, \"s1\", \"Somehow I came to know that in the short time I had to earn more money because of the responsibilities of the family.\"], [33.0, 39.0, \"s1\", \"That time my father and my two elder brothers were great winners.\"], [39.0, 46.0, \"s1\", \"They were earning money for the family and I thought that I had to also contribute in a good manner.\"], [46.0, 52.0, \"s1\", \"So I tried to make money in short time.\"], [52.0, 58.0, \"s1\", \"So Saudi Arabia was the good option to earn money in short time and do more for your family.\"]], {\"s1\": [\"am_michael\", 0.95]}, [[4.0, 58.0, 61, 165, 1170]]]",
+  "status": "staged",
+  "stage": "staged",
+  "missing": [
+    "img1.jpg"
+  ],
+  "file": "Wc-CSzmfwio.mp4",
+  "checks": {
+    "rights_full_page_cc": true,
+    "frame_check": true,
+    "insert_timing": true,
+    "images_auto_pass": true,
+    "real_footage_thumbnail": true,
+    "title_clear_of_top_cc": true,
+    "not_duplicate": true,
+    "duration_ok": true
+  }
+}

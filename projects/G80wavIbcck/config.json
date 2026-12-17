@@ -1,0 +1,133 @@
+{
+  "src": "../../sources/G80wavIbcck.mp4",
+  "segs": [
+    [
+      22.74,
+      76.58,
+      0,
+      22,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      22.74,
+      26.24,
+      "s1",
+      "The boy whom the relatives had left the hope."
+    ],
+    [
+      26.24,
+      29.74,
+      "s1",
+      "Today, that boy said that to his father."
+    ],
+    [
+      29.74,
+      33.74,
+      "s1",
+      "The dream he had to say, he had seen five years ago."
+    ],
+    [
+      33.74,
+      37.74,
+      "s1",
+      "Arjun Bihar was living in a small city."
+    ],
+    [
+      37.74,
+      40.74,
+      "s1",
+      "There was a small shop for his father's rent."
+    ],
+    [
+      40.74,
+      44.74,
+      "s1",
+      "The shop was so small that if the four customers came together,"
+    ],
+    [
+      44.74,
+      47.74,
+      "s1",
+      "then the fifth had to wait outside."
+    ],
+    [
+      47.74,
+      52.74,
+      "s1",
+      "In the morning, the shop would open at 6 o'clock and the night would be closed at 10 o'clock."
+    ],
+    [
+      52.74,
+      58.74,
+      "s1",
+      "Arjun did not remember that he had seen his father leaving for the last time."
+    ],
+    [
+      58.74,
+      61.74,
+      "s1",
+      "Papa, why do you open the shop even to Ravivar?"
+    ],
+    [
+      61.74,
+      66.74,
+      "s1",
+      "Because the son does not reduce the fees of your college Ravivar."
+    ],
+    [
+      66.74,
+      68.74,
+      "s1",
+      "Papa Hanskar said his words."
+    ],
+    [
+      68.74,
+      71.74,
+      "s1",
+      "But Arjun did not hesitate that day."
+    ],
+    [
+      71.74,
+      76.74,
+      "s1",
+      "He saw the door of his father's hands carefully for the first time."
+    ]
+  ],
+  "title": [
+    "",
+    ""
+  ],
+  "title_slots": {},
+  "closing": "",
+  "credit": "Source: Sundram Kumar (YouTube, CC BY) · English AI dub",
+  "inserts": [],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "source_meta": {
+    "id": "G80wavIbcck",
+    "title": "₹6,000 की नौकरी से पहली बड़ी कामयाबी तक | Hindi Motivational Story",
+    "channel": "Sundram Kumar",
+    "url": "https://www.youtube.com/watch?v=G80wavIbcck",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": false,
+    "problems": [
+      "22.74-76.58 s: possible burned-in subtitles (12/12 frames)"
+    ]
+  }
+}

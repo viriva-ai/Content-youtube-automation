@@ -1,0 +1,118 @@
+{
+  "src": "../../sources/Wc-CSzmfwio.mp4",
+  "segs": [
+    [
+      4.0,
+      58.0,
+      61,
+      165,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      4.0,
+      14.0,
+      "s1",
+      "I came to Saudi Arabia because I graduated in 2008."
+    ],
+    [
+      14.0,
+      24.0,
+      "s1",
+      "After that I did some odd jobs in India and then I was looking for a better opportunity."
+    ],
+    [
+      24.0,
+      33.0,
+      "s1",
+      "Somehow I came to know that in the short time I had to earn more money because of the responsibilities of the family."
+    ],
+    [
+      33.0,
+      39.0,
+      "s1",
+      "That time my father and my two elder brothers were great winners."
+    ],
+    [
+      39.0,
+      46.0,
+      "s1",
+      "They were earning money for the family and I thought that I had to also contribute in a good manner."
+    ],
+    [
+      46.0,
+      52.0,
+      "s1",
+      "So I tried to make money in short time."
+    ],
+    [
+      52.0,
+      58.0,
+      "s1",
+      "So Saudi Arabia was the good option to earn money in short time and do more for your family."
+    ]
+  ],
+  "title": [
+    "So I tried to make",
+    "money in short time"
+  ],
+  "title_slots": {},
+  "closing": "Never give up.",
+  "credit": "Source: Riaz Laskar (YouTube, CC BY) · English AI dub",
+  "inserts": [
+    [
+      "img1.jpg",
+      10.3,
+      12.7
+    ],
+    [
+      "img2.jpg",
+      20.3,
+      22.7
+    ],
+    [
+      "img3.jpg",
+      29.3,
+      31.7
+    ],
+    [
+      "img4.jpg",
+      35.3,
+      37.7
+    ],
+    [
+      "img5.jpg",
+      42.3,
+      44.7
+    ]
+  ],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "src_offset_s": 35.89,
+  "source_meta": {
+    "id": "Wc-CSzmfwio",
+    "title": "Daughter and Father Podcast",
+    "channel": "Riaz Laskar",
+    "url": "https://www.youtube.com/watch?v=Wc-CSzmfwio",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": true,
+    "problems": []
+  },
+  "creative_done": true,
+  "creative_by": "automated: produce.py auto_creative (not human review)"
+}

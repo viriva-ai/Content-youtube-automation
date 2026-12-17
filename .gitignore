@@ -22,3 +22,12 @@ projects/*/images/*.png
 *.secret
 client_secret*.json
 token*.json
+
+secrets/
+
+secrets/
+ready_to_upload/
+
+# local visual QA frames
+review/qa/
+projects/*/images/review_sheet.jpg

@@ -5,15 +5,8 @@
   "channel_id": "UC7DM5z1bX5ulcgqHyyRFfbg",
   "duration": 601,
   "views": 0,
-  "likes": 0,
   "url": "https://www.youtube.com/watch?v=G80wavIbcck",
   "license": "creative_commons",
-  "definition": "hd",
-  "made_for_kids": false,
-  "licensed_content": false,
-  "published": "2026-12-17T03:25:55Z",
-  "tags": [],
-  "audio_language": "en-US",
   "query": "struggle to success story interview hindi",
   "via": "api",
   "tier": "B",
@@ -29,11 +22,16 @@
   },
   "pre_score": 7.5,
   "window": {
-    "start": null,
-    "end": null,
-    "score": 7.5,
-    "cats": [],
-    "text": ""
+    "start": 22.74,
+    "end": 76.58,
+    "score": 24.5,
+    "cats": [
+      "family",
+      "feeling",
+      "turn"
+    ],
+    "text": "जिस लगके से रिष्टेडारो ने उमीज चोर दी थी आज उसी लगके ने अपने पिता से वो बात कही ती जिसे कहने का सबना उसने पाँच साल पहले देखा था अर्जुन भिहार के एक चोटे से शहर में रहता था उसके पिता की किराने की एक चोटी सी दुकान ती दुकान इतनी चोटी ती कि अगर चार ग्राहक एक साथ आजा जाते तो पाँच्वें को बाहर इंद्जार करना पर ता ता सुभाच्वें बजे दुकान खूलती थी और रात दस बजे बन्द होती थी अर्जून को याड नहीं ता की उसने आखेरी बार अपने पिता को चुटी लेते कब देखा था पापा आप रविवार को भी तुकान क्यों खूलते हो क्यों की बेटा तुमहरे कुलेज वाले रविवार की फीज कम नहीं करते पापा हंसकर अपनी बात कहे गय लेकिन अर्जून उस दिन नहीं हंसा उसने पहली बार अपने पिता के हाथों की दरारों को गोर से देखा था",
+    "text_en": "The boy whom the relatives had left the hope. Today, that boy said that to his father. The dream he had to say, he had seen five years ago. Arjun Bihar was living in a small city. There was a small shop for his father's rent. The shop was so small that if the four customers came together, then the fifth had to wait outside. In the morning, the shop would open at 6 o'clock and the night would be closed at 10 o'clock. Arjun did not remember that he had seen his father leaving for the last time. Papa, why do you open the shop even to Ravivar? Because the son does not reduce the fees of your college Ravivar. Papa Hanskar said his words. But Arjun did not hesitate that day. He saw the door of his father's hands carefully for the first time."
   },
   "script": {
     "hook": "",
@@ -57,9 +55,10 @@
   "no_minors_confirmed": false,
   "frames_checked": false,
   "watched_final_render": false,
-  "needs_transcript": true,
+  "needs_transcript": false,
   "metadata": {
     "titles": [
+      "What Sundram Kumar's family gave up for this",
       "The moment Sundram Kumar still remembers"
     ],
     "description": "Original clip: \"₹6,000 की नौकरी से पहली बड़ी कामयाबी तक | Hindi Motivational Story\" by Sundram Kumar\nhttps://www.youtube.com/watch?v=G80wavIbcck\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
@@ -71,5 +70,6 @@
     ],
     "ai_disclosure": true,
     "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
-  }
+  },
+  "project": "projects/G80wavIbcck"
 }

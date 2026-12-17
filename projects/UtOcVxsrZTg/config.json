@@ -1,0 +1,196 @@
+{
+  "src": "../../sources/UtOcVxsrZTg.mp4",
+  "segs": [
+    [
+      4.0,
+      44.0,
+      0,
+      0,
+      1170
+    ]
+  ],
+  "voices": {
+    "s1": [
+      "am_michael",
+      0.95
+    ]
+  },
+  "lines": [
+    [
+      4.0,
+      6.0,
+      "s1",
+      "As I was asking Chhashmishra."
+    ],
+    [
+      6.0,
+      8.0,
+      "s1",
+      "Subject-wise, especially the children in colour."
+    ],
+    [
+      8.0,
+      10.0,
+      "s1",
+      "And the children of the village."
+    ],
+    [
+      10.0,
+      12.0,
+      "s1",
+      "They are a bit like the English."
+    ],
+    [
+      12.0,
+      14.0,
+      "s1",
+      "Because half of the section is of the English."
+    ],
+    [
+      14.0,
+      16.0,
+      "s1",
+      "So how did you prepare the English section."
+    ],
+    [
+      16.0,
+      18.0,
+      "s1",
+      "How was the preparation here."
+    ],
+    [
+      18.0,
+      20.0,
+      "s1",
+      "Sir, the English sir."
+    ],
+    [
+      20.0,
+      22.0,
+      "s1",
+      "Did not get it done."
+    ],
+    [
+      22.0,
+      24.0,
+      "s1",
+      "And in a very good way."
+    ],
+    [
+      24.0,
+      26.0,
+      "s1",
+      "Yes sir."
+    ],
+    [
+      26.0,
+      28.0,
+      "s1",
+      "The math was also good."
+    ],
+    [
+      28.0,
+      30.0,
+      "s1",
+      "All the subjects were good."
+    ],
+    [
+      30.0,
+      32.0,
+      "s1",
+      "Out of 50, my 40 plus questions were correct."
+    ],
+    [
+      32.0,
+      34.0,
+      "s1",
+      "Great."
+    ],
+    [
+      34.0,
+      36.0,
+      "s1",
+      "As the classes are usually."
+    ],
+    [
+      36.0,
+      38.0,
+      "s1",
+      "Places."
+    ],
+    [
+      38.0,
+      40.0,
+      "s1",
+      "How did you feel."
+    ],
+    [
+      40.0,
+      42.0,
+      "s1",
+      "The confidence was also there."
+    ],
+    [
+      42.0,
+      44.0,
+      "s1",
+      "I will do it."
+    ]
+  ],
+  "title": [
+    "As I was asking",
+    "Chhashmishra"
+  ],
+  "title_slots": {},
+  "closing": "Never give up.",
+  "credit": "Source: Khunga Academy (YouTube, CC BY) · English AI dub",
+  "inserts": [
+    [
+      "img1.jpg",
+      6.8,
+      9.2
+    ],
+    [
+      "img2.jpg",
+      12.81,
+      15.21
+    ],
+    [
+      "img3.jpg",
+      20.3,
+      22.7
+    ],
+    [
+      "img4.jpg",
+      26.3,
+      28.7
+    ],
+    [
+      "img5.jpg",
+      34.3,
+      36.7
+    ]
+  ],
+  "image_prompts": {},
+  "todo": [
+    "check/clean the English lines (Whisper translation)",
+    "set speakers + Kokoro voices",
+    "write the 2-line hook band and closing caption",
+    "run prepare (crop), tts, plan-inserts, images"
+  ],
+  "src_offset_s": 154.15,
+  "source_meta": {
+    "id": "UtOcVxsrZTg",
+    "title": "दादी का सपना हुआ साकार!  Army Agniveer Selection 2026 | Khunga Academy Success Story",
+    "channel": "Khunga Academy",
+    "url": "https://www.youtube.com/watch?v=UtOcVxsrZTg",
+    "tier_reason": "Creative Commons BY"
+  },
+  "crop_auto": true,
+  "frames_auto": {
+    "ok": true,
+    "problems": []
+  },
+  "creative_done": true,
+  "creative_by": "automated: produce.py auto_creative (not human review)"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "Wc-CSzmfwio",
+  "title": "Daughter and Father Podcast",
+  "channel": "Riaz Laskar",
+  "channel_id": "UCEeJVMGpSqPxyb4toJthk9Q",
+  "duration": 555,
+  "views": 201,
+  "url": "https://www.youtube.com/watch?v=Wc-CSzmfwio",
+  "license": "creative_commons",
+  "query": "father daughter emotional interview",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 5.5,
+  "window": {
+    "start": 39.89,
+    "end": 93.89,
+    "score": 10.0,
+    "cats": [
+      "family"
+    ],
+    "text": "I came to Saudi Arabia because I graduated in 2008. After that I did some odd jobs in India and then I was looking for a better opportunity. Somehow I came to know that in the short time I had to earn more money because of the responsibilities of the family. That time my father and my two elder brothers were great winners. They were earning money for the family and I thought that I had to also contribute in a good manner. So I tried to make money in short time. So Saudi Arabia was the good option to earn money in short time and do more for your family.",
+    "text_en": "I came to Saudi Arabia because I graduated in 2008. After that I did some odd jobs in India and then I was looking for a better opportunity. Somehow I came to know that in the short time I had to earn more money because of the responsibilities of the family. That time my father and my two elder brothers were great winners. They were earning money for the family and I thought that I had to also contribute in a good manner. So I tried to make money in short time. So Saudi Arabia was the good option to earn money in short time and do more for your family."
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": false,
+  "metadata": {
+    "titles": [
+      "What Riaz Laskar's family gave up for this",
+      "The moment Riaz Laskar still remembers"
+    ],
+    "description": "Original clip: \"Daughter and Father Podcast\" by Riaz Laskar\nhttps://www.youtube.com/watch?v=Wc-CSzmfwio\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  },
+  "project": "projects/Wc-CSzmfwio"
+}

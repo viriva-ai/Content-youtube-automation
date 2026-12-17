@@ -15,7 +15,7 @@ import base64, json, os, pathlib, urllib.request
 from .common import read_json, write_json
 from . import frames
 
-STYLE = ("photorealistic cinematic still, soft natural light, authentic Indian setting, 4:3 landscape, "
+STYLE = ("painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, "
          "every person's full head and hair inside the frame with clear space above, natural hands with five "
          "fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions")
 NEGATIVE = "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
@@ -29,7 +29,7 @@ def prompts(cfg, timeline=None):
         scene = (cfg.get("image_prompts") or {}).get(n)
         if not scene and timeline:
             said = [o["text"] for o in timeline if o["start"] < b and o["start"] + o["dur"] > a]
-            scene = "Illustration of: " + " ".join(said)
+            scene = "A wordless painted scene showing: " + " ".join(said).replace('"', "").replace("'", "")
         out.append({"image": n, "window": [a, b], "prompt": f"{scene or 'TODO: describe the scene'}. {STYLE}",
                     "negative": NEGATIVE})
     return out
@@ -100,6 +100,20 @@ def validate(path, expects_person=True, rules=None):
     tb = frames.text_bands(view, (0.0, 1.0))
     if tb:
         notes.append(f"{tb} text-like band(s): check for garbled lettering")
+    # OCR (tesseract): generators add garbled fake lettering and watermarks. Any confident word -> reject.
+    from .quality import image_text
+    import tempfile
+    words = image_text(path)
+    with tempfile.NamedTemporaryFile(suffix=".png") as tf:
+        corner = cv2.resize(img[int(h0 * 0.85):, int(w0 * 0.55):], None, fx=2, fy=2)
+        cv2.imwrite(tf.name, corner)
+        cwords = image_text(tf.name, min_conf=55)
+    if words is None:
+        probs.append("OCR unavailable (tesseract): cannot rule out garbled text")
+    elif words:
+        probs.append(f"readable/garbled lettering in the image: {words[:5]}")
+    if cwords:
+        probs.append(f"watermark-like text in the bottom-right corner: {cwords[:3]}")
     return {"auto": "fail" if probs else "pass", "problems": probs, "notes": notes,
             "size": [w0, h0], "sharpness": round(sharp, 1), "brightness": round(bright, 1), "faces": len(fs)}
 

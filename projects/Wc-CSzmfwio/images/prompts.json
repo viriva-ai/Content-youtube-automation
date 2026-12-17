@@ -1,0 +1,47 @@
+[
+  {
+    "image": "img1.jpg",
+    "window": [
+      10.3,
+      12.7
+    ],
+    "prompt": "Illustration of: After that I did some odd jobs in India and then I was looking for a better opportunity.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  },
+  {
+    "image": "img2.jpg",
+    "window": [
+      20.3,
+      22.7
+    ],
+    "prompt": "Illustration of: Somehow I came to know that in the short time I had to earn more money because of the responsibilities of the family.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  },
+  {
+    "image": "img3.jpg",
+    "window": [
+      29.3,
+      31.7
+    ],
+    "prompt": "Illustration of: That time my father and my two elder brothers were great winners.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  },
+  {
+    "image": "img4.jpg",
+    "window": [
+      35.3,
+      37.7
+    ],
+    "prompt": "Illustration of: They were earning money for the family and I thought that I had to also contribute in a good manner.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  },
+  {
+    "image": "img5.jpg",
+    "window": [
+      42.3,
+      44.7
+    ],
+    "prompt": "Illustration of: So I tried to make money in short time.. painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, every person's full head and hair inside the frame with clear space above, natural hands with five fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions",
+    "negative": "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+  }
+]

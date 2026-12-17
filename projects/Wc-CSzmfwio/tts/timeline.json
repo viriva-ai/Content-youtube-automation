@@ -1,0 +1,100 @@
+[
+ {
+  "i": 0,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 0.12,
+  "dur": 4.503,
+  "slot_end": 10.0,
+  "text": "I came to Saudi Arabia because I graduated in 2008.",
+  "src": [
+   4.0,
+   14.0
+  ]
+ },
+ {
+  "i": 1,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 10.0,
+  "dur": 6.082,
+  "slot_end": 20.0,
+  "text": "After that I did some odd jobs in India and then I was looking for a better opportunity.",
+  "src": [
+   14.0,
+   24.0
+  ]
+ },
+ {
+  "i": 2,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 20.0,
+  "dur": 7.708,
+  "slot_end": 29.0,
+  "text": "Somehow I came to know that in the short time I had to earn more money because of the responsibilities of the family.",
+  "src": [
+   24.0,
+   33.0
+  ]
+ },
+ {
+  "i": 3,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 29.0,
+  "dur": 3.997,
+  "slot_end": 35.0,
+  "text": "That time my father and my two elder brothers were great winners.",
+  "src": [
+   33.0,
+   39.0
+  ]
+ },
+ {
+  "i": 4,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 35.0,
+  "dur": 5.634,
+  "slot_end": 42.0,
+  "text": "They were earning money for the family and I thought that I had to also contribute in a good manner.",
+  "src": [
+   39.0,
+   46.0
+  ]
+ },
+ {
+  "i": 5,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "start": 42.0,
+  "dur": 2.302,
+  "slot_end": 48.0,
+  "text": "So I tried to make money in short time.",
+  "src": [
+   46.0,
+   52.0
+  ]
+ },
+ {
+  "i": 6,
+  "spk": "s1",
+  "voice": "am_michael",
+  "speed": 1.007,
+  "start": 48.0,
+  "dur": 5.998,
+  "slot_end": 54.0,
+  "text": "So Saudi Arabia was the good option to earn money in short time and do more for your family.",
+  "src": [
+   52.0,
+   58.0
+  ]
+ }
+]

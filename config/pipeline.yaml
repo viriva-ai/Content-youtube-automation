@@ -1,0 +1,146 @@
+# Felt Stories pipeline settings. ONE place to change schedule, search, limits and checks.
+# Read by: es/discover.py (discovery), ready_to_upload/daily_prep.py, produce.py, run_slot.py.
+# Channel: Felt Stories @feltstories4u (UCe-7PBcPtGx4Z6v1Jq-qD7w). Never HypeCuts.
+
+channel:
+  handle: "@feltstories4u"
+  channel_id: UCe-7PBcPtGx4Z6v1Jq-qD7w
+
+schedule:                      # IST. Change times here; the routine must run at the same times.
+  slots:
+    "11:30": short
+    "17:30": long
+    "20:30": short
+  slot_window_minutes: 75      # a late routine run still counts for its slot
+  max_per_day: 3
+  max_shorts_per_day: 2
+  max_long_per_day: 1
+  min_gap_minutes: 180
+
+discovery:                     # Creative Commons search only (videoLicense=creativeCommon). Rights rules live in sources.yaml/niche.yaml.
+  max_results_per_query: 50    # YouTube API max per page (1 search.list call per query)
+  api_queries_per_run: 30      # box: API searches per day, rotating through ALL queries (search.list has a small daily bucket)
+  flat_results_per_query: 40   # GitHub Actions: yt-dlp CC search page results per query (no API quota); box enriches the ids
+  draft_limit: 15              # new review/pending drafts per day
+  region: IN
+  # Added to the queries in niche.yaml. Add/remove lines freely.
+  queries:
+    - "emotional real life story interview india"
+    - "single mother success story interview"
+    - "farmer son officer success story"
+    - "girl from village cracked exam story"
+    - "disabled achiever inspiring story india"
+    - "daily wage worker child success story"
+    - "upsc topper struggle story interview"
+    - "first graduate in family story"
+    - "auto driver daughter success story"
+    - "village girl dream come true story"
+    - "ias officer life story interview"
+    - "ips officer struggle story"
+    - "self made success story india interview"
+    - "inspiring woman entrepreneur story india"
+    - "street vendor success story"
+    - "tea seller son success"
+    - "father daughter emotional interview"
+    - "mother son emotional story real"
+    - "overcame poverty interview hindi"
+    - "struggle story hindi interview"
+    - "success story in hindi real life"
+    - "blind student success story"
+    - "acid attack survivor story"
+    - "cancer survivor story india"
+    - "orphan success story india"
+    - "village to city success journey"
+    - "army officer emotional story"
+    - "teacher changed my life story"
+    - "community radio story india"
+    - "video volunteers story"
+    - "rural women change story"
+    - "inspiring farmer story india"
+  # Added 17 Dec 2026 (broader emotional personal stories, first person). Same rights/niche screens apply.
+  extra_queries:
+    - "my mother sacrificed everything story"
+    - "my father worked as a labourer emotional"
+    - "i lost my father story interview"
+    - "i lost my mother emotional story"
+    - "widow raised her children alone story"
+    - "how i survived cancer my story"
+    - "survivor shares her story india"
+    - "survivor shares his story"
+    - "my journey from poverty"
+    - "how i came out of depression my story"
+    - "addiction recovery my story"
+    - "homeless to success story"
+    - "slum to success story interview"
+    - "domestic worker life story"
+    - "migrant worker story india"
+    - "sanitation worker story"
+    - "security guard son success story"
+    - "rickshaw puller life story"
+    - "fisherman family story"
+    - "weaver family story india"
+    - "transgender life story india"
+    - "disability my story india"
+    - "wheelchair user life story"
+    - "deaf student story india"
+    - "first woman in village story"
+    - "girl education village story"
+    - "child marriage survivor story"
+    - "dowry survivor story"
+    - "domestic violence survivor story india"
+    - "flood survivor story"
+    - "covid lost family story"
+    - "covid frontline worker story"
+    - "soldier family story emotional"
+    - "martyr family story"
+    - "old age home story"
+    - "grandmother life story"
+    - "father daughter bond story"
+    - "brother sacrificed for sister story"
+    - "humans of india story"
+    - "real life story testimony"
+    - "life story documentary short india"
+    - "oral history india life story"
+    - "community video volunteer story"
+    - "struggle story english interview"
+    - "inspiring life story english"
+    - "emotional life story english"
+    - "mera sangharsh kahani"
+    - "meri kahani meri zubani"
+    - "jeevan ki sachi kahani"
+    - "maa ki kurbani sachi kahani"
+
+production:
+  draft_window_seconds: [30, 55]   # see niche.yaml window_s (used by es draft)
+  max_source_minutes: 12         # longer sources take too long to transcribe on the box; skipped
+  max_items_per_run: 6             # sources tried per produce.py run before giving up for the day
+  insert_count: 5                  # short AI inserts per Short (v1 timing rules in es/inserts.py)
+  min_duration_s: 15
+  max_duration_s: 180
+  source_download: window          # only the chosen window (+-4 s) is downloaded, 720-1080p
+  voices: {female: af_heart, male: am_michael}
+
+checks:                         # all must pass before a Short is staged. Turning one off needs a human decision.
+  rights_full_page_cc: true      # full video page licence is Creative Commons + es/rights.py screen
+  frame_check: true              # no burned-in subtitles, no tiny faces, a face in the crop
+  head_not_cut: true             # es/quality.head_check: no head cut by crop/frame, no two-person vertical crop
+  hook_quality: true             # es/quality.hook_ok: emotional story title, no fragments/format titles
+  voice_gender_detected: true    # es/quality.speaker_gender: clear male/female pitch, else item rejected
+  caption_layout: true           # top band empty on sampled frames, inserts end above the hook
+  insert_timing: true            # 2.0-2.6 s each, <= 27 % of the clip (es/inserts.py)
+  images_auto_pass: true         # every AI insert passes es/images.validate (incl. OCR lettering/watermark)
+  real_footage_thumbnail: true   # thumbnail is a footage frame with no AI insert on screen
+  title_clear_of_top_cc: true    # no text in the top 300 px band (YouTube Shorts CC sits there)
+  not_duplicate: true            # source id and title never uploaded before
+  duration_ok: true
+
+protected_video_ids: ["-DBjFf5riEc", "mPNayoHZQCE", "2aXHXShwTww"]   # already public: never upload again
+
+long_video:
+  enabled: true                  # 17:30 IST slot posts one long video (es/render_long.py, produce.py --long)
+  min_story_s: 150               # long = 16:9, 150-420 s story window with English voiceover
+  max_story_s: 420
+  max_source_minutes: 75         # whole source is transcribed on the box (whisper small, CPU)
+  max_items_per_run: 3
+  insert_count: 6                # short painted inserts, same 2.0-2.6 s rules, <=27 % coverage
+  thumbnail_source: real_footage

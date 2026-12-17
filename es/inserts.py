@@ -3,7 +3,7 @@
 v1 inserts: 2.27, 2.57, 2.27, 2.27, 1.97, 2.27 s (two of them back to back). v2: up to 7.3 s - rejected.
 """
 
-DEFAULT = {"min_s": 1.9, "max_s": 2.7, "target_s": 2.4, "max_count": 6, "max_share": 0.27,
+DEFAULT = {"min_s": 1.95, "max_s": 2.6, "target_s": 2.3, "max_count": 6, "max_share": 0.27,
            "max_run_s": 5.0, "merge_gap_s": 1.0, "no_insert_first_s": 1.5, "no_insert_last_s": 1.5}
 
 

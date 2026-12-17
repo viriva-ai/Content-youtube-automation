@@ -1,0 +1,16 @@
+{
+  "rights_full_ok": true,
+  "rights_checked_at": "2026-12-17T17:34:49+05:30",
+  "rights_flags": [
+    "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+  ],
+  "license": "creative_commons",
+  "height": 2160,
+  "updated": "2026-12-17T20:54:41+05:30",
+  "source": "window",
+  "src_offset_s": 95.2,
+  "status": "failed",
+  "stage": "frames",
+  "reason": "frame check failed (burned-in text / tiny faces / no face in crop): 4.0-56.8 s: possible burned-in subtitles (12/12 frames). Fix the crop in config.json or reject the source.",
+  "thumb_face": true
+}

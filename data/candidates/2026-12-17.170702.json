@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-17",
+  "via": "yt-dlp",
+  "stats": {
+    "searched": 159,
+    "duplicates": 152
+  },
+  "reject_reasons": {
+    "blocked owner": 1,
+    "blocked title term": 1
+  },
+  "candidates": [
+    {
+      "id": "tnqoaTut4Es",
+      "title": "YS Jagan Mohan Reddy Exclusive Interview - Sakshi TV || Part 4 - Watch Exclusive",
+      "channel": "Sakshi TV",
+      "channel_id": "UCZ9m4KOh8Ei60428xeGYDCQ",
+      "duration": 1632,
+      "views": 1703851,
+      "url": "https://www.youtube.com/watch?v=tnqoaTut4Es",
+      "license": "creative_commons",
+      "query": "father last words emotional interview",
+      "via": "yt-dlp-flat",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": true,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [],
+        "flags": [
+          "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 0.0
+    },
+    {
+      "id": "q2ieMoTgmSk",
+      "title": "The REAL Reason Artists Fail It's Not Talent",
+      "channel": "Miss Liz’s Teatimes ",
+      "channel_id": "UCPex7baf1k_4sKdLN321_aA",
+      "duration": 3822,
+      "views": 6,
+      "url": "https://www.youtube.com/watch?v=q2ieMoTgmSk",
+      "license": "creative_commons",
+      "query": "father last words emotional interview",
+      "via": "yt-dlp-flat",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": true,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 0.0
+    },
+    {
+      "id": "UxwHQ0762tw",
+      "title": "Aquinas' Surprising Life Wisdom for 2025 w/Fr Gregory Pine  | The Lila Rose Podcast E179",
+      "channel": "Lila Rose",
+      "channel_id": "UCaJiHWcjkaZRpwP_PEXCT5Q",
+      "duration": 5265,
+      "views": 33365,
+      "url": "https://www.youtube.com/watch?v=UxwHQ0762tw",
+      "license": "creative_commons",
+      "query": "father last words emotional interview",
+      "via": "yt-dlp-flat",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": true,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 0.0
+    },
+    {
+      "id": "8wD6EHTkv2Q",
+      "title": "Full Video of 20th Inspiring Conversations with Dr. Velumani, interviewed by Agnelorajesh Athaide",
+      "channel": "Agnelorajesh Inspiring Conversations",
+      "channel_id": "UCTx-9pQ_TVqhmW0Agr7V5QA",
+      "duration": 3135,
+      "views": 34790,
+      "url": "https://www.youtube.com/watch?v=8wD6EHTkv2Q",
+      "license": "creative_commons",
+      "query": "from poverty to success india interview",
+      "via": "yt-dlp-flat",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": true,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 0.0
+    },
+    {
+      "id": "ORcOmckjIaA",
+      "title": "Bajaj Auto Rickshaw 2 stroke pickup Problem |  auto rickshaw pickup problem",
+      "channel": "Auto Rickshaw Gyan ",
+      "channel_id": "UC-c7ULGnjN35T-n3CZBTeeQ",
+      "duration": 326,
+      "views": 59479,
+      "url": "https://www.youtube.com/watch?v=ORcOmckjIaA",
+      "license": "creative_commons",
+      "query": "rickshaw driver son success story",
+      "via": "yt-dlp-flat",
+      "tier": "B",
+      "tier_reason": "Creative Commons BY",
+      "rights": {
+        "ok": true,
+        "tier": "B",
+        "tier_reason": "Creative Commons BY",
+        "reasons": [],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 0.0
+    }
+  ],
+  "rejected": [
+    {
+      "id": "aLkx30lsZNg",
+      "title": "Vicki Belo Cries to Korina About Personal Struggle | KORINA INTERVIEWS",
+      "channel": "Rated Korina",
+      "channel_id": "UC9D6gyp8FKJDq0QrP95wOcA",
+      "duration": 2454,
+      "views": 1132744,
+      "url": "https://www.youtube.com/watch?v=aLkx30lsZNg",
+      "license": "creative_commons",
+      "query": "struggle to success story interview hindi",
+      "via": "yt-dlp-flat",
+      "tier": "X",
+      "tier_reason": "blocked owner: TED",
+      "rights": {
+        "ok": false,
+        "tier": "X",
+        "tier_reason": "blocked owner: TED",
+        "reasons": [
+          "blocked owner: TED"
+        ],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 2.0
+    },
+    {
+      "id": "3sBHpuTvZhI",
+      "title": "WHO HOLDS MAMA? 💔 | Asaph Zurie (Full Music Video) #motherlove #afrosoul #emotionalsong #rnb #music",
+      "channel": "Asaph Zurie",
+      "channel_id": "UCSKPuCHXk2lOdCYs-FUkgzg",
+      "duration": 284,
+      "views": 1051,
+      "url": "https://www.youtube.com/watch?v=3sBHpuTvZhI",
+      "license": "creative_commons",
+      "query": "mother sacrifice story emotional",
+      "via": "yt-dlp-flat",
+      "tier": "X",
+      "tier_reason": "blocked title term: song",
+      "rights": {
+        "ok": false,
+        "tier": "X",
+        "tier_reason": "blocked title term: song",
+        "reasons": [
+          "blocked title term: song"
+        ],
+        "flags": [
+          "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+        ]
+      },
+      "pre_score": 3.5
+    }
+  ]
+}

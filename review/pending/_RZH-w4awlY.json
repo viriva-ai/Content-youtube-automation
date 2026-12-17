@@ -1,0 +1,75 @@
+{
+  "id": "_RZH-w4awlY",
+  "title": "I Lost My Dad, But I Never Stopped Needing Him | A Daughter's Story of Love, Loss and Memories ❤️",
+  "channel": "Laalem’s World",
+  "channel_id": "UCA5K9eFC-ThzoSUPCUuVANw",
+  "duration": 5890,
+  "views": 83,
+  "likes": 7,
+  "url": "https://www.youtube.com/watch?v=_RZH-w4awlY",
+  "license": "creative_commons",
+  "definition": "hd",
+  "made_for_kids": false,
+  "licensed_content": false,
+  "published": "2026-12-15T02:51:47Z",
+  "tags": [],
+  "audio_language": "en-GB",
+  "query": "github-flat",
+  "via": "api",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 9.0,
+  "window": {
+    "start": null,
+    "end": null,
+    "score": 9.0,
+    "cats": [],
+    "text": ""
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": true,
+  "metadata": {
+    "titles": [
+      "The moment Laalem’s World still remembers"
+    ],
+    "description": "Original clip: \"I Lost My Dad, But I Never Stopped Needing Him | A Daughter's Story of Love, Loss and Memories ❤️\" by Laalem’s World\nhttps://www.youtube.com/watch?v=_RZH-w4awlY\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  }
+}

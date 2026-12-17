@@ -88,14 +88,18 @@ def text_bands(img, region=(0.6, 1.0)):
     return n
 
 
-def analyze(path, start=None, end=None, n=12, rules=None, crop=None):
-    """crop=[cx, cy, cw] limits the subtitle check to the part we actually show (v1 panel)."""
+def analyze(path, start=None, end=None, n=12, rules=None, crop=None, layout="short"):
+    """crop=[cx, cy, cw] limits the subtitle check to the part we actually show (v1 panel).
+    layout "short": vertical panel crop (head check inside the crop); "long": full 16:9 frame."""
+    from .quality import head_check
     rules = rules or {}
     fr = sample(path, start, end, n)
     H = fr[0][1].shape[0] if fr else 1
-    face_h, with_face, subs = [], 0, 0
+    W = fr[0][1].shape[1] if fr else 1
+    face_h, with_face, subs, per_frame = [], 0, 0, []
     for _, img in fr:
         fs = faces(img)
+        per_frame.append(fs)
         if fs:
             with_face += 1
             face_h.append(max(f[3] for f in fs) / H)
@@ -115,8 +119,40 @@ def analyze(path, start=None, end=None, n=12, rules=None, crop=None):
         reasons.append(f"speaker face visible in only {with_face}/{len(fr)} sampled frames")
     if res["subtitle_share"] >= rules.get("max_subtitle_share", 0.5):
         reasons.append(f"possible burned-in subtitles ({subs}/{len(fr)} frames)")
+    hc_crop = None
+    if layout == "short" and crop and crop[0] is not None:
+        hc_crop = [crop[0], crop[1], crop[2], round(crop[2] * 610 / 780)]
+    hok, hwhy, hst = head_check(per_frame, W, H, hc_crop, rules.get("head_check"))
+    res["head_check"] = {**hst, "ok": hok}
+    reasons += hwhy
     res["ok"], res["reasons"] = not reasons, reasons
+    res["_faces"] = per_frame
     return res
+
+
+def reframe(path, start, end, rules=None, n=12):
+    """Try crops that keep the largest face's full head inside the vertical panel. Returns (crop, report)."""
+    w, h, _ = probe(path)
+    cw = int(round(w * 1170 / 1920 / 2) * 2); ch = round(cw * 610 / 780)
+    base = auto_crop(path, start, end)
+    rep = analyze(path, start, end, n, rules, base)
+    if rep["ok"] or not rep.get("head_check", {}).get("face_frames"):
+        return base, rep
+    big = [max(fs, key=lambda f: f[3]) for fs in rep["_faces"] if fs]
+    import statistics as st
+    mx = st.median(f[0] + f[2] / 2 for f in big); top = st.median(f[1] - 0.6 * f[3] for f in big)
+    tries = []
+    for cyf in (top - 0.05 * ch, top - 0.15 * ch, 0):
+        for cxf in (mx - cw / 2, mx - cw * 0.35, mx - cw * 0.65):
+            tries.append([int(min(max(0, cxf), w - cw)), int(min(max(0, cyf), h - ch)), cw])
+    for c in tries:
+        if c == base:
+            continue
+        r2 = analyze(path, start, end, n, rules, c)
+        if r2["ok"]:
+            r2["reframed_from"] = base
+            return c, r2
+    return base, rep
 
 
 def auto_crop(path, start, end, n=8):
