@@ -22,11 +22,15 @@
   },
   "pre_score": 6.5,
   "window": {
-    "start": null,
-    "end": null,
-    "score": 6.5,
-    "cats": [],
-    "text": ""
+    "start": 1064.85,
+    "end": 1118.85,
+    "score": 16.5,
+    "cats": [
+      "gratitude",
+      "turn"
+    ],
+    "text": "he took my interview and that time already two students got selected who was one of CA and one was semi qualified CA so they said Nisha you are good but the vacancy is full the next time if any vacancy is there we will call I was waiting for two months and all again I got a call from them and I said ok I am ok with the interview I will come and give the interview so I travelled to the Delhi and I gave a face to face interview in the GMR and one believe I got selected in the very next day I did an HR round and then I got selected over there it was a very proud moment for me because it is a very big organization and getting that profile which I was really looking for word and I didn't want being a fresher I got a job and in that profile it was very very proud for me yes I did it and I am very much thankful to them",
+    "text_en": "So they said, Nisha you are good, but CA, because vacancy is full, the next time if vacancy is there, we will call you. I was waiting for two months and all, again I got a call from them. And I said, yeah, okay, I am okay with the interview, I will come and give the interview. So I travelled to Delhi and I gave a face to face interview in the GMR. And we won't believe, I got selected the very next day. I did an HR round and then I got selected over there. It was a very proud moment for me because it's a very, very big organization. And getting at that profile, which I was really looking forward. And I don't want to believe, being a fresher, I got a job and in that profile it was very proud for me."
   },
   "script": {
     "hook": "",
@@ -50,7 +54,7 @@
   "no_minors_confirmed": false,
   "frames_checked": false,
   "watched_final_render": false,
-  "needs_transcript": true,
+  "needs_transcript": false,
   "metadata": {
     "titles": [
       "The moment CMA Rohan Sharma still remembers"
@@ -64,5 +68,6 @@
     ],
     "ai_disclosure": true,
     "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
-  }
+  },
+  "project": "projects/qc9N4ZjBz_w"
 }
