@@ -1,0 +1,68 @@
+{
+  "id": "ZkwSeG7OYLw",
+  "title": "Polygon Founder: How I Escaped Extreme Poverty and Built a $30 Billion Crypto Company | E151",
+  "channel": "When Shift Happens",
+  "channel_id": "UCKc3w9FKFGdBR9PIkfngzPg",
+  "duration": 3706,
+  "views": 30906,
+  "url": "https://www.youtube.com/watch?v=ZkwSeG7OYLw",
+  "license": "creative_commons",
+  "query": "from poverty to success india interview",
+  "via": "yt-dlp-flat",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 4.5,
+  "window": {
+    "start": null,
+    "end": null,
+    "score": 4.5,
+    "cats": [],
+    "text": ""
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": true,
+  "metadata": {
+    "titles": [
+      "The moment When Shift Happens still remembers"
+    ],
+    "description": "Original clip: \"Polygon Founder: How I Escaped Extreme Poverty and Built a $30 Billion Crypto Company | E151\" by When Shift Happens\nhttps://www.youtube.com/watch?v=ZkwSeG7OYLw\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  }
+}

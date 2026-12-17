@@ -1,0 +1,69 @@
+{
+  "id": "u9pFavldDyU",
+  "title": "SP Balasubrahmanyam Son SP Charan Gets Emotional Over His Father's Demise | #RIPSPBalu | Mango News",
+  "channel": "Mango News",
+  "channel_id": "UCv98nH5lII-twQqyvFVRe8Q",
+  "duration": 164,
+  "views": 6167,
+  "url": "https://www.youtube.com/watch?v=u9pFavldDyU",
+  "license": "creative_commons",
+  "query": "father last words emotional interview",
+  "via": "yt-dlp-flat",
+  "tier": "B",
+  "tier_reason": "Creative Commons BY",
+  "rights": {
+    "ok": true,
+    "tier": "B",
+    "tier_reason": "Creative Commons BY",
+    "reasons": [],
+    "flags": [
+      "news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)",
+      "frames not checked yet: burned-in subtitles, tiny faces, children in shot"
+    ]
+  },
+  "pre_score": 5.5,
+  "window": {
+    "start": null,
+    "end": null,
+    "score": 5.5,
+    "cats": [],
+    "text": ""
+  },
+  "script": {
+    "hook": "",
+    "setup": "",
+    "bridges": [],
+    "takeaway": "",
+    "check_flags": [
+      "WRITE BY HAND: no LLM key"
+    ]
+  },
+  "status": "pending_review",
+  "voice": {
+    "type": "ai_stock",
+    "engine": "kokoro"
+  },
+  "approved": false,
+  "reviewer": null,
+  "license_verified": false,
+  "facts_checked": false,
+  "ai_disclosure_decided": false,
+  "no_minors_confirmed": false,
+  "frames_checked": false,
+  "watched_final_render": false,
+  "needs_transcript": true,
+  "metadata": {
+    "titles": [
+      "The moment Mango News still remembers"
+    ],
+    "description": "Original clip: \"SP Balasubrahmanyam Son SP Charan Gets Emotional Over His Father's Demise | #RIPSPBalu | Mango News\" by Mango News\nhttps://www.youtube.com/watch?v=u9pFavldDyU\nLicence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut, English AI voice dub, captions, AI illustrations and music added by us.\n\nThe English voice is AI-generated from a translation of the original speaker, and the short illustrated inserts are AI-generated.\n\n#Shorts #TrueStory #Family #Inspiration",
+    "hashtags": [
+      "#Shorts",
+      "#TrueStory",
+      "#Family",
+      "#Inspiration"
+    ],
+    "ai_disclosure": true,
+    "ai_disclosure_note": "Set containsSyntheticMedia / tick 'Altered or synthetic content'"
+  }
+}
