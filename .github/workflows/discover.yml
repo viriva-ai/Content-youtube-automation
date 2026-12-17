@@ -38,7 +38,7 @@ jobs:
           git add -A data reports review projects || true
           git diff --cached --quiet && exit 0
           git commit -m "$COMMIT_MSG"
-          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done; echo "::error::push failed 3 times"; exit 1
 
   transcribe:
     needs: discover
@@ -65,4 +65,4 @@ jobs:
           git add -A data reports review projects || true
           git diff --cached --quiet && exit 0
           git commit -m "$COMMIT_MSG"
-          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done; echo "::error::push failed 3 times"; exit 1
