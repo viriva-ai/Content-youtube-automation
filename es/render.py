@@ -123,6 +123,13 @@ def render(project, allow_unreviewed_images=False):
     if not allow_unreviewed_images and not rv.get("all_human_ok"):
         raise SystemExit("images/review.json is not human-approved; run 'python -m es images review' and set human_ok "
                          "(or pass --preview for a private preview render)")
+    if not allow_unreviewed_images:
+        from .images import file_sha
+        rows = {r_["image"]: r_ for r_ in rv.get("images", [])}
+        for n_, _, _ in C["inserts"]:
+            want = (rows.get(n_) or {}).get("sha256")
+            if not want or file_sha(P / "images" / n_) != want:
+                raise SystemExit(f"{n_} is not the exact file a human approved (sha256 mismatch or missing); re-run images review")
     OUT = P / "out"; OUT.mkdir(exist_ok=True)
     tl = json.loads((P / "tts" / "timeline.json").read_text())
     N = int(TOTAL * SR); voice = np.zeros(N, np.float32)
@@ -148,7 +155,8 @@ def render(project, allow_unreviewed_images=False):
                f"eq=brightness=-0.18:saturation=0.7[bg{i}];[b{i}]crop={cw}:{ch}:{cx}:{cy},scale=1080:845:flags=lanczos[fg{i}];"
                f"[bg{i}][fg{i}]overlay=0:300,setsar=1[v{i}];")
     fc += "".join(f"[v{i}]" for i in range(len(SEGS))) + f"concat=n={len(SEGS)}:v=1:a=0,trim=0:{CLIP},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={END}[out]"
-    subprocess.run(f'ffmpeg -y -v error {ins} -filter_complex "{fc}" -map "[out]" -an -c:v libx264 -preset veryfast -crf 16 "{OUT}/base.mp4"', shell=True, check=True)
+    print("audio mix done; building base video", flush=True)
+    subprocess.run(f'ffmpeg -nostdin -y -v error {ins} -filter_complex "{fc}" -map "[out]" -an -c:v libx264 -preset veryfast -crf 16 "{OUT}/base.mp4"', shell=True, check=True)
     g = np.zeros((300, 1080, 4), np.uint8)
     x = np.linspace(0, 1, 1080)[None, :]; y = np.linspace(0, 1, 300)[:, None]
     c1 = np.array([255, 79, 154]); c2 = np.array([122, 47, 247]); mixc = (x * 0.75 + y * 0.25)[..., None]
@@ -187,8 +195,8 @@ def render(project, allow_unreviewed_images=False):
     INS = [tuple(i) for i in C["inserts"]]
     insimgs = {n: Image.open(P / "images" / n).convert("RGB").resize((1080, 810), Image.LANCZOS) for n, _, _ in INS}
     (OUT / "overlays.json").write_text(json.dumps({"captions": caps, "inserts": INS, "clip": CLIP, "segs": SEGS}, indent=1))
-    dec = subprocess.Popen(f'ffmpeg -v error -i "{OUT}/base.mp4" -f rawvideo -pix_fmt rgb24 -', shell=True, stdout=subprocess.PIPE)
-    enc = subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r {FPS} -i - -i "{OUT}/mix_raw.wav" '
+    dec = subprocess.Popen(f'ffmpeg -nostdin -v error -i "{OUT}/base.mp4" -f rawvideo -pix_fmt rgb24 -', shell=True, stdout=subprocess.PIPE)
+    enc = subprocess.Popen(f'ffmpeg -nostdin -y -v error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r {FPS} -i - -i "{OUT}/mix_raw.wav" '
                            f'-af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p '
                            f'-c:a aac -b:a 192k -movflags +faststart -shortest "{OUT}/final.mp4"', shell=True, stdin=subprocess.PIPE)
     fs = 1080 * 1920 * 3; fi_ = 0; last = None; NT = int(round(TOTAL * FPS))
@@ -218,6 +226,11 @@ def render(project, allow_unreviewed_images=False):
             if a <= tsec < b:
                 fr.alpha_composite(capims[c], (0, 1400))
         enc.stdin.write(fr.convert("RGB").tobytes()); fi_ += 1
-    enc.stdin.close(); enc.wait(); dec.wait()
+        if fi_ % 300 == 0:
+            print(f"  frame {fi_}/{NT}", flush=True)
+    enc.stdin.close(); enc.wait()
+    dec.stdout.close(); dec.kill(); dec.wait()  # base.mp4 can be longer than TOTAL: never block on a full pipe
+    if enc.returncode != 0:
+        raise SystemExit(f"encoder failed ({enc.returncode})")
     print("frames", fi_, "CLIP", CLIP, "->", OUT / "final.mp4")
     return OUT / "final.mp4"

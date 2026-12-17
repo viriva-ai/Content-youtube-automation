@@ -62,6 +62,6 @@ def run(dry_run=True, now=None, video_dir=None, root=ROOT):
 def next_ready(root=ROOT):
     """First approved item that passes the gate, with where its render artifact lives (for the workflow)."""
     for iid, rec, ok, _ in due(root):
-        if ok and rec.get("render", {}).get("run_id"):
+        if ok and (rec.get("render", {}).get("release") or rec.get("render", {}).get("run_id")):
             return {"item": iid, "project": rec.get("project", f"projects/{iid}"), **rec["render"]}
     return None

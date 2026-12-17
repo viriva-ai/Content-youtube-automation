@@ -1,14 +1,18 @@
 name: render
-# Manual only. Renders one APPROVED project in the v1 style and keeps the MP4 as a workflow artifact
-# (never committed). Needs the AI insert images in projects/<id>/images (commit them once the repo is
-# private) or IMAGE_API_KEY to generate them. YouTube may block the source download on GitHub runners;
-# if so, render on the box instead and upload the file as an artifact by hand.
+# Manual only. Renders one APPROVED project in the v1 style. The source (and AI insert images) come from the
+# private draft release handoff-<video id> made on the box with 'python -m es handoff <item>' (YouTube blocks
+# runner downloads; no cookies). The MP4 goes into a private draft release render-<item>, never into git and
+# never into a workflow artifact (artifacts of a public repo can be downloaded by any signed-in user).
 on:
   workflow_dispatch:
     inputs:
       item_id:
         description: "review/approved/<item_id>.json"
         required: true
+      preview:
+        description: "Allow images not yet human-approved (private preview; the gate refuses to upload it)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -22,6 +26,9 @@ jobs:
       ITEM: ${{ inputs.item_id }}
       KOKORO_DIR: models/kokoro
       IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+      PREVIEW: ${{ inputs.preview && '--preview' || '' }}
       COMMIT_MSG: "render: ${{ inputs.item_id }}"
     steps:
       - uses: actions/checkout@v4
@@ -42,33 +49,37 @@ jobs:
           mkdir -p models/kokoro
           [ -f models/kokoro/kokoro-v1.0.onnx ] || curl -sSL -o models/kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           [ -f models/kokoro/voices-v1.0.bin ] || curl -sSL -o models/kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-      - name: Source video (CC BY, never committed)
+      - name: Source video + insert images (private draft-release handoff; never committed)
         run: |
           PROJ=$(python -c "import json; print(json.load(open('review/approved/$ITEM.json'))['project'])")
-          URL=$(python -c "import json; print(json.load(open('review/approved/$ITEM.json'))['url'])")
           VID=$(python -c "import json; print(json.load(open('review/approved/$ITEM.json'))['id'])")
-          mkdir -p sources
-          yt-dlp -f "bv*[height<=1080]+ba/b[height<=1080]" --merge-output-format mp4 -o "sources/$VID.mp4" "$URL"
+          bash scripts/fetch_handoff.sh "$VID" "$PROJ"
           echo "PROJ=$PROJ" >> $GITHUB_ENV
       - run: python -m es prepare "$PROJ"
       - run: python -m es tts "$PROJ"
       - run: python -m es check-inserts "$PROJ"
       - run: python -m es images generate "$PROJ"
-      - run: python -m es render "$PROJ"
+      - run: python -m es render "$PROJ" $PREVIEW
       - run: python -m es package "$PROJ" --item "$ITEM"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: final-${{ inputs.item_id }}
-          path: ${{ env.PROJ }}/out/final.mp4
-          retention-days: 14
-      - name: Record artifact location on the review item
+      - name: Store the MP4 in a private draft release (not public, not committed)
+        run: |
+          TAG="render-$ITEM"
+          if gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null | grep -qx false; then
+            echo "::error::$TAG exists and is public; refusing"; exit 1
+          fi
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --title "render $ITEM (private draft, never publish)" --notes "Rendered by run $GITHUB_RUN_ID. Watch with sound, then set watched_final_render in review/approved/$ITEM.json."
+          cp "$PROJ/out/final.mp4" "final-$ITEM.mp4"
+          gh release upload "$TAG" "final-$ITEM.mp4" --clobber
+          ls -l "final-$ITEM.mp4"
+      - name: Record render location on the review item
         run: |
           python - <<'EOF'
           import json, os
           p = f"review/approved/{os.environ['ITEM']}.json"
           r = json.load(open(p))
-          r["render"] = {"run_id": os.environ["GITHUB_RUN_ID"], "artifact": "final-" + os.environ["ITEM"]}
-          r["watched_final_render"] = False  # a human must watch the artifact and set this to true
+          r["render"] = {"run_id": os.environ["GITHUB_RUN_ID"], "release": "render-" + os.environ["ITEM"],
+                         "asset": "final-" + os.environ["ITEM"] + ".mp4", "preview": bool(os.environ.get("PREVIEW"))}
+          r["watched_final_render"] = False  # a human must watch the MP4 with sound and set this to true
           json.dump(r, open(p, "w"), indent=2, ensure_ascii=False)
           EOF
       - name: Commit results

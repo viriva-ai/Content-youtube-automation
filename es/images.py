@@ -104,6 +104,11 @@ def validate(path, expects_person=True, rules=None):
             "size": [w0, h0], "sharpness": round(sharp, 1), "brightness": round(bright, 1), "faces": len(fs)}
 
 
+def file_sha(path):
+    import hashlib
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+
+
 def review(project, timeline=None, sheet=True):
     """Write project/images/review.json (+ review_sheet.jpg). Keeps any human fields already filled in."""
     project = pathlib.Path(project)
@@ -115,6 +120,10 @@ def review(project, timeline=None, sheet=True):
         f = project / "images" / p["image"]
         v = validate(f) if f.exists() else {"auto": "missing", "problems": ["image not generated yet"]}
         prev = old.get(p["image"], {})
+        if f.exists():
+            v["sha256"] = file_sha(f)
+            if prev.get("sha256") and prev["sha256"] != v["sha256"]:
+                prev = {**prev, "human_ok": False, "reviewer_note": "image file changed since approval: look again"}
         said = [o["text"] for o in (timeline or []) if o["start"] < p["window"][1] and o["start"] + o["dur"] > p["window"][0]]
         rows.append({**p, "spoken_line": " / ".join(said), **v,
                      "human_ok": prev.get("human_ok", False), "human_checks": prev.get("human_checks", {

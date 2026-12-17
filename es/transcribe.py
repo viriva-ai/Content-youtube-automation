@@ -25,6 +25,10 @@ def transcribe(audio_path, model_size="small"):
 
 
 def for_candidate(c, model_size="small"):
+    from .common import ROOT
+    local = ROOT / "sources" / f"{c['id']}.mp4"
+    if local.exists():  # handed-off source (see es/handoff.py); no YouTube download needed
+        return transcribe(local, model_size)
     with tempfile.TemporaryDirectory() as d:
         audio = fetch_audio(c["url"], d)
         if not audio:

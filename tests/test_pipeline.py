@@ -114,3 +114,49 @@ def test_six_slots_staggered():
     now = dt.datetime(2026, 12, 18, 10, 40, tzinfo=IST)
     assert scheduler.current_slot(cfg["slots_ist"], now) == "10:30"
     assert scheduler.current_slot(cfg["slots_ist"], now.replace(hour=12)) is None
+
+
+
+def test_title_terms_are_whole_words_and_hashtags():
+    cc = {"channel": "Small Creator", "license": "creative_commons"}
+    assert policy.classify({**cc, "title": "A strong mother's story"}, SOURCES)[0] == "B"   # 'song' must not hit 'strong'
+    assert policy.classify({**cc, "title": "new song lyrical"}, SOURCES)[0] == "X"
+    assert policy.classify({**cc, "title": "maa ki kahani #sudhanshujimaharaj"}, SOURCES)[0] == "X"
+    assert policy.classify({"channel": "Daily Status Clips", "title": "story", "license": "creative_commons"}, SOURCES)[0] == "X"
+
+
+def test_news_channels_rejected_and_off_niche_filtered():
+    c = {"id": "n", "title": "Girl cracks exam, emotional story", "channel": "Mango News", "license": "creative_commons", "duration": 600}
+    r = rights.check(c, SOURCES, NICHE)
+    assert not r["ok"] and any("news channel" in x for x in r["reasons"])
+    assert discover.off_niche({"title": "Bajaj auto rickshaw pickup problem", "pre_score": 5}, NICHE)
+    assert discover.off_niche({"title": "8 Ways Emotional Abuse Hurts You", "pre_score": 5}, NICHE)
+    assert discover.off_niche({"title": "Village to CMA: Nisha's real story", "pre_score": 0}, NICHE)
+    assert discover.off_niche({"title": "Village to CMA: Nisha's real story", "pre_score": 6.5}, NICHE) is None
+
+
+def test_gate_refuses_preview_render(tmp_path):
+    proj = tmp_path / "projects" / "p"
+    write_json(proj / "config.json", {"segs": [[0, 40, 0, 0, 100]], "inserts": [["a.jpg", 10, 12.4]]})
+    write_json(proj / "tts" / "timeline.json", [{"i": 0, "start": 0, "dur": 2, "text": "x"}])
+    write_json(proj / "images" / "review.json", {"all_human_ok": True, "images": [{"image": "a.jpg", "auto": "pass", "human_ok": True}]})
+    rec = {k: True for k in gate.REQUIRED + gate.PROJECT_REQUIRED}
+    rec.update(reviewer="me", tier="B", script={"hook": "h"}, project="projects/p", render={"preview": True})
+    write_json(tmp_path / "review" / "approved" / "i.json", rec)
+    ok, why = gate.check("i", tmp_path)
+    assert not ok and "preview" in why
+    rec["render"] = {"preview": False, "release": "render-i"}
+    write_json(tmp_path / "review" / "approved" / "i.json", rec)
+    assert gate.check("i", tmp_path)[0]
+
+
+def test_handoff_refuses_failing_licence(tmp_path, monkeypatch):
+    from es import handoff
+    info = {"id": "v", "title": "My story", "channel": "Creator", "license": "Standard YouTube License",
+            "height": 1080, "duration": 600, "webpage_url": "https://www.youtube.com/watch?v=v"}
+    runner = lambda cmd, **kw: types.SimpleNamespace(returncode=0, stdout=json.dumps(info), stderr="")
+    c, res = handoff.verify_license("https://www.youtube.com/watch?v=v", runner)
+    assert not res["ok"]
+    info["license"] = "Creative Commons Attribution license (reuse allowed)"
+    c, res = handoff.verify_license("https://www.youtube.com/watch?v=v", runner)
+    assert res["ok"], res

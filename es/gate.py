@@ -40,4 +40,6 @@ def check(item_id, base=None):
                 return False, "insert rules: " + "; ".join(errs)
         if not tl:
             return False, "no dub timeline"
+        if (rec.get("render") or {}).get("preview"):
+            return False, "render was a preview (unreviewed images); re-render without preview after image approval"
     return True, "ok"

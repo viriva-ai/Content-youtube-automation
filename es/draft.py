@@ -88,3 +88,29 @@ def run(date, transcribe=False, limit=5):
         print(f"transcribe: tried {tried}, audio fetched {fetched}")
     print(f"drafted {made} review items")
     return made
+
+
+def run_one(item_id, transcribe=True):
+    """(Re)draft ONE pending item, e.g. after its source was handed off (sources/<id>.mp4 on the runner)."""
+    niche = load_yaml("niche.yaml")
+    dest = ROOT / "review" / "pending" / f"{item_id}.json"
+    old = read_json(dest)
+    if old is None:
+        raise SystemExit(f"{item_id}: not in review/pending (approved items are never re-drafted)")
+    from .transcribe import for_candidate
+    tr = for_candidate(old) if transcribe else None
+    if tr is None:
+        raise SystemExit(f"{item_id}: no transcript (source missing and download blocked)")
+    print(f"transcribed {item_id}: language {tr['language']}, {len(tr['native'])} segments")
+    keep = {k: old[k] for k in ("id", "title", "channel", "channel_id", "duration", "views", "url", "license",
+                                 "query", "via", "tier", "tier_reason", "rights", "pre_score") if k in old}
+    item, proj = draft_item(keep, tr, niche)
+    if not item:
+        print(f"{item_id}: transcript has no emotional window inside {niche.get('window_s')} s; left as is")
+        return 0
+    if (old.get("script") or {}).get("hook"):
+        item["script"] = old["script"]
+    write_json(dest, item)
+    write_json(ROOT / "projects" / old["id"] / "config.json", proj)
+    print(f"{item_id}: window {item['window']['start']}-{item['window']['end']} s, project projects/{old['id']}")
+    return 1

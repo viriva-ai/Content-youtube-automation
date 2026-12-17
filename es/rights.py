@@ -52,8 +52,10 @@ def check(c, sources, niche=None):
         if _has(t, text):
             reasons.append(f"looks like a re-upload / third-party footage ('{t}')")
             break
-    if re.search(r"\b(news|tv|samachar|khabar)\b", _cf(c.get("channel"))):
-        flags.append("news channel: confirm the clip is their own ground report (no TV/agency/third-party footage)")
+    if re.search(r"\b(news|tv|samachar|khabar)\b", _cf(c.get("channel"))) and c.get("tier") != "A" and tier != "A":
+        # News channels mostly carry agency/TV/third-party footage and press-conference clips of other people.
+        # Rejected by default; a news channel we trust goes into tiers.A with a permissions file.
+        reasons.append("news channel (third-party footage risk; whitelist in tier A to allow)")
     if c.get("licensed_content"):
         flags.append("licensedContent=true (a Content ID partner claimed it) - confirm the uploader owns it")
     if c.get("via") != "frames":

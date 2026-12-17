@@ -1,0 +1,49 @@
+name: prepare
+# Manual. After the box handed off a pending item's source ('python -m es handoff <item>'), the runner
+# transcribes + translates it with faster-whisper, picks the emotional 30-55 s window and writes the
+# project skeleton (projects/<video id>/config.json). No YouTube download, nothing published.
+on:
+  workflow_dispatch:
+    inputs:
+      item_id:
+        description: "review/pending/<item_id>.json"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ITEM: ${{ inputs.item_id }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+      COMMIT_MSG: "prepare: transcript + project skeleton for ${{ inputs.item_id }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt faster-whisper
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Source from the private draft-release handoff
+        run: |
+          VID=$(python -c "import json; print(json.load(open('review/pending/$ITEM.json'))['id'])")
+          bash scripts/fetch_handoff.sh "$VID" ""
+      - run: python -m es draft --id "$ITEM"
+      - name: Commit results
+        run: |
+          git config user.name "pipeline-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data reports review projects || true
+          git diff --cached --quiet && exit 0
+          git commit -m "$COMMIT_MSG"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done

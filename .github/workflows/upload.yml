@@ -41,10 +41,12 @@ jobs:
         run: |
           python -m es schedule --next > next.json
           cat next.json
-          python -c "import json; d=json.load(open('next.json')); print('item='+d.get('item','')); print('run_id='+str(d.get('run_id',''))); print('artifact='+d.get('artifact','')); print('project='+d.get('project',''))" >> $GITHUB_OUTPUT
-      - name: Fetch the rendered MP4 artifact
+          python -c "import json; d=json.load(open('next.json')); print('item='+d.get('item','')); print('run_id='+str(d.get('run_id',''))); print('release='+d.get('release','')); print('asset='+d.get('asset','')); print('project='+d.get('project',''))" >> $GITHUB_OUTPUT
+      - name: Fetch the rendered MP4 (private draft release render-<item>)
         if: steps.pick.outputs.item != ''
-        run: gh run download "${{ steps.pick.outputs.run_id }}" -n "${{ steps.pick.outputs.artifact }}" -D "${{ steps.pick.outputs.project }}/out"
+        run: |
+          mkdir -p "${{ steps.pick.outputs.project }}/out"
+          gh release download "${{ steps.pick.outputs.release }}" -p "${{ steps.pick.outputs.asset }}" -O "${{ steps.pick.outputs.project }}/out/final.mp4" --clobber
       - name: Upload (private) if every lock is open
         if: steps.pick.outputs.item != ''
         run: python -m es schedule --live

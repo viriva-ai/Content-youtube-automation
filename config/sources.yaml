@@ -44,7 +44,21 @@ blocked:
     - ABP News
     - News18
     - Zee News
+  # Channel names that signal re-uploaded / compiled / scripted content (whole-word match).
+  channel_terms: [motivation, motivational, status, clips, clip, shorts, facts, fan, fans, edits, compilation, whatsapp, ringtone, bhakti, katha, pravachan, satsang, "learn english", english win]
   title_terms:
+    - learn english
+    - english through stories
+    - whatsapp status
+    - pravachan
+    - satsang
+    - katha
+    - maharaj
+    - "#shorts"
+    - animated story
+    - cartoon
+    - hindi kahani
+    - moral story
     - full movie
     - official trailer
     - song

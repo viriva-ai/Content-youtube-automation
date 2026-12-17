@@ -34,6 +34,20 @@ def api_search(query, limit, seen):
     return [ytapi.normalize(v, query) for v in ytapi.videos(ids)] if ids else []
 
 
+def off_niche(c, niche):
+    """Not a rights decision: keeps drafts to real-person story formats. A human still reviews every draft."""
+    from .policy import _term
+    t = (c.get("title") or "").casefold()
+    if not any(_term(w, t) for w in niche.get("format_terms", [])):
+        return "no story/interview word in the title"
+    bad = next((w for w in niche.get("off_niche_terms", []) if _term(w, t)), None)
+    if bad:
+        return f"title term '{bad}'"
+    if c.get("pre_score", 0) < niche.get("min_pre_score", 0):
+        return f"emotion score {c.get('pre_score')} < {niche.get('min_pre_score')}"
+    return None
+
+
 def run(runner=subprocess.run, today=None, use_api=None):
     niche, sources = load_yaml("niche.yaml"), load_yaml("sources.yaml")
     use_api = ytapi.has_key() if use_api is None else use_api
@@ -55,6 +69,9 @@ def run(runner=subprocess.run, today=None, use_api=None):
             c["tier"], c["tier_reason"] = classify(c, sources)
             c["rights"] = rights.check(c, sources, niche)
             c["pre_score"] = metadata_score((c.get("title") or "") + " " + (c.get("description") or "")[:300], niche["lexicon"])
+            why = off_niche(c, niche)
+            if c["rights"]["ok"] and why:
+                c["rights"] = {**c["rights"], "ok": False, "reasons": c["rights"]["reasons"] + ["off-niche: " + why]}
             (found if c["rights"]["ok"] else rejected).append(c)
     found.sort(key=lambda c: -c["pre_score"])
     reasons = {}

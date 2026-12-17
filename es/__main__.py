@@ -4,7 +4,7 @@ from .common import ROOT, load_yaml, read_json, write_json
 p = argparse.ArgumentParser(prog="python -m es")
 sub = p.add_subparsers(dest="cmd", required=True)
 sub.add_parser("discover")
-d = sub.add_parser("draft"); d.add_argument("--date", default=dt.date.today().isoformat()); d.add_argument("--transcribe", action="store_true"); d.add_argument("--limit", type=int, default=5)
+d = sub.add_parser("draft"); d.add_argument("--date", default=dt.date.today().isoformat()); d.add_argument("--transcribe", action="store_true"); d.add_argument("--limit", type=int, default=5); d.add_argument("--id", help="re-draft one pending item from its handed-off source")
 rt = sub.add_parser("rights", help="rights screen for a yt-dlp info.json"); rt.add_argument("info_json", nargs="+")
 fr = sub.add_parser("frames", help="tiny-face / burned-subtitle check"); fr.add_argument("video"); fr.add_argument("--start", type=float); fr.add_argument("--end", type=float); fr.add_argument("--crop", help="cx,cy,cw")
 pr = sub.add_parser("prepare", help="fill crop boxes in a project from its source video"); pr.add_argument("project")
@@ -18,12 +18,17 @@ g = sub.add_parser("gate"); g.add_argument("item_id")
 sc = sub.add_parser("schedule"); sc.add_argument("--live", action="store_true", help="really upload (still needs all three locks)"); sc.add_argument("--video-dir"); sc.add_argument("--next", action="store_true", help="print the next ready item as JSON")
 an = sub.add_parser("analytics"); an.add_argument("--handle"); an.add_argument("--benchmark")
 r = sub.add_parser("report"); r.add_argument("--handle")
+ho = sub.add_parser("handoff", help="box side: verify licence, download source, park it in a private draft release"); ho.add_argument("item_id"); ho.add_argument("--no-images", action="store_true"); ho.add_argument("--skip-download", action="store_true")
 a = p.parse_args()
 
 if a.cmd == "discover":
     from . import discover; discover.run()
 elif a.cmd == "draft":
-    from . import draft; draft.run(a.date, a.transcribe, a.limit)
+    from . import draft
+    if a.id:
+        draft.run_one(a.id)
+    else:
+        draft.run(a.date, a.transcribe, a.limit)
 elif a.cmd == "rights":
     from . import rights
     S, N = load_yaml("sources.yaml"), load_yaml("niche.yaml")
@@ -105,3 +110,5 @@ elif a.cmd == "analytics":
     from . import analytics; analytics.run(a.handle, a.benchmark)
 elif a.cmd == "report":
     from . import report; report.run(a.handle)
+elif a.cmd == "handoff":
+    from . import handoff; handoff.run(a.item_id, images=not a.no_images, skip_download=a.skip_download)
