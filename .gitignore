@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
+pyvenv/
 .pytest_cache/
 # media never goes into this public repo
 sources/
