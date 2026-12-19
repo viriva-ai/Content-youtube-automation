@@ -1,0 +1,35 @@
+Felt Stories background music: royalty-free, CC0 1.0 (public domain dedication)
+=============================================================================
+
+All three tracks come from FreePD.com, which released its whole catalogue under the
+Creative Commons CC0 1.0 Universal Public Domain Dedication ("This music is all licensed
+CC0 1.0 Universal Public Domain Dedication"; FreePD also answers "Can I use this music on
+YouTube? Yes."). FreePD has since closed; the files were taken from the Internet Archive
+mirror of the FreePD catalogue.
+
+Licence text:      https://creativecommons.org/publicdomain/zero/1.0/
+FreePD legal note: https://web.archive.org/web/2024id_/https://freepd.com/  (Legal section: "This music is all licensed CC0 1.0 Universal Public Domain Dedication")
+Archive mirror:    https://archive.org/details/freepd
+
+Tracks (re-encoded to Ogg Vorbis ~130-140 kbps, metadata stripped, no other changes):
+
+1. emotional_piano.ogg  - "Emotional Piano" by Rafael Krux (CinematicWaves.com)
+   Source: https://archive.org/download/freepd/Page2/Emotional%20Piano.mp3
+   Original on FreePD: https://freepd.com/Page2/music/Emotional%20Piano.mp3 (archived 2022-03-06)
+   Original MD5: 984309b656549cbc9826dde15dc4e1b4
+   Licence: CC0 1.0
+
+2. nostalgic_piano.ogg  - "Nostalgic Piano"
+   Source: https://archive.org/download/freepd/romantic/Nostalgic%20Piano.mp3
+   Original on FreePD: https://freepd.com/music/Nostalgic%20Piano.mp3 (listed on the FreePD "Romantic Sentimental" page, archived)
+   Original MD5: c7be31e80970799e3c7e07660901575b
+   Licence: CC0 1.0
+
+3. lovely_piano_song.ogg - "Lovely Piano Song" by Rafael Krux
+   Source: https://archive.org/download/freepd/romantic/Lovely%20Piano%20Song.mp3
+   Original on FreePD: https://freepd.com/music/Lovely%20Piano%20Song.mp3 (listed on the FreePD "Romantic Sentimental" page, archived)
+   Original MD5: cfcb003fc000a93ece1429ed0cf06289
+   Licence: CC0 1.0
+
+No attribution is required. The track for each video is chosen deterministically from the
+source video id (es/render.pick_track); a project can force one with "music": "<file name>" in config.json.

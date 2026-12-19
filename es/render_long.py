@@ -3,13 +3,13 @@
 Layout 1920x1080: real footage full frame (scaled, letterboxed if the source is not 16:9); hook title card on a dark
 gradient for the first TITLE_S seconds (upper area, never over the captions); English captions in the bottom band
 (y ~ 905-1015); source credit bottom-right (y ~ 1040); short painted inserts (2.0-2.6 s, <= 27 % of the video) shown
-at 1440x1080 centred on black with an 8 % slow zoom and 0.2 s fades, captions stay on top; 2.5 s darkened ending
-with a closing caption. Audio: Kokoro English dub + generated piano/pad with ducking, loudnorm -14 (same as Shorts).
+at 1440x1080 centred on black with an 8 % slow zoom and 0.2 s fades, captions stay on top (bold, centred, high contrast); footage gets a saturated cinematic grade; 2.5 s darkened ending
+with a closing caption. Audio: Kokoro English dub + real CC0 emotional piano from assets/music with ducking, loudnorm -14 (same as Shorts).
 Images must pass the automatic checks (es/images.validate: size, sharpness, head-in-frame, OCR lettering/watermark).
 """
 import json, subprocess
 from . import inserts as insert_rules
-from .render import _load, _music, _font, END, FPS, SR
+from .render import _load, _music, _font, warm_voice, mix_audio, GRADE, END, FPS, SR
 
 W, H = 1920, 1080
 TITLE_S = 4.5
@@ -38,17 +38,15 @@ def render_long(project):
         if sr != SR:
             x = np.linspace(0, len(a) - 1, int(len(a) * SR / sr)); a = np.interp(x, np.arange(len(a)), a).astype(np.float32)
         s = int(o["start"] * SR); voice[s:s + len(a)] += a[:N - s]
+    voice = warm_voice(voice)
     voice /= (np.abs(voice).max() + 1e-9); voice *= 0.9
-    music = _music(N, TOTAL, C)
-    fade = np.ones(N, np.float32); fi = int(1.0 * SR); fade[:fi] = np.linspace(0, 1, fi); fo = int(2.5 * SR); fade[-fo:] = np.linspace(1, 0, fo)
-    env = np.convolve(np.abs(voice), np.ones(2400) / 2400, mode="same"); duck = np.where(env > 0.01, 0.10, 0.20)
-    duck = np.convolve(duck, np.ones(4800) / 4800, mode="same")
-    mix = voice + music * duck * fade; mix /= np.abs(mix).max() + 1e-9; mix *= 0.95
-    sf.write(str(OUT / "mix_raw.wav"), np.stack([mix, mix], 1), SR)
+    music = _music(N, TOTAL, C, P)
+    mix = mix_audio(voice, music, CLIP, short=False)
+    sf.write(str(OUT / "mix_raw.wav"), mix, SR)
     SRC = C["_src"]
     ins = " ".join(f"-ss {sg[0]} -t {sg[1] - sg[0]:.3f} -i '{SRC}'" for sg in C["segs"])
     fc = "".join(f"[{i}:v]fps={FPS},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=decrease,"
-                 f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,setsar=1[v{i}];" for i in range(len(C["segs"])))
+                 f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2," + GRADE + f",setsar=1[v{i}];" for i in range(len(C["segs"])))
     fc += "".join(f"[v{i}]" for i in range(len(C["segs"]))) + f"concat=n={len(C['segs'])}:v=1:a=0,trim=0:{CLIP},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={END}[out]"
     print("audio mix done; building base video", flush=True)
     subprocess.run(f'ffmpeg -nostdin -y -v error {ins} -filter_complex "{fc}" -map "[out]" -an -c:v libx264 -preset veryfast -crf 17 "{OUT}/base.mp4"', shell=True, check=True)
@@ -90,7 +88,7 @@ def render_long(project):
     fcred = _font(26, False)
     credit = Image.new("RGBA", (W, 50), (0, 0, 0, 0)); dcr = ImageDraw.Draw(credit)
     ct = C["credit"]; dcr.text((W - 30 - dcr.textlength(ct, font=fcred), 10), ct, font=fcred, fill=(255, 255, 255, 200))
-    fcap = _font(54)
+    fcap = _font(58)
     band = np.zeros((190, W, 4), np.uint8); band[..., 3] = (np.linspace(0, 150, 190)[:, None]).astype(np.uint8)
     capband = Image.fromarray(band, "RGBA")
 
@@ -100,7 +98,9 @@ def render_long(project):
         if dd.textlength(text, font=fcap) > 1700:
             ws = text.split(); h = len(ws) // 2; ls = [" ".join(ws[:h]), " ".join(ws[h:])]
         for j, l in enumerate(ls):
-            dd.text(((W - dd.textlength(l, font=fcap)) / 2, 8 + j * 66), l, font=fcap, fill="white", stroke_width=5, stroke_fill="black")
+            x = (W - dd.textlength(l, font=fcap)) / 2
+            dd.text((x + 4, 8 + j * 66 + 5), l, font=fcap, fill=(0, 0, 0, 190), stroke_width=7, stroke_fill=(0, 0, 0, 190))
+            dd.text((x, 8 + j * 66), l, font=fcap, fill="white", stroke_width=7, stroke_fill=(8, 8, 8))
         return im
     caps = []
     for o in tl:
@@ -120,7 +120,7 @@ def render_long(project):
     insimgs = {n: Image.open(P / "images" / n).convert("RGB").resize((1440, 1080), Image.LANCZOS) for n, _, _ in INS}
     (OUT / "overlays.json").write_text(json.dumps({"captions": caps, "inserts": INS, "clip": CLIP, "segs": C["segs"],
                                                    "format": "long", "title_card_s": TITLE_S, "title_card_box": [name, *box], "title_card_face_overlap": overlap,
-                                                   "caption_box": [0, 890, W, 150], "credit_box": [0, 1030, W, 50]}, indent=1))
+                                                   "caption_box": [0, 890, W, 150], "caption_align": "centered", "music_track": C.get("_music_track"), "color_grade": GRADE, "credit_box": [0, 1030, W, 50]}, indent=1))
     dec = subprocess.Popen(f'ffmpeg -nostdin -v error -i "{OUT}/base.mp4" -f rawvideo -pix_fmt rgb24 -', shell=True, stdout=subprocess.PIPE)
     enc = subprocess.Popen(f'ffmpeg -nostdin -y -v error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -i "{OUT}/mix_raw.wav" '
                            f'-af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p '

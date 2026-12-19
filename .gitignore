@@ -32,3 +32,6 @@ ready_to_upload/
 # local visual QA frames
 review/qa/
 projects/*/images/review_sheet.jpg
+
+# music assets (CC0, see assets/music/LICENCE.txt) are committed on purpose
+!assets/music/*.ogg

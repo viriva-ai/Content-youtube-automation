@@ -7,15 +7,20 @@ Project layout (projects/<id>/):
   tts/          Kokoro lines + timeline.json          (stage: tts)
   out/          base.mp4, mix_raw.wav, final.mp4       (stage: render)  - never committed
 Style: 1080x1920, pink-purple band left empty because YouTube Shorts CC sits on top, hook title in the
-lower black area at y=1170, 1080x845 speaker panel at y=300 over a blurred copy, captions at
-y=1460, credit at y=1840, 1080x600 letterboxed inserts at y=540 so they end above the hook title, with 8% slow zoom and 0.2 s fades,
-generated Am-F-C-G piano/pad with ducking, 2.5 s held ending with darken + closing caption, loudnorm -14.
+lower black area at y=1170, 1080x845 speaker panel at y=300 over a blurred copy (saturated cinematic grade), bold
+captions centred on the frame middle (CAPTION_CY=980, on a soft dark plate), credit at y=1840, 1080x600 letterboxed
+inserts at y=540 so they end above the hook title, with 8% slow zoom and 0.2 s fades,
+real CC0 emotional piano music from assets/music (fallback: generated Am-F-C-G piano/pad) with ducking and an ending
+swell, 2.5 s held ending with darken + closing caption, loudnorm -14.
 """
-import glob, json, os, pathlib, subprocess
+import glob, hashlib, json, os, pathlib, re, subprocess
 from .common import ROOT
 from . import inserts as insert_rules
 
 END = 2.5; FPS = 30; SR = 48000
+CAPTION_CY = 980          # vertical centre of the spoken captions (frame middle); top 300 px stays empty for Shorts CC
+MUSIC_DIR = ROOT / "assets" / "music"
+GRADE = "eq=saturation=1.25:contrast=1.08:brightness=0.02,colorbalance=rs=0.04:bs=-0.04:rm=0.02:bm=-0.02"
 
 
 def _load(project):
@@ -53,6 +58,7 @@ def tts(project):
     for i, ln in enumerate(L):
         s, e, spk, txt = ln[:4]; say = ln[4] if len(ln) > 4 else txt
         v, sp = C["voices"][spk]
+        sp = paced_speed(sp)
         ms, me = _map(offs, s), _map(offs, e)
         nxt = _map(offs, L[i + 1][0]) if i + 1 < len(L) else me
         start = max(ms, prev_end + 0.12)
@@ -60,10 +66,10 @@ def tts(project):
         avail = min(avail, CLIP - start) if i + 1 == len(L) else avail
         avail = max(avail, 0.25)  # overlapping Whisper lines can leave no room; speed then caps at 1.3
         for _ in range(4):
-            a, sr = k.create(say, voice=v, speed=sp, lang="en-us"); a = trim(a, sr); d = len(a) / sr
+            a, sr = speak(k, say, v, sp, trim); d = len(a) / sr
             if d <= avail or sp >= 1.3:
                 break
-            sp = min(1.3, sp * d / avail * 1.02)
+            sp = min(1.3, max(sp + 0.01, sp * d / avail * 1.02))
         sf.write(str(TT / f"l{i:02d}.wav"), a, sr)
         out.append({"i": i, "spk": spk, "voice": v, "speed": round(sp, 3), "start": round(start, 3), "dur": round(d, 3),
                     "slot_end": round(me, 3), "text": txt, "src": [s, e]})
@@ -73,7 +79,51 @@ def tts(project):
     return out
 
 
-def _music(N, TOTAL, C):
+def paced_speed(sp):
+    """Measured, emotional base pacing: ~0.94x of the configured speed, kept inside 0.92-0.96 when the
+    configured speed is around natural (and always inside Kokoro's 0.5..2.0 guard)."""
+    sp = float(sp)
+    if sp >= 0.92:
+        sp = min(0.96, max(0.92, sp * 0.94)) if sp <= 1.02 else sp * 0.94
+    return round(min(2.0, max(0.5, sp)), 3)
+
+
+_CLAUSE = re.compile(r"(\.{3}|\u2026|[.!?;:\u2014\u2013]|,(?=\s))\s*")
+_PAUSE_S = {"...": 0.34, "\u2026": 0.34, ".": 0.26, "!": 0.26, "?": 0.26, ";": 0.18, ":": 0.16, "\u2014": 0.2, "\u2013": 0.18, ",": 0.11}
+
+
+def split_clauses(text):
+    """[(clause_text, pause_after_s)]: natural micro-pauses at sentence ends, ellipses, dashes, semicolons, commas."""
+    out, pos = [], 0
+    for m in _CLAUSE.finditer(text):
+        piece = text[pos:m.end()].strip()
+        if piece:
+            out.append([piece, _PAUSE_S.get(m.group(1), 0.15)])
+        pos = m.end()
+    tail = text[pos:].strip()
+    if tail:
+        out.append([tail, 0.0])
+    if not out:
+        out = [[text, 0.0]]
+    out[-1][1] = 0.0
+    return [tuple(x) for x in out]
+
+
+def speak(k, say, voice, speed, trim):
+    """Kokoro synthesis clause by clause with short silences between clauses (same voice/speed)."""
+    import numpy as np
+    parts = split_clauses(say)
+    chunks, sr = [], 24000
+    for j, (piece, pause) in enumerate(parts):
+        a, sr = k.create(piece, voice=voice, speed=speed, lang="en-us")
+        a = trim(np.asarray(a, np.float32), sr)
+        chunks.append(a)
+        if pause and j + 1 < len(parts):
+            chunks.append(np.zeros(int(pause * sr), np.float32))
+    return (np.concatenate(chunks) if chunks else np.zeros(1, np.float32)), sr
+
+
+def _synth_music(N, TOTAL, C):
     import numpy as np
 
     def note(f, dur, amp=1.0):
@@ -103,6 +153,129 @@ def _music(N, TOTAL, C):
         kk = int(dl * SR); rev[kk:] += mus[:-kk] * g
     music = rev + pad
     return music / (np.abs(music).max() + 1e-9)
+
+
+
+def music_tracks():
+    if not MUSIC_DIR.is_dir():
+        return []
+    return sorted(p for p in MUSIC_DIR.iterdir() if p.suffix.lower() in (".ogg", ".mp3", ".m4a", ".wav", ".flac"))
+
+
+def pick_track(C, P=None):
+    """Deterministic per project: the same project always gets the same track, different projects rotate."""
+    tracks = music_tracks()
+    if not tracks:
+        return None
+    if C.get("music"):
+        for t in tracks:
+            if t.name == C["music"] or t.stem == C["music"]:
+                return t
+    key = str((C.get("source_meta") or {}).get("id") or (P.name if P is not None else C.get("src", "")))
+    return tracks[int(hashlib.sha1(key.encode()).hexdigest(), 16) % len(tracks)]
+
+
+def _decode(path):
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+    # trim quiet lead-in and the faded tail so loop joins do not dip
+    hop = int(0.1 * SR)
+    n = len(a) // hop
+    if n > 20:
+        db = 20 * np.log10(np.sqrt((a[:n * hop].reshape(n, hop, 2) ** 2).mean((1, 2))) + 1e-9)
+        loud = db > np.median(db) - 12
+        idx = np.where(loud)[0]
+        if len(idx):
+            a = a[idx[0] * hop:(idx[-1] + 1) * hop]
+    return a
+
+
+def _music(N, TOTAL, C, project=None):
+    """Real CC0 emotional piano from assets/music (stereo, looped with 2 s equal-power crossfades);
+    the generated piano/pad is only a fallback when assets/music has no audio files.
+    Returns float32 (N, 2)."""
+    import numpy as np
+    track = pick_track(C, project)
+    a = None
+    if track is not None:
+        try:
+            a = _decode(track)
+        except Exception as ex:  # unreadable file -> fallback, never crash a render
+            print("music decode failed, using generated fallback:", ex)
+    if a is None or len(a) < SR:
+        m = _synth_music(N, TOTAL, C)
+        C["_music_track"] = "generated_fallback"
+        return np.stack([m, m], 1)
+    xf = int(2.0 * SR)
+    if len(a) >= N:
+        out = a[:N].copy()
+        fo = min(int(1.5 * SR), N)  # ease the cut at the end of a track that is longer than the video
+        out[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)[:, None] ** 0.7
+    else:
+        fi = min(int(0.4 * SR), len(a) // 4)  # short fade-in of the trimmed start (the mix also fades in over 1 s)
+        a[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)[:, None]
+        fo = min(int(0.6 * SR), len(a) // 4)
+        a[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)[:, None]
+        out = a.copy()
+        while len(out) < N:
+            x = min(xf, len(out) // 2, len(a) // 2)
+            t = np.linspace(0, np.pi / 2, x, dtype=np.float32)[:, None]
+            join = out[-x:] * np.cos(t) + a[:x] * np.sin(t)
+            out = np.concatenate([out[:-x], join, a[x:]])
+        out = out[:N]
+    rms = float(np.sqrt(np.mean(out ** 2))) + 1e-9
+    out = out / rms * 0.10  # consistent bed level across tracks before ducking
+    pk = float(np.abs(out).max())
+    if pk > 0.9:
+        out *= 0.9 / pk
+    C["_music_track"] = track.name
+    return out.astype(np.float32)
+
+
+def warm_voice(voice):
+    """Gentle cleanup/warmth for the Kokoro voice: high-pass 80 Hz, light low warmth, soft compression."""
+    import numpy as np, soundfile as sf, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        src, dst = pathlib.Path(d) / "v.wav", pathlib.Path(d) / "w.wav"
+        sf.write(str(src), voice, SR)
+        af = ("highpass=f=80,bass=g=2.5:f=180:w=0.6,treble=g=-1.5:f=7500,"
+              "acompressor=threshold=0.125:ratio=2.5:attack=8:release=160:makeup=1.6")
+        subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", str(src), "-af", af, "-ar", str(SR), str(dst)], check=True)
+        w, _ = sf.read(str(dst), dtype="float32")
+    if w.ndim == 2:
+        w = w.mean(1)
+    if len(w) < len(voice):
+        w = np.concatenate([w, np.zeros(len(voice) - len(w), np.float32)])
+    return w[:len(voice)].astype(np.float32)
+
+
+def mix_audio(voice, music, CLIP, short=True):
+    """Voice + music: music quiet under speech, lifts in pauses, swells through the 2.5 s held ending, then fades."""
+    import numpy as np
+    N = len(voice)
+    if music.ndim == 1:
+        music = np.stack([music, music], 1)
+    env = np.convolve(np.abs(voice), np.ones(2400) / 2400, mode="same")
+    under, pause = (0.24, 0.46) if short else (0.20, 0.42)
+    duck = np.where(env > 0.008, under, pause).astype(np.float32)
+    k = np.hanning(int(0.25 * SR)); k /= k.sum()
+    duck = np.convolve(duck, k, mode="same").astype(np.float32)
+    gain = np.ones(N, np.float32)
+    fi = int(1.0 * SR); gain[:fi] = np.linspace(0, 1, fi)
+    c0 = min(N, int(CLIP * SR))
+    if c0 < N:  # ending swell: rise to ~1.8x over the held ending
+        n_end = N - c0
+        rise = min(n_end, int(1.6 * SR))  # swell up over the first ~1.6 s of the held ending, hold, fade at the very end
+        g = np.ones(n_end, np.float32); g[:rise] = np.linspace(1.0, 2.0, rise)
+        g[rise:] = 2.0
+        gain[c0:] *= g
+    fo = int(0.7 * SR); gain[-fo:] *= np.linspace(1, 0, fo).astype(np.float32) ** 1.5
+    st = np.stack([voice, voice], 1)
+    mix = st + music[:N] * (duck * gain)[:, None]
+    mix /= np.abs(mix).max() + 1e-9
+    return (mix * 0.95).astype(np.float32)
 
 
 def _font(sz, bold=True):
@@ -152,13 +325,11 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
         if sr != SR:
             x = np.linspace(0, len(a) - 1, int(len(a) * SR / sr)); a = np.interp(x, np.arange(len(a)), a).astype(np.float32)
         s = int(o["start"] * SR); voice[s:s + len(a)] += a[:N - s]
+    voice = warm_voice(voice)
     voice /= (np.abs(voice).max() + 1e-9); voice *= 0.9
-    music = _music(N, TOTAL, C)
-    fade = np.ones(N, np.float32); fi = int(1.0 * SR); fade[:fi] = np.linspace(0, 1, fi); fo = int(2.5 * SR); fade[-fo:] = np.linspace(1, 0, fo)
-    env = np.convolve(np.abs(voice), np.ones(2400) / 2400, mode="same"); duck = np.where(env > 0.01, 0.13, 0.22)
-    duck = np.convolve(duck, np.ones(4800) / 4800, mode="same")
-    mix = voice + music * duck * fade; mix /= np.abs(mix).max() + 1e-9; mix *= 0.95
-    sf.write(str(OUT / "mix_raw.wav"), np.stack([mix, mix], 1), SR)
+    music = _music(N, TOTAL, C, P)
+    mix = mix_audio(voice, music, CLIP, short=True)
+    sf.write(str(OUT / "mix_raw.wav"), mix, SR)
     SEGS = C["segs"]; SRC = C["_src"]
     ins = " ".join(f"-ss {sg[0]} -t {sg[1] - sg[0]:.3f} -i '{SRC}'" for sg in SEGS)
     fc = ""
@@ -166,7 +337,7 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
         ch = round(cw * 610 / 780)
         bgsrc = f"crop={cw}:{ch}:{cx}:{cy}," if opt else ""
         fc += (f"[{i}:v]fps={FPS},setpts=PTS-STARTPTS,split[a{i}][b{i}];[a{i}]{bgsrc}scale=-2:1920,crop=1080:1920,boxblur=30:3,"
-               f"eq=brightness=-0.18:saturation=0.7[bg{i}];[b{i}]crop={cw}:{ch}:{cx}:{cy},scale=1080:845:flags=lanczos[fg{i}];"
+               f"eq=brightness=-0.18:saturation=0.7[bg{i}];[b{i}]crop={cw}:{ch}:{cx}:{cy},scale=1080:845:flags=lanczos," + GRADE + f"[fg{i}];"
                f"[bg{i}][fg{i}]overlay=0:300,setsar=1[v{i}];")
     fc += "".join(f"[v{i}]" for i in range(len(SEGS))) + f"concat=n={len(SEGS)}:v=1:a=0,trim=0:{CLIP},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={END}[out]"
     print("audio mix done; building base video", flush=True)
@@ -185,16 +356,31 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
     credit = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); dc = ImageDraw.Draw(credit); fc_ = _font(26, False)
     ct = C["credit"]; assert dc.textlength(ct, font=fc_) < 1060, "credit line too long"
     dc.text(((1080 - dc.textlength(ct, font=fc_)) / 2, 14), ct, font=fc_, fill=(255, 255, 255, 190))
-    fcap = _font(70)
+    fcap = _font(74)
 
     def cap_img(text):
-        im = Image.new("RGBA", (1080, 200), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
+        from PIL import ImageFilter
+        H_ = 260
+        im = Image.new("RGBA", (1080, H_), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
         words = text.split(); lines = [text]
-        if dd.textlength(text, font=fcap) > 980:
+        if dd.textlength(text, font=fcap) > 940:
             h = len(words) // 2; lines = [" ".join(words[:h]), " ".join(words[h:])]
+        lh = 92
+        widths = [dd.textlength(l, font=fcap) for l in lines]
+        top = (H_ - lh * len(lines)) // 2
+        # soft dark plate behind the text so it reads over bright footage and over AI inserts
+        plate = Image.new("RGBA", im.size, (0, 0, 0, 0)); dp = ImageDraw.Draw(plate)
+        pw = min(1040, max(widths) + 90)
+        dp.rounded_rectangle(((1080 - pw) / 2, top - 14, (1080 + pw) / 2, top + lh * len(lines) + 18), 34, fill=(0, 0, 0, 120))
+        plate = plate.filter(ImageFilter.GaussianBlur(10))
+        im.alpha_composite(plate)
+        shadow = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(shadow)
         for j, l in enumerate(lines):
-            w = dd.textlength(l, font=fcap); dd.text(((1080 - w) / 2, 10 + j * 88), l, font=fcap, fill="white", stroke_width=6, stroke_fill="black")
-        return im
+            ds.text(((1080 - widths[j]) / 2 + 5, top + j * lh + 7), l, font=fcap, fill=(0, 0, 0, 210), stroke_width=7, stroke_fill=(0, 0, 0, 210))
+        im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(4)))
+        for j, l in enumerate(lines):
+            dd.text(((1080 - widths[j]) / 2, top + j * lh), l, font=fcap, fill="white", stroke_width=7, stroke_fill=(10, 10, 10))
+        return im, H_
     caps = []
     for o in tl:
         words = o["text"].split(); chunks = []; cur = []
@@ -209,9 +395,14 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
             dur = o["dur"] * (len(c) + 2) / tot; caps.append((t_, t_ + dur, c)); t_ += dur
     caps.append((CLIP + 0.3, TOTAL, C["closing"]))
     capims = {c: cap_img(c) for _, _, c in caps}
+    CAP_TOP = CAPTION_CY - 130
     INS = [tuple(i) for i in C["inserts"]]
     insimgs = {n: Image.open(P / "images" / n).convert("RGB").resize((1080, 600), Image.LANCZOS) for n, _, _ in INS}
-    (OUT / "overlays.json").write_text(json.dumps({"captions": caps, "inserts": INS, "clip": CLIP, "segs": SEGS}, indent=1))
+    (OUT / "overlays.json").write_text(json.dumps({"captions": caps, "inserts": INS, "clip": CLIP, "segs": SEGS,
+                                                   "caption_box": [0, CAP_TOP, 1080, 260], "caption_center_y": CAPTION_CY,
+                                                   "caption_layout": "centered", "hook_y": 1170, "insert_box": [0, 540, 1080, 600],
+                                                   "top_cc_band_px": 300, "music_track": C.get("_music_track"),
+                                                   "color_grade": GRADE}, indent=1))
     dec = subprocess.Popen(f'ffmpeg -nostdin -v error -i "{OUT}/base.mp4" -f rawvideo -pix_fmt rgb24 -', shell=True, stdout=subprocess.PIPE)
     enc = subprocess.Popen(f'ffmpeg -nostdin -y -v error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r {FPS} -i - -i "{OUT}/mix_raw.wav" '
                            f'-af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p '
@@ -241,7 +432,7 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
         fr.alpha_composite(band, (0, 0)); fr.alpha_composite(title_im, (0, 1170)); fr.alpha_composite(credit, (0, 1840))
         for a, b, c in caps:
             if a <= tsec < b:
-                fr.alpha_composite(capims[c], (0, 1460))
+                fr.alpha_composite(capims[c][0], (0, CAP_TOP))
         enc.stdin.write(fr.convert("RGB").tobytes()); fi_ += 1
         if fi_ % 300 == 0:
             print(f"  frame {fi_}/{NT}", flush=True)
