@@ -82,7 +82,8 @@ def test_strict_window_still_preferred():
 
 
 def test_pitch_borderline_only_when_clearly_leaning(monkeypatch):
-    import numpy as np
+    import pytest
+    np = pytest.importorskip("numpy")
     from es import quality
     def fake_audio(values):
         def run(*a, **k):
