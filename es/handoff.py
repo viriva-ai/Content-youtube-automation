@@ -10,7 +10,7 @@ images, which are also kept out of git while the repo is public).
 """
 import json, pathlib, subprocess, sys
 from .common import ROOT, load_yaml, read_json
-from . import rights
+from . import rights, ytdlp
 
 TAG = "handoff-{vid}"
 
@@ -25,8 +25,9 @@ def find_item(item_id, root=ROOT):
 
 def verify_license(url, runner=subprocess.run):
     """Full yt-dlp info (description, licence, height) -> automated rights screen. Refuses a failing source."""
-    r = runner(["yt-dlp", "-J", "--no-playlist", url], capture_output=True, text=True, timeout=300)
+    r = runner(ytdlp.cmd("-J", "--no-playlist", url), capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
+        ytdlp.note_result(r.stderr, False)
         raise SystemExit("could not read the source page: " + (r.stderr or "")[-300:])
     info = json.loads(r.stdout)
     c = rights.from_ytdlp(info)
@@ -48,8 +49,8 @@ def run(item_id, images=True, skip_download=False, runner=subprocess.run, root=R
     src = root / "sources" / f"{vid}.mp4"
     if not src.exists() and not skip_download:
         src.parent.mkdir(exist_ok=True)
-        runner(["yt-dlp", "-f", "bv*[height<=1080]+ba/b[height<=1080]", "--merge-output-format", "mp4",
-                "-o", str(src), url], check=True, timeout=1800)
+        runner(ytdlp.cmd("-f", "bv*[height<=1080]+ba/b[height<=1080]", "--merge-output-format", "mp4",
+                "-o", str(src), url), check=True, timeout=1800)
     files = [src.resolve()]
     proj = rec.get("project")
     if images and proj:

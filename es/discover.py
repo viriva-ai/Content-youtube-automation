@@ -29,7 +29,8 @@ def search(query, limit, cc=True, runner=subprocess.run, sp=None):
         url += "&sp=" + sp
     elif cc:
         url += "&sp=" + CC_FILTER
-    cmd = ["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(limit), url]
+    from .ytdlp import cmd as _yt
+    cmd = _yt("--flat-playlist", "-J", "--playlist-end", str(limit), url)
     r = runner(cmd, capture_output=True, text=True, timeout=180)
     if r.returncode != 0 or not r.stdout.strip():
         print("search failed:", query, (r.stderr or "")[-200:])

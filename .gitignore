@@ -35,3 +35,8 @@ projects/*/images/review_sheet.jpg
 
 # music assets (CC0, see assets/music/LICENCE.txt) are committed on purpose
 !assets/music/*.ogg
+
+# local production caches (23 Dec 2026)
+projects/*/transcript.json
+projects/*/audio.*
+data/yt_cooldown.json

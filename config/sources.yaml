@@ -70,8 +70,11 @@ discovery:
   max_results_per_query: 25
 rights:
   min_height: 720            # reject below 720p
-  min_face_h: 0.09           # reject if the speaker's face is under 9% of frame height (webcam / wide shots)
-  min_face_share: 0.4        # face must be visible in >=40% of sampled frames of the window we use
+  min_face_h: 0.08           # reject if the speaker's face is under 8% of frame height (webcam / wide shots); was 0.09 until 23 Dec 2026
+  min_face_share: 0.33       # face must be visible in >=33% of sampled frames of the window we use (was 0.40 until 23 Dec 2026)
+  head_check:                # es/quality.head_check, slightly relaxed 23 Dec 2026 (badly cropped heads still fail)
+    max_cut_share: 0.3         # was 0.2: share of face frames where a head is cut by the crop/frame edge
+    max_two_person_share: 0.45 # was 0.3: share of frames with two similar-size faces in the vertical crop
   max_subtitle_share: 0.5    # >=50% of frames with caption-like bands in the lower 40% = burned-in subtitles
   minor_terms: [child, children, kid, kids, baby, minor, schoolgirl, school girl, schoolboy, school boy, class 5, class 6, class 7, class 8, class 9, class 10, orphan, "बच्चा", "बच्चे", "बच्ची", "नाबालिग", "मासूम", "अनाथ"]
   reupload_terms: [copyright disclaimer, fair use, all rights reserved, reupload, re-upload, credit goes to, credits to, "news18", "aaj tak", "abp news", "zee news", "ndtv", "republic bharat", "tv9", compilation]

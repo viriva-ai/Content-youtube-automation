@@ -158,6 +158,16 @@ def speaker_gender(media, start, end, male_hz=150, female_hz=175):
         return "unsure", 0.0, len(f)
     med = float(np.median(f))
     g = "male" if med < male_hz else "female" if med > female_hz else "unsure"
+    if g == "unsure":
+        # Slightly relaxed 23 Dec 2026: a borderline median is resolved only when the voiced frames clearly lean
+        # one way (>= 55 % clearly male / clearly female, and >= 1.6x the other side). Mixed / two-speaker audio
+        # stays "unsure" and is still rejected, so no voice is guessed.
+        f = np.asarray(f)
+        m_share, f_share = float((f < male_hz).mean()), float((f > female_hz).mean())
+        if m_share >= 0.55 and m_share >= 1.6 * f_share:
+            g = "male"
+        elif f_share >= 0.55 and f_share >= 1.6 * m_share:
+            g = "female"
     return g, round(med, 1), len(f)
 
 

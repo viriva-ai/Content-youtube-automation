@@ -16,6 +16,7 @@ off_niche_terms: ["चुनाव", "election", "आंदोलन", "protest"
 min_pre_score: 2.0
 min_duration_s: 120      # long-form sources only; we cut 30-55 s windows
 window_s: [30, 55]
+window_s_relaxed: [24, 68]   # second try when no 30-55 s window scores (23 Dec 2026)
 # Emotion lexicon (English + Hinglish + Devanagari). Weights are rough; tune with real retention data.
 lexicon:
   family: {weight: 2.0, terms: [mother, father, brother, sister, village, maa, mummy, papa, beta, beti, son, daughter, family, parivar, "माँ", "मां", "पापा", "बेटा", "बेटी", "परिवार", "पिता"]}

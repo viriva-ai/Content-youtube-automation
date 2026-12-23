@@ -133,7 +133,7 @@ def analyze(path, start=None, end=None, n=12, rules=None, crop=None, layout="sho
 def reframe(path, start, end, rules=None, n=12):
     """Try crops that keep the largest face's full head inside the vertical panel. Returns (crop, report)."""
     w, h, _ = probe(path)
-    cw = int(round(w * 1170 / 1920 / 2) * 2); ch = round(cw * 610 / 780)
+    cw, ch = crop_size(w, h)
     base = auto_crop(path, start, end)
     rep = analyze(path, start, end, n, rules, base)
     if rep["ok"] or not rep.get("head_check", {}).get("face_frames"):
@@ -155,11 +155,23 @@ def reframe(path, start, end, rules=None, n=12):
     return base, rep
 
 
+def crop_size(w, h):
+    """Panel crop size (aspect 780:610). Landscape: 0.609 x width (1170 of 1920). Portrait / square sources
+    (23 Dec 2026): the old rule made a tiny crop that cut the head; use the full width instead."""
+    if h >= w:
+        cw = int(w // 2 * 2)
+    else:
+        cw = int(round(w * 1170 / 1920 / 2) * 2)
+    ch = round(cw * 610 / 780)
+    if ch > h:
+        ch = int(h); cw = int(round(ch * 780 / 610 / 2) * 2)
+    return cw, ch
+
+
 def auto_crop(path, start, end, n=8):
     """v1 crop: width = 0.609 x source width (1170 of 1920), height = width*610/780, face centre at 38%."""
     w, h, _ = probe(path)
-    cw = int(round(w * 1170 / 1920 / 2) * 2)
-    ch = round(cw * 610 / 780)
+    cw, ch = crop_size(w, h)
     cx_, cy_ = [], []
     for _, img in sample(path, start, end, n):
         fs = faces(img)

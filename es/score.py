@@ -65,3 +65,22 @@ def metadata_score(title, lexicon):
     """Cheap pre-score from title/description when no transcript is available (GH runners)."""
     return round(sum(spec.get("weight", 1.0) * min(_hits(title or "", spec["terms"]), 2)
                      for spec in lexicon.values()), 2)
+
+
+def densest_window(segments, min_s=30, max_s=55):
+    """Window [min_s, max_s] with the most spoken words (fallback when emotion terms exist in the story but no
+    scored window of the strict length exists). None if the transcript is shorter than min_s."""
+    best = None
+    for i in range(len(segments)):
+        words = 0
+        for j in range(i, len(segments)):
+            dur = segments[j]["end"] - segments[i]["start"]
+            if dur > max_s:
+                break
+            words += len(str(segments[j]["text"]).split())
+            if dur >= min_s and (best is None or words > best["words"]):
+                best = {"start": segments[i]["start"], "end": segments[j]["end"], "score": 0.0, "cats": [],
+                        "words": words, "text": " ".join(x["text"] for x in segments[i:j + 1])}
+    if best:
+        best.pop("words")
+    return best

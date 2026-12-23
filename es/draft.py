@@ -1,19 +1,76 @@
 """Turn candidates into review/pending items + a project skeleton (projects/<id>/config.json)."""
 from .common import ROOT, llm, load_yaml, parse_json_block, read_json, render_prompt, write_json
-from .score import best_windows
+from .score import best_windows, segment_scores, densest_window
 from . import metadata, inserts
 
 DEFAULT_VOICE = ["am_michael", 0.95]
+
+
+def cached_audio(item_id, c):
+    """Audio for the translation pass: local source video if handed off, else projects/<id>/audio.mp3 (downloaded once)."""
+    import tempfile, shutil
+    local = ROOT / "sources" / f"{item_id}.mp4"
+    if local.exists():
+        return local
+    dest = ROOT / "projects" / item_id / "audio.mp3"
+    if dest.exists():
+        return dest
+    from .transcribe import fetch_audio
+    with tempfile.TemporaryDirectory() as d:
+        a = fetch_audio(c["url"], d)
+        if not a:
+            return None
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(a, dest)
+    return dest
 
 
 def blank_script():
     return {"hook": "", "setup": "", "bridges": [], "takeaway": "", "check_flags": ["WRITE BY HAND: no LLM key"]}
 
 
+def window_lines(en, start, end, pad=0.5):
+    """English segments overlapping [start, end], clipped to the window (+pad). A segment that only partly
+    overlaps is kept when at least half of it (or >= 1 s) lies inside."""
+    out = []
+    for s in en:
+        a, b = float(s["start"]), float(s["end"])
+        ov = min(b, end + pad) - max(a, start - pad)
+        if ov <= 0:
+            continue
+        if ov < min(1.0, 0.5 * max(0.01, b - a)) and not (a >= start - pad and b <= end + pad):
+            continue
+        out.append([round(max(a, start - pad), 2), round(min(b, end + pad), 2), "s1", s["text"]])
+    return out
+
+
+def choose_window(transcript, niche):
+    """Best emotional window: native-script lexicon, then the English translation, then (slightly relaxed,
+    23 Dec 2026) a wider 24-68 s window, then the most speech-dense window of a story whose full transcript
+    carries at least one emotion term. Returns the window dict or None."""
+    if not transcript:
+        return None
+    lex = niche["lexicon"]
+    lo, hi = niche.get("window_s", [30, 55])
+    wins = best_windows(transcript["native"], lex, lo, hi, top=1) or best_windows(transcript["en"], lex, lo, hi, top=1)
+    if wins:
+        return {**wins[0], "how": "lexicon"}
+    rlo, rhi = niche.get("window_s_relaxed", [24, 68])
+    wins = best_windows(transcript["native"], lex, rlo, rhi, top=1) or best_windows(transcript["en"], lex, rlo, rhi, top=1)
+    if wins:
+        return {**wins[0], "how": "lexicon_relaxed_length"}
+    whole_hits = segment_scores(transcript["en"], lex) + segment_scores(transcript["native"], lex)
+    if sum(x["score"] for x in whole_hits) <= 0:
+        return None
+    w = densest_window(transcript["en"] or transcript["native"], lo, hi)
+    return {**w, "how": "speech_density_fallback"} if w else None
+
+
 def project_skeleton(c, transcript, w):
     """v1-style project config. Crop boxes are filled by 'python -m es prepare' (needs the video file)."""
-    lines = [[round(s["start"], 2), round(s["end"], 2), "s1", s["text"]] for s in transcript["en"]
-             if s["start"] >= w["start"] - 0.5 and s["end"] <= w["end"] + 0.5]
+    # Every English segment that overlaps the window (was: only segments fully inside it, so a translated
+    # segment straddling a window edge was dropped and the project could end up with lines == []).
+    lines = window_lines(transcript["en"], w["start"], w["end"])
     return {"src": f"../../sources/{c['id']}.mp4",
             "segs": [[round(w["start"], 2), round(w["end"], 2), None, None, None]],
             "voices": {"s1": DEFAULT_VOICE}, "lines": lines,
@@ -25,12 +82,12 @@ def project_skeleton(c, transcript, w):
 
 
 def draft_item(c, transcript, niche):
-    wins = best_windows(transcript["native"], niche["lexicon"], *niche.get("window_s", [30, 55]), top=1) if transcript else []
-    if transcript and not wins:  # native-script lexicon missed (e.g. Hindi in Latin/Urdu script): score the full English translation
-        wins = best_windows(transcript["en"], niche["lexicon"], *niche.get("window_s", [30, 55]), top=1)
-    if transcript and not wins:
-        return None, None
-    w = wins[0] if wins else {"start": None, "end": None, "score": c.get("pre_score", 0), "cats": [], "text": ""}
+    if transcript:
+        w = choose_window(transcript, niche)
+        if not w:
+            return None, None
+    else:
+        w = {"start": None, "end": None, "score": c.get("pre_score", 0), "cats": [], "text": ""}
     if transcript:
         w["text_en"] = " ".join(s["text"] for s in transcript["en"] if s["start"] >= w["start"] - 1 and s["end"] <= w["end"] + 1)
     prompt = render_prompt("framing_script.md", license=c.get("tier_reason"), source_url=c["url"],
@@ -100,12 +157,35 @@ def run_one(item_id, transcribe=True):
     if old is None:
         raise SystemExit(f"{item_id}: not in review/pending (approved items are never re-drafted)")
     from .transcribe import for_candidate
-    def pick(native):
-        w = best_windows(native, niche["lexicon"], *niche.get("window_s", [30, 55]), top=1)
-        return (w[0]["start"], w[0]["end"]) if w else None
-    tr = for_candidate(old, pick=pick) if transcribe else None
+    cache = ROOT / "projects" / item_id / "transcript.json"
+    tr = read_json(cache) if transcribe else None
+    if tr:
+        print(f"{item_id}: using cached transcript ({tr.get('source', 'whisper')})")
+    elif transcribe:
+        # Cheap path first: existing YouTube captions (manual or auto) instead of CPU Whisper on the whole source.
+        from . import captions
+        tr = captions.for_candidate(old)
+        if tr is None:
+            tr = for_candidate(old, translate=False)   # native pass; the English translation of the chosen window follows below
+        if tr is not None:
+            write_json(cache, tr)
     if tr is None:
+        from .ytdlp import cooldown_left
+        if transcribe and cooldown_left() > 0:
+            raise SystemExit(f"{item_id}: DOWNLOAD_BLOCKED no transcript (YouTube bot check / cooldown)")
         raise SystemExit(f"{item_id}: no transcript (source missing and download blocked)")
+    if tr["language"] != "en" and not tr.get("translated_window"):
+        w = choose_window(tr, niche)
+        if w:
+            from .transcribe import translate_window
+            audio = cached_audio(item_id, old)
+            if not audio:
+                from .ytdlp import cooldown_left
+                why = "DOWNLOAD_BLOCKED " if cooldown_left() > 0 else ""
+                raise SystemExit(f"{item_id}: {why}no English translation: audio for the chosen window could not be downloaded")
+            tr["en"] = translate_window(audio, tr["language"], (w["start"], w["end"]))
+            tr["translated_window"] = [w["start"], w["end"]]
+            write_json(cache, tr)
     print(f"transcribed {item_id}: language {tr['language']}, {len(tr['native'])} segments")
     keep = {k: old[k] for k in ("id", "title", "channel", "channel_id", "duration", "views", "url", "license",
                                  "query", "via", "tier", "tier_reason", "rights", "pre_score") if k in old}

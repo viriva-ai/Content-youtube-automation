@@ -6,7 +6,8 @@ from .common import load_yaml
 
 
 def channel_shorts(handle, runner=subprocess.run):
-    r = runner(["yt-dlp", "--flat-playlist", "-J", f"https://www.youtube.com/{handle}/shorts"],
+    from .ytdlp import cmd as _yt
+    r = runner(_yt("--flat-playlist", "-J", f"https://www.youtube.com/{handle}/shorts"),
                capture_output=True, text=True, timeout=180)
     if r.returncode != 0 or not r.stdout.strip():
         return None
