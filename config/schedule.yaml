@@ -8,3 +8,15 @@ upload:
   slot_window_min: 75        # GitHub cron can start late; a run counts for a slot within this window
   slots_ist: ["07:30", "10:30", "13:30", "16:30", "19:30", "22:30"]
   # The cron lines in .github/workflows/upload.yml are these slots converted to UTC (IST - 5:30).
+
+# Shorts-first cadence (YPP safety, 25 Dec 2026). The local slot runner reads config/pipeline.yaml schedule,
+# which carries the same values. 1 Short per day at 20:30 IST. Long videos are produced/uploaded only after a
+# published Felt Stories Short reaches long_gate.min_views public views (YouTube Data API, public stats).
+shorts_first:
+  enabled: true
+  shorts_per_day: 1
+  short_slot_ist: "20:30"
+  long_gate:
+    enabled: true
+    min_views: 1000
+    source: ready_to_upload/uploaded.json + YouTube Data API videos.list statistics (public views)

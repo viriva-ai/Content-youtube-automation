@@ -1,4 +1,8 @@
-"""Titles, description (with CC BY attribution), tags, hashtags and the AI-disclosure flag."""
+"""Titles, description (with CC BY attribution), tags, hashtags and the AI-disclosure flag.
+
+YPP safety (25 Dec 2026): upload titles and descriptions rotate across several natural editorial structures
+(vary_title / description_variant) instead of one boilerplate template, never repeating the immediately
+previous Short's structure. CC BY attribution and the synthetic-media disclosure are ALWAYS kept."""
 from .common import llm, parse_json_block, render_prompt
 from . import keywords
 
@@ -54,7 +58,101 @@ def for_project(cfg, timeline, item, cats, lw=None):
     slots = cfg.get("title_slots") or {}
     ranked = keywords.titles(cats, slots, band=cfg.get("title"), lw=lw)
     tg, hs = keywords.tags(cats, text, lw=lw, band=cfg.get("title"))
-    hook = " ".join(cfg.get("title", []))
-    return {"title": ranked[0]["title"] if ranked else hook, "title_options": ranked[:5], "tags": tg,
-            "hashtags": hs, "description": description(item, hook, hs, True), "categoryId": "22",
-            "containsSyntheticMedia": True, "selfDeclaredMadeForKids": False, "privacyStatus": "private"}
+    hook = " ".join(cfg.get("title", [])).strip() or (ranked[0]["title"] if ranked else "")
+    from . import style
+    key = str((cfg.get("source_meta") or {}).get("id") or item.get("id") or hook)
+    prev = style.previous_field(key, "metadata") or {}
+    title, t_idx = vary_title(hook, key, prev.get("title_style"), suffix="")
+    desc, d_idx = description_variant(item, hook, hs, cfg.get("commentary"), key, prev.get("description_style"), True)
+    meta = {"title": title, "title_options": ranked[:5], "tags": tg,
+            "hashtags": hs, "description": desc, "categoryId": "22",
+            "containsSyntheticMedia": True, "selfDeclaredMadeForKids": False, "privacyStatus": "private",
+            "title_style": t_idx, "description_style": d_idx, "project_key": key}
+    if cfg.get("commentary"):
+        meta["commentary"] = cfg["commentary"]
+    return meta
+
+
+# ---- editorial variety (YPP safety) ------------------------------------------------------------
+TITLE_STRUCTURES = [
+    "{hook}",
+    "{hook} | A Felt Story",
+    "True story: {hook_lc}",
+    "{hook} - a true story",
+    "The story: {hook_lc}",
+    "{hook} | Real life story",
+]
+DESC_STRUCTURES = ["story_first", "credit_first", "felt_note", "question_lead"]
+ATTRIB_MARK = "creativecommons.org/licenses/by/"
+DISCLOSURE = ("The English voice is AI-generated from a translation of the original speaker, and the "
+              "short illustrated inserts are AI-generated.")
+
+
+def _hook_lc(hook):
+    return hook if len(hook) > 1 and hook[1].isupper() else hook[:1].lower() + hook[1:]
+
+
+def vary_title(hook, project_key="", previous_style=None, suffix=" #Shorts", limit=100):
+    """(title, structure_index): rotate title structures; never the previous Short's structure."""
+    from . import style
+    hook = (hook or "").strip().rstrip(".")
+    n = len(TITLE_STRUCTURES)
+    start = style._hash(str(project_key) + "|title") % n
+    idx = start
+    for k in range(n):
+        j = (start + k) % n
+        if j != previous_style:
+            idx = j
+            break
+    t = TITLE_STRUCTURES[idx].format(hook=hook, hook_lc=_hook_lc(hook))
+    room = limit - len(suffix)
+    if len(t) > room:
+        t, idx = hook[:room].rstrip(), 0
+    return t + suffix, idx
+
+
+def description_variant(item, hook, hashtags, commentary=None, project_key="", previous_style=None, synthetic=True):
+    """(description, structure_index). Every variant keeps the CC BY attribution block and the disclosure."""
+    from . import style
+    n = len(DESC_STRUCTURES)
+    start = style._hash(str(project_key) + "|desc") % n
+    idx = start
+    for k in range(n):
+        j = (start + k) % n
+        if j != previous_style:
+            idx = j
+            break
+    kind = DESC_STRUCTURES[idx]
+    hook = (hook or "").strip()
+    com = commentary or {}
+    credit = [f'Original video: "{item.get("title")}" by {item.get("channel")}',
+              f"{item.get('url')}",
+              f"Licence: {item.get('tier_reason', 'Creative Commons BY')} ({CC_BY}). Changes: cut, English AI voice dub, "
+              f"captions, AI illustrations and music added by us."]
+    note = "Felt Stories retells real, openly licensed stories with an English narration and a short reflection of our own."
+    if kind == "story_first":
+        lines = [hook, ""] + credit
+    elif kind == "credit_first":
+        lines = credit + ["", hook]
+    elif kind == "felt_note":
+        lines = [hook, "", note, ""] + credit
+    else:
+        lines = [f"What would you have done? {hook}".strip(), ""] + credit
+    if com.get("closing"):
+        lines += ["", "Our closing thought: " + com["closing"]]
+    lines.append("")
+    if synthetic:
+        lines.append(DISCLOSURE)
+    lines += ["", " ".join(hashtags)]
+    desc = "\\n".join(lines).strip()
+    assert ATTRIB_MARK in desc and (not synthetic or DISCLOSURE in desc)
+    return desc, idx
+
+
+def repeats_previous(meta, previous):
+    """Anti-repetition check: True when title, title structure or description structure equals the previous video's."""
+    if not previous:
+        return False
+    same_title = (meta.get("title") or "").strip().casefold() == (previous.get("title") or "").strip().casefold()
+    return bool(same_title or (meta.get("title_style") is not None and meta.get("title_style") == previous.get("title_style"))
+                or (meta.get("description_style") is not None and meta.get("description_style") == previous.get("description_style")))

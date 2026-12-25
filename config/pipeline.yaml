@@ -7,15 +7,20 @@ channel:
   channel_id: UCe-7PBcPtGx4Z6v1Jq-qD7w
 
 schedule:                      # IST. Change times here; the routine must run at the same times.
+  # Shorts-first cadence (25 Dec 2026): 1 Short per day at 20:30 IST. The 11:30 Short and 17:30 long slots are
+  # retired. A long video is only produced/uploaded when long_gate passes (a published Felt Stories Short has
+  # >= min_views public views); see es/cadence.py and docs/YPP_SAFETY.md.
+  shorts_first: true
   slots:
-    "11:30": short
-    "17:30": long
     "20:30": short
   slot_window_minutes: 75      # a late routine run still counts for its slot
-  max_per_day: 3
-  max_shorts_per_day: 2
+  max_per_day: 2               # 1 Short + (only when the long gate is open) 1 long
+  max_shorts_per_day: 1
   max_long_per_day: 1
   min_gap_minutes: 180
+  long_gate:
+    enabled: true
+    min_views: 1000
 
 discovery:                     # Creative Commons search only (videoLicense=creativeCommon). Rights rules live in sources.yaml/niche.yaml.
   max_results_per_query: 50    # YouTube API max per page (1 search.list call per query)

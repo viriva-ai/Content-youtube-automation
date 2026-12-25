@@ -162,8 +162,21 @@ def music_tracks():
     return sorted(p for p in MUSIC_DIR.iterdir() if p.suffix.lower() in (".ogg", ".mp3", ".m4a", ".wav", ".flac"))
 
 
+def project_key(C, P=None):
+    return str((C.get("source_meta") or {}).get("id") or (P.name if P is not None else C.get("src", "")))
+
+
+def pick_style(C, P=None, kind="short", persist=True):
+    """Theme + track for this project (es/style.py): never the previous Short's theme or track."""
+    from . import style
+    if "_style" not in C:
+        C["_style"] = style.choose(project_key(C, P), music_tracks(), forced_theme=C.get("theme"),
+                                   forced_track=C.get("music"), kind=kind, persist=persist)
+    return C["_style"]
+
+
 def pick_track(C, P=None):
-    """Deterministic per project: the same project always gets the same track, different projects rotate."""
+    """Track chosen by the non-repeating rotation (es/style.py); a project can force one with "music"."""
     tracks = music_tracks()
     if not tracks:
         return None
@@ -171,7 +184,12 @@ def pick_track(C, P=None):
         for t in tracks:
             if t.name == C["music"] or t.stem == C["music"]:
                 return t
-    key = str((C.get("source_meta") or {}).get("id") or (P.name if P is not None else C.get("src", "")))
+    kind = "long" if C.get("format") == "long" else "short"
+    name = pick_style(C, P, kind=kind, persist=not C.get("_preview")).get("track")
+    for t in tracks:
+        if t.name == name:
+            return t
+    key = project_key(C, P)
     return tracks[int(hashlib.sha1(key.encode()).hexdigest(), 16) % len(tracks)]
 
 
@@ -286,7 +304,109 @@ def _font(sz, bold=True):
     return ImageFont.truetype(c[0], sz)
 
 
-def render(project, allow_unreviewed_images=False, auto_checked=False):
+
+
+def _to_sr(a, sr):
+    import numpy as np
+    if getattr(a, "ndim", 1) == 2:
+        a = a.mean(1)
+    if sr != SR:
+        x = np.linspace(0, len(a) - 1, int(len(a) * SR / sr)); a = np.interp(x, np.arange(len(a)), a)
+    return np.asarray(a, np.float32)
+
+
+def theme_band(theme):
+    """Empty top 300 px band in the theme palette (never any text: YouTube Shorts CC sits there)."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    g = np.zeros((300, 1080, 4), np.uint8)
+    x = np.linspace(0, 1, 1080)[None, :]; y = np.linspace(0, 1, 300)[:, None]
+    c1 = np.array(theme["band"][0]); c2 = np.array(theme["band"][1]); mixc = (x * 0.75 + y * 0.25)[..., None]
+    g[..., :3] = (c1 * (1 - mixc) + c2 * mixc).astype(np.uint8); g[..., 3] = 255
+    band = Image.fromarray(g, "RGBA")
+    if theme.get("accent"):
+        ImageDraw.Draw(band).rectangle((0, 294, 1080, 300), fill=tuple(theme["accent"]))
+    return band
+
+
+def theme_vignette(theme):
+    """Per-pixel brightness mask (float HxW) for a subtle vignette, or None."""
+    import numpy as np
+    v = float(theme.get("vignette") or 0)
+    if v <= 0:
+        return None
+    yy, xx = np.mgrid[0:1920, 0:1080].astype(np.float32)
+    d = np.sqrt(((xx - 540) / 540) ** 2 + ((yy - 960) / 960) ** 2) / 1.4142
+    m = 1.0 - v * np.clip((d - 0.45) / 0.55, 0, 1) ** 1.6
+    return m.astype(np.float32)
+
+
+def _apply_vignette(fr, mask):
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(fr, np.float32) * mask[..., None]
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGB")
+
+
+def caption_free_thumbnail(project, dest, t=None):
+    """Shorts thumbnail from a real-footage frame WITHOUT the centred captions.
+
+    Takes the frame from out/base.mp4 (graded footage, no overlays), then adds the theme band, hook title,
+    credit and vignette exactly as in the video, but no captions. t is an output-timeline time; default is a
+    story moment with no AI insert on screen. Returns dest or None."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    from . import style
+    P = pathlib.Path(project).resolve()
+    OUT = P / "out"
+    base = OUT / "base.mp4"
+    if not base.exists():
+        return None
+    C = json.loads((P / "config.json").read_text(encoding="utf-8"))
+    ov = json.loads((OUT / "overlays.json").read_text()) if (OUT / "overlays.json").exists() else {}
+    theme = style.theme_by_id(ov.get("theme") or C.get("theme") or THEMES_DEFAULT)
+    start = float(ov.get("story_start") or 0.0); end = float(ov.get("clip") or 0.0)
+    if t is None:
+        ins = [(i[1], i[2]) for i in ov.get("inserts", [])]
+        for cand in (2.0, 7.0, 10.0, 16.0, 20.0, 26.0, 30.0, 1.2):
+            tt = start + cand
+            if tt < end - 0.5 and all(not (a - 0.4 <= tt <= b + 0.4) for a, b in ins):
+                t = tt
+                break
+        t = start + 1.0 if t is None else t
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{t:.2f}", "-i", str(base), "-frames:v", "1",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    if len(raw) < 1080 * 1920 * 3:
+        return None
+    fr = Image.frombuffer("RGB", (1080, 1920), raw[:1080 * 1920 * 3])
+    vg = theme_vignette(theme)
+    if vg is not None:
+        fr = _apply_vignette(fr, vg)
+    fr = fr.convert("RGBA")
+    fr.alpha_composite(theme_band(theme), (0, 0))
+    f1 = _font(56)
+    title_im = Image.new("RGBA", (1080, 180), (0, 0, 0, 0)); dt = ImageDraw.Draw(title_im)
+    for k_, line in enumerate(C.get("title") or []):
+        w = dt.textlength(line, font=f1)
+        if w < 1040:
+            dt.text(((1080 - w) / 2, 8 + k_ * 72), line, font=f1, fill="white", stroke_width=3,
+                    stroke_fill=tuple(theme.get("title_stroke", (60, 0, 90))))
+    fr.alpha_composite(title_im, (0, 1170))
+    credit = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); dc = ImageDraw.Draw(credit); fc_ = _font(26, False)
+    ct = C.get("credit") or ""
+    if ct and dc.textlength(ct, font=fc_) < 1060:
+        dc.text(((1080 - dc.textlength(ct, font=fc_)) / 2, 14), ct, font=fc_, fill=(255, 255, 255, 190))
+    fr.alpha_composite(credit, (0, 1840))
+    dest = pathlib.Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fr.convert("RGB").save(dest, quality=92)
+    return dest
+
+
+THEMES_DEFAULT = "rose_editorial"
+
+
+def render(project, allow_unreviewed_images=False, auto_checked=False, preview=False):
     import numpy as np, soundfile as sf
     from PIL import Image, ImageDraw
     P, C, offs, CLIP = _load(project)
@@ -318,13 +438,38 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
             if not want or file_sha(P / "images" / n_) != want:
                 raise SystemExit(f"{n_} is not the exact file a human approved (sha256 mismatch or missing); re-run images review")
     OUT = P / "out"; OUT.mkdir(exist_ok=True)
+    if preview:
+        C["_preview"] = True
+    from . import style
+    theme = style.theme_by_id(pick_style(C, P, "short", persist=not preview).get("theme"))
+    # Original Felt Stories commentary: spoken intro before the story (first frame held) + spoken closing takeaway.
+    INTRO, outro_audio, intro_audio, com = 0.0, None, None, None
+    if not preview:
+        from . import commentary as commentary_mod
+        com = commentary_mod.ensure(P, C, "short")
+        if com:
+            iw, ow = commentary_mod.synth_files(P, C, com)
+            if iw and ow:
+                intro_audio, sr_i = sf.read(str(iw), dtype="float32")
+                outro_audio, sr_o = sf.read(str(ow), dtype="float32")
+                intro_audio = _to_sr(intro_audio, sr_i); outro_audio = _to_sr(outro_audio, sr_o)
+                INTRO = round(0.25 + len(intro_audio) / SR + 0.35, 3)
+    if outro_audio is not None:
+        END_HOLD = max(END, 0.3 + len(outro_audio) / SR + 0.6)
+    else:
+        END_HOLD = END
+    STORY_END = INTRO + CLIP
+    TOTAL = STORY_END + END_HOLD
     tl = json.loads((P / "tts" / "timeline.json").read_text())
     N = int(TOTAL * SR); voice = np.zeros(N, np.float32)
     for o in tl:
         a, sr = sf.read(str(P / "tts" / f"l{o['i']:02d}.wav"), dtype="float32")
-        if sr != SR:
-            x = np.linspace(0, len(a) - 1, int(len(a) * SR / sr)); a = np.interp(x, np.arange(len(a)), a).astype(np.float32)
-        s = int(o["start"] * SR); voice[s:s + len(a)] += a[:N - s]
+        a = _to_sr(a, sr)
+        s = int((o["start"] + INTRO) * SR); voice[s:s + len(a)] += a[:N - s]
+    if intro_audio is not None:
+        s = int(0.25 * SR); voice[s:s + len(intro_audio)] += intro_audio[:N - s]
+    if outro_audio is not None:
+        s = int((STORY_END + 0.3) * SR); voice[s:s + len(outro_audio)] += outro_audio[:N - s]
     voice = warm_voice(voice)
     voice /= (np.abs(voice).max() + 1e-9); voice *= 0.9
     music = _music(N, TOTAL, C, P)
@@ -336,23 +481,40 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
     for i, (s, e, cx, cy, cw, *opt) in enumerate(SEGS):
         ch = round(cw * 610 / 780)
         bgsrc = f"crop={cw}:{ch}:{cx}:{cy}," if opt else ""
+        ins_px = int(theme.get("panel_inset") or 0)
+        if ins_px:
+            pw = 1080 - 2 * ins_px; ph = round(845 * pw / 1080)
+            fg = (f"crop={cw}:{ch}:{cx}:{cy},scale={pw}:{ph}:flags=lanczos," + GRADE)
+            ov = f"overlay={ins_px}:{300 + (845 - ph) // 2}"
+        else:
+            fg = f"crop={cw}:{ch}:{cx}:{cy},scale=1080:845:flags=lanczos," + GRADE
+            ov = "overlay=0:300"
         fc += (f"[{i}:v]fps={FPS},setpts=PTS-STARTPTS,split[a{i}][b{i}];[a{i}]{bgsrc}scale=-2:1920,crop=1080:1920,boxblur=30:3,"
-               f"eq=brightness=-0.18:saturation=0.7[bg{i}];[b{i}]crop={cw}:{ch}:{cx}:{cy},scale=1080:845:flags=lanczos," + GRADE + f"[fg{i}];"
-               f"[bg{i}][fg{i}]overlay=0:300,setsar=1[v{i}];")
-    fc += "".join(f"[v{i}]" for i in range(len(SEGS))) + f"concat=n={len(SEGS)}:v=1:a=0,trim=0:{CLIP},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={END}[out]"
+               f"eq=brightness=-0.18:saturation=0.7[bg{i}];[b{i}]{fg}[fg{i}];"
+               f"[bg{i}][fg{i}]{ov},setsar=1[v{i}];")
+    inset = int(theme.get("panel_inset") or 0)
+    if inset:  # subtle framing difference: slightly narrower panel over the blurred background
+        fc = fc.replace("overlay=0:300,", f"overlay=0:300,")
+    fc += ("".join(f"[v{i}]" for i in range(len(SEGS))) + f"concat=n={len(SEGS)}:v=1:a=0,trim=0:{CLIP},setpts=PTS-STARTPTS,"
+           + f"tpad=stop_mode=clone:stop_duration={END_HOLD}[out]")
     print("audio mix done; building base video", flush=True)
     subprocess.run(f'ffmpeg -nostdin -y -v error {ins} -filter_complex "{fc}" -map "[out]" -an -c:v libx264 -preset veryfast -crf 16 "{OUT}/base.mp4"', shell=True, check=True)
-    g = np.zeros((300, 1080, 4), np.uint8)
-    x = np.linspace(0, 1, 1080)[None, :]; y = np.linspace(0, 1, 300)[:, None]
-    c1 = np.array([255, 79, 154]); c2 = np.array([122, 47, 247]); mixc = (x * 0.75 + y * 0.25)[..., None]
-    g[..., :3] = (c1 * (1 - mixc) + c2 * mixc).astype(np.uint8); g[..., 3] = 255
-    band = Image.fromarray(g, "RGBA")
+    if INTRO > 0:
+        # Hold the first frame for the spoken Felt Stories intro. (tpad start padding is unreliable after concat
+        # in this ffmpeg build, so the hold is prepended in a second pass.)
+        tmp = OUT / "base_story.mp4"
+        (OUT / "base.mp4").replace(tmp)
+        subprocess.run(f'ffmpeg -nostdin -y -v error -i "{tmp}" -vf "tpad=start_mode=clone:start_duration={INTRO}" '
+                       f'-an -c:v libx264 -preset veryfast -crf 16 "{OUT}/base.mp4"', shell=True, check=True)
+        tmp.unlink(missing_ok=True)
+    band = theme_band(theme)
+    vignette = theme_vignette(theme)
     # Leave the top band empty. YouTube Shorts closed captions are drawn over it.
     f1 = _font(56)
     title_im = Image.new("RGBA", (1080, 180), (0, 0, 0, 0)); dt = ImageDraw.Draw(title_im)
     for k_, line in enumerate(C["title"]):
         w = dt.textlength(line, font=f1); assert w < 1040, line
-        dt.text(((1080 - w) / 2, 8 + k_ * 72), line, font=f1, fill="white", stroke_width=3, stroke_fill=(60, 0, 90))
+        dt.text(((1080 - w) / 2, 8 + k_ * 72), line, font=f1, fill="white", stroke_width=3, stroke_fill=tuple(theme.get("title_stroke", (60, 0, 90))))
     credit = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); dc = ImageDraw.Draw(credit); fc_ = _font(26, False)
     ct = C["credit"]; assert dc.textlength(ct, font=fc_) < 1060, "credit line too long"
     dc.text(((1080 - dc.textlength(ct, font=fc_)) / 2, 14), ct, font=fc_, fill=(255, 255, 255, 190))
@@ -362,26 +524,56 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
         from PIL import ImageFilter
         H_ = 260
         im = Image.new("RGBA", (1080, H_), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
+        fnt, lh = fcap, 92
         words = text.split(); lines = [text]
-        if dd.textlength(text, font=fcap) > 940:
+        if dd.textlength(text, font=fnt) > 940:
             h = len(words) // 2; lines = [" ".join(words[:h]), " ".join(words[h:])]
-        lh = 92
-        widths = [dd.textlength(l, font=fcap) for l in lines]
+        fnt, lh = fcap, 92
+        if len(lines) > 1 and max(dd.textlength(l, font=fnt) for l in lines) > 940:
+            # long text (e.g. the spoken Felt Stories intro/closing): wrap greedily by width, up to 3 lines,
+            # shrinking the font only if needed so nothing is cut off at the frame edges
+            for size in (74, 66, 58, 50):
+                fnt = fcap if size == 74 else _font(size)
+                lines, cur = [], ""
+                for w_ in words:
+                    trial = (cur + " " + w_).strip()
+                    if cur and dd.textlength(trial, font=fnt) > 900:
+                        lines.append(cur); cur = w_
+                    else:
+                        cur = trial
+                if cur:
+                    lines.append(cur)
+                if len(lines) <= 3 and max(dd.textlength(l, font=fnt) for l in lines) <= 940:
+                    break
+            lh = 92 if size == 74 else int(size * 1.24)
+        widths = [dd.textlength(l, font=fnt) for l in lines]
         top = (H_ - lh * len(lines)) // 2
         # soft dark plate behind the text so it reads over bright footage and over AI inserts
         plate = Image.new("RGBA", im.size, (0, 0, 0, 0)); dp = ImageDraw.Draw(plate)
         pw = min(1040, max(widths) + 90)
-        dp.rounded_rectangle(((1080 - pw) / 2, top - 14, (1080 + pw) / 2, top + lh * len(lines) + 18), 34, fill=(0, 0, 0, 120))
+        box = ((1080 - pw) / 2, top - 14, (1080 + pw) / 2, top + lh * len(lines) + 18)
+        shape = theme.get("plate_shape", "rounded")
+        if shape == "rect":
+            dp.rectangle(box, fill=tuple(theme.get("plate", (0, 0, 0, 120))))
+        elif shape == "pill":
+            dp.rounded_rectangle(box, int((box[3] - box[1]) / 2), fill=tuple(theme.get("plate", (0, 0, 0, 120))))
+        else:
+            dp.rounded_rectangle(box, 34, fill=tuple(theme.get("plate", (0, 0, 0, 120))))
         plate = plate.filter(ImageFilter.GaussianBlur(10))
         im.alpha_composite(plate)
+        if theme.get("accent"):  # thin accent rule under the plate (theme styling only)
+            da = ImageDraw.Draw(im)
+            da.rounded_rectangle(((1080 - pw * 0.42) / 2, box[3] + 2, (1080 + pw * 0.42) / 2, box[3] + 8), 3, fill=tuple(theme["accent"]))
         shadow = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(shadow)
         for j, l in enumerate(lines):
-            ds.text(((1080 - widths[j]) / 2 + 5, top + j * lh + 7), l, font=fcap, fill=(0, 0, 0, 210), stroke_width=7, stroke_fill=(0, 0, 0, 210))
+            ds.text(((1080 - widths[j]) / 2 + 5, top + j * lh + 7), l, font=fnt, fill=(0, 0, 0, 210), stroke_width=7, stroke_fill=(0, 0, 0, 210))
         im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(4)))
         for j, l in enumerate(lines):
-            dd.text(((1080 - widths[j]) / 2, top + j * lh), l, font=fcap, fill="white", stroke_width=7, stroke_fill=(10, 10, 10))
+            dd.text(((1080 - widths[j]) / 2, top + j * lh), l, font=fnt, fill="white", stroke_width=7, stroke_fill=(10, 10, 10))
         return im, H_
     caps = []
+    if intro_audio is not None:
+        caps.append((0.2, INTRO - 0.1, com["intro"], "intro"))
     for o in tl:
         words = o["text"].split(); chunks = []; cur = []
         for w_ in words:
@@ -393,12 +585,18 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
         tot = sum(len(c) + 2 for c in chunks); t_ = o["start"]
         for c in chunks:
             dur = o["dur"] * (len(c) + 2) / tot; caps.append((t_, t_ + dur, c)); t_ += dur
-    caps.append((CLIP + 0.3, TOTAL, C["closing"]))
+    caps = [(a + INTRO, b + INTRO, c) if len(x) == 3 else (a, b, c) for x in caps for a, b, c in [x[:3]]]
+    if outro_audio is not None:
+        caps.append((STORY_END + 0.3, TOTAL, com["closing"]))
+    else:
+        caps.append((STORY_END + 0.3, TOTAL, C["closing"]))
     capims = {c: cap_img(c) for _, _, c in caps}
     CAP_TOP = CAPTION_CY - 130
-    INS = [tuple(i) for i in C["inserts"]]
+    INS = [(i[0], i[1] + INTRO, i[2] + INTRO) for i in C["inserts"]]
     insimgs = {n: Image.open(P / "images" / n).convert("RGB").resize((1080, 600), Image.LANCZOS) for n, _, _ in INS}
-    (OUT / "overlays.json").write_text(json.dumps({"captions": caps, "inserts": INS, "clip": CLIP, "segs": SEGS,
+    (OUT / "overlays.json").write_text(json.dumps({"captions": caps, "inserts": INS, "clip": STORY_END, "story_start": INTRO,
+                                                   "story_clip_s": CLIP, "segs": SEGS,
+                                                   "theme": theme["id"], "commentary": com if intro_audio is not None else None,
                                                    "caption_box": [0, CAP_TOP, 1080, 260], "caption_center_y": CAPTION_CY,
                                                    "caption_layout": "centered", "hook_y": 1170, "insert_box": [0, 540, 1080, 600],
                                                    "top_cc_band_px": 300, "music_track": C.get("_music_track"),
@@ -419,15 +617,21 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
         fr = Image.frombuffer("RGB", (1080, 1920), buf)
         for n, a, b in INS:
             if a <= tsec < b:
-                p = (tsec - a) / (b - a); z = 1.0 + 0.08 * p
+                p = (tsec - a) / (b - a); zoom = float(theme.get("zoom", 0.08)); motion = theme.get("motion", "in")
+                z = 1.0 + zoom * (1 - p) if motion == "out" else 1.0 + zoom * p
                 src = insimgs[n]; iw = int(1080 * z); ih = int(600 * z)
-                im = src.resize((iw, ih), Image.BILINEAR).crop(((iw - 1080) // 2, (ih - 600) // 2, (iw - 1080) // 2 + 1080, (ih - 600) // 2 + 600))
+                cx0 = (iw - 1080) // 2
+                if motion == "pan":
+                    cx0 = int((iw - 1080) * p)
+                im = src.resize((iw, ih), Image.BILINEAR).crop((cx0, (ih - 600) // 2, cx0 + 1080, (ih - 600) // 2 + 600))
                 alpha = min(1, (tsec - a) / 0.2, (b - tsec) / 0.2)
                 canvas = Image.new("RGB", (1080, 1920), (0, 0, 0)); canvas.paste(im, (0, 540))
                 fr = Image.blend(fr, canvas, alpha)
-        if tsec >= CLIP:
-            dk = min(1, (tsec - CLIP) / 1.5) * 0.45
+        if tsec >= STORY_END:
+            dk = min(1, (tsec - STORY_END) / 1.5) * 0.45
             fr = Image.blend(fr, Image.new("RGB", fr.size, (0, 0, 0)), dk)
+        if vignette is not None:
+            fr = _apply_vignette(fr, vignette)
         fr = fr.convert("RGBA")
         fr.alpha_composite(band, (0, 0)); fr.alpha_composite(title_im, (0, 1170)); fr.alpha_composite(credit, (0, 1840))
         for a, b, c in caps:
@@ -440,5 +644,11 @@ def render(project, allow_unreviewed_images=False, auto_checked=False):
     dec.stdout.close(); dec.kill(); dec.wait()  # base.mp4 can be longer than TOTAL: never block on a full pipe
     if enc.returncode != 0:
         raise SystemExit(f"encoder failed ({enc.returncode})")
-    print("frames", fi_, "CLIP", CLIP, "->", OUT / "final.mp4")
+    print("frames", fi_, "CLIP", CLIP, "theme", theme["id"], "->", OUT / "final.mp4")
+    try:
+        caption_free_thumbnail(P, OUT / "thumbnail_clean.jpg")
+    except Exception as ex:
+        print("caption-free thumbnail failed:", ex)
+    if not preview:
+        (P / "config.json").write_text(json.dumps({k: v for k, v in C.items() if not k.startswith("_")}, indent=1, ensure_ascii=False))
     return OUT / "final.mp4"

@@ -40,3 +40,6 @@ projects/*/images/review_sheet.jpg
 projects/*/transcript.json
 projects/*/audio.*
 data/yt_cooldown.json
+
+# runtime style/metadata rotation state (theme, track, title + commentary history)
+data/style_rotation.json
