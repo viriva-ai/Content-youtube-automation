@@ -34,10 +34,31 @@ def _load(project):
     return P, C, offs, round(t, 3)
 
 
+LINE_EDGE_PAD = 0.5       # es/draft.py window_lines(pad=0.5): a line may start/end up to 0.5 s past the window edge
+
+
 def _map(offs, ts):
+    """Map a source time onto the concatenated segment timeline.
+
+    Lines fully inside a segment (0.05 s tolerance) map linearly. draft.window_lines keeps English segments that
+    overlap the chosen window and clips them to the window +-0.5 s, so a line can legitimately start up to 0.5 s
+    before the first segment or end up to 0.5 s after the last one (e.g. oma5aRQWyu8: line 3.5, segment 4.0-57.31).
+    Such an edge time is clamped to that segment edge. Anything farther outside every segment still raises."""
     for s, e, o in offs:
         if s - 0.05 <= ts <= e + 0.05:
             return o + (ts - s)
+    best = None
+    for s, e, o in offs:
+        if s - LINE_EDGE_PAD - 0.01 <= ts < s - 0.05:
+            cand = (s - ts, o)
+        elif e + 0.05 < ts <= e + LINE_EDGE_PAD + 0.01:
+            cand = (ts - e, o + (e - s))
+        else:
+            continue
+        if best is None or cand[0] < best[0]:
+            best = cand
+    if best is not None:
+        return round(best[1], 3)
     raise ValueError(f"line time {ts} is outside every segment")
 
 
