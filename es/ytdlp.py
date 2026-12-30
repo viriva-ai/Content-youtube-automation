@@ -8,14 +8,18 @@
 - Bot checks / HTTP 429: detected here and recorded in data/yt_cooldown.json with exponential backoff
   (30 min, 60, 120, ... max 6 h). While the cooldown is active, callers skip new YouTube requests instead of
   hammering YouTube and burning candidates. No cookies or browser sessions are ever used.
+- Bounded downloads & clean timeouts: every subprocess runs in its own process group so child ffmpeg
+  processes are killed cleanly on timeout. A timeout returns returncode 124 and NEVER trips the bot-check
+  cooldown, allowing callers to fall back or move on to the next candidate.
 """
-import importlib.util, json, os, shutil, subprocess, time
+import importlib.util, json, os, shutil, signal, subprocess, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COOLDOWN = ROOT / "data" / "yt_cooldown.json"
 BASE_COOLDOWN_S = 30 * 60
 MAX_COOLDOWN_S = 6 * 3600
+TIMEOUT_RC = 124
 
 BOT_MARKERS = ("sign in to confirm", "not a bot", "http error 429", "too many requests", "confirm you're not a bot",
                "confirm you\u2019re not a bot")
@@ -90,15 +94,108 @@ def note_result(stderr_or_text, ok, secondary_subtitle=False):
     return True
 
 
+def _run_bounded(argv, timeout=600, **kw):
+    """Run argv in its own process group so timeouts kill child processes (like ffmpeg) cleanly.
+    Returns CompletedProcess with returncode=TIMEOUT_RC (124) on timeout instead of raising."""
+    popen_kw = {k: v for k, v in kw.items() if k not in ("capture_output", "check")}
+    popen_kw.setdefault("stdout", subprocess.PIPE)
+    popen_kw.setdefault("stderr", subprocess.PIPE)
+    popen_kw.setdefault("text", True)
+    popen_kw["start_new_session"] = True
+    proc = subprocess.Popen(argv, **popen_kw)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        return subprocess.CompletedProcess(argv, proc.returncode, out, err)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+        try:
+            out, err = proc.communicate(timeout=5)
+        except Exception:
+            out, err = "", ""
+        msg = ((err or "") + f"\ncommand timed out after {timeout}s").strip()
+        return subprocess.CompletedProcess(argv, TIMEOUT_RC, out or "", msg)
+
+
 def run(args, timeout=600, secondary_subtitle=False, **kw):
-    """subprocess.run wrapper: adds JS runtime args, records bot checks. During cooldown returns a failed
-    CompletedProcess without contacting YouTube. secondary_subtitle=True marks a subtitle download (see note_result)."""
+    """subprocess wrapper: adds JS runtime args, kills process group on timeout, records bot checks.
+    During cooldown returns a failed CompletedProcess without contacting YouTube.
+    A timeout returns returncode=124 and does NOT trip the bot-check cooldown."""
     left = cooldown_left()
     if left > 0 and not os.environ.get("FELT_YT_IGNORE_COOLDOWN"):
         return subprocess.CompletedProcess(cmd(*args), 9, "", f"youtube cooldown active ({int(left)} s left after a bot check / 429)")
-    kw.setdefault("capture_output", True)
-    kw.setdefault("text", True)
-    r = subprocess.run(cmd(*args), timeout=timeout, **kw)
-    note_result((r.stderr or "") + (r.stdout if isinstance(r.stdout, str) else ""), r.returncode == 0,
-                secondary_subtitle=secondary_subtitle)
+    r = _run_bounded(cmd(*args), timeout=timeout, **kw)
+    if r.returncode != TIMEOUT_RC:
+        note_result((r.stderr or "") + (r.stdout if isinstance(r.stdout, str) else ""), r.returncode == 0,
+                    secondary_subtitle=secondary_subtitle)
     return r
+
+
+def _cleanup_partials(path):
+    p = Path(path)
+    p.unlink(missing_ok=True)
+    if p.parent.exists():
+        prefix = p.name + "."
+        for f in p.parent.iterdir():
+            if f.name.startswith(prefix) and (f.suffix in (".part", ".ytdl") or ".part-" in f.name):
+                f.unlink(missing_ok=True)
+
+
+def download_section(url, t0, t1, dst, *, section_timeout=180, full_timeout=300, cut_timeout=180,
+                     runner=None, ffmpeg_runner=None):
+    """Fast, bounded window download (720-1080p) with fallback to full download + local ffmpeg cut.
+
+    1. Tries yt-dlp --download-sections with a short bounded timeout (default 180 s).
+    2. On failure or timeout (without tripping bot-check cooldown), falls back to downloading the full
+       <=1080p file with a bounded timeout and cutting locally with ffmpeg.
+    3. Cleans up partial files on any failure so the caller can immediately move to the next candidate.
+    Returns (ok: bool, method: str, err: str).
+    """
+    dst = Path(dst)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    run_yt = runner or run
+    run_ff = ffmpeg_runner or (lambda argv, timeout: _run_bounded(argv, timeout=timeout))
+
+    r = run_yt([
+        "-f", "bv*[height<=1080][height>=720][protocol^=https]+ba/b[height<=1080][height>=720]",
+        "--download-sections", f"*{t0:.2f}-{t1:.2f}", "--force-keyframes-at-cuts",
+        "--merge-output-format", "mp4", "-o", str(dst), url,
+    ], timeout=section_timeout)
+    if r.returncode == 0 and dst.exists() and dst.stat().st_size > 10_000:
+        return True, "section", ""
+
+    _cleanup_partials(dst)
+    err1 = (r.stderr or "").strip()
+    if (cooldown_left() > 0 and not os.environ.get("FELT_YT_IGNORE_COOLDOWN")) or is_bot_block(err1):
+        return False, "cooldown", err1[-300:]
+
+    # Fallback: bounded full <=1080p download + fast local ffmpeg cut.
+    full = dst.with_name(f"{dst.stem}.full.mp4")
+    if full.exists() and full.stat().st_size > 100_000:
+        r2 = subprocess.CompletedProcess([], 0, "", "")
+    else:
+        _cleanup_partials(full)
+        r2 = run_yt([
+            "-f", "bv*[height<=1080][height>=720]+ba/b[height<=1080][height>=720]/b",
+            "--merge-output-format", "mp4", "-o", str(full), url,
+        ], timeout=full_timeout)
+    if r2.returncode != 0 or not full.exists() or full.stat().st_size <= 10_000:
+        _cleanup_partials(full)
+        err2 = (r2.stderr or "").strip()
+        return False, "fallback_download", (f"{err1} | {err2}").strip()[-300:]
+
+    cut = run_ff([
+        "ffmpeg", "-nostdin", "-y", "-v", "error",
+        "-ss", f"{t0:.2f}", "-to", f"{t1:.2f}", "-i", str(full),
+        "-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac", str(dst),
+    ], timeout=cut_timeout)
+    _cleanup_partials(full)
+    if cut.returncode == 0 and dst.exists() and dst.stat().st_size > 10_000:
+        return True, "fallback_cut", ""
+    _cleanup_partials(dst)
+    return False, "fallback_cut", (cut.stderr or "").strip()[-300:]

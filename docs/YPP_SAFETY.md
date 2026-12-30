@@ -107,3 +107,39 @@ after a first rejection, as stated in the rejection notice), and reapply.
 
 The three Shorts published on 17 Dec 2026 use the older template. They are left untouched. Review them by
 hand before applying for monetization.
+
+## 12. Multi-language subtitles and localized metadata (`es/localize.py`)
+
+Added 30 Dec 2026 to make each Felt Stories upload genuinely accessible across Indian and global languages:
+
+- **Timed subtitle/caption tracks (SRT):** Generated from the final rendered English timeline (`out/overlays.json`,
+  including intro hook, English dub, and closing takeaway) using offline NLLB-200 (`ctranslate2` int8, no paid APIs).
+  Prioritizes English, the source's original language, 9 Indian languages (`hi, ta, te, kn, ml, mr, bn, gu, pa`),
+  and 5 global languages (`es, pt, id, ar, fr`).
+- **Quality gate:** Every language is sanity-checked before saving (target Unicode script ratio >= 55% for non-Latin
+  scripts, length ratio bounds, no `<unk>` / tag leaks / repeated-word loops, exact cue count and monotonic timing).
+  Any failing language is dropped rather than uploaded as junk.
+- **Localized titles & descriptions (`localizations`):** Applied via `videos.update` (`part=snippet,localizations`,
+  50 quota units) with `snippet.defaultLanguage="en"` and `snippet.defaultAudioLanguage="en"`. Every localized
+  description preserves the original video URL, CC BY licence link, attribution, and AI-dub / synthetic-media
+  disclosure verbatim/translated, avoiding misleading or keyword-stuffed metadata.
+- **Quota & non-fatal upload:** `captions.insert` costs 400 quota units per track and requires the
+  `https://www.googleapis.com/auth/youtube.force-ssl` (or `youtubepartner`) OAuth scope. Tracks are capped at
+  `MAX_CAPTION_TRACKS=15` (6,000 units/day, safely under the 10,000 daily quota). All caption and localization
+  upload calls are non-fatal so a video upload never fails if a caption call errors or lacks scope.
+- **Multi-language AUDIO tracks:** YouTube Data API v3 does **not** expose an endpoint to upload dubbed
+  multi-language audio tracks (the feature is YouTube Studio-only and eligibility-gated to a subset of creators
+  with Advanced Features). Felt Stories does not fake multi-audio via API.
+
+## 13. YPP alignment audit checklist (audited 30 Dec 2026)
+
+Audited against official YouTube Help policies (`answer/1311392`, `answer/14328491`, `answer/72851`, `answer/2801973`):
+
+| Policy area | Current YouTube rule | Pipeline status | Gap / action needed |
+|---|---|---|---|
+| **Inauthentic content** (renamed from "repetitious content", 15 Jul 2025) | Mass-produced, generic, repetitive, or templated content is ineligible for YPP. | **Aligned:** 6 non-repeating visual themes, rotating CC0 piano tracks, rotating intro/closing commentary, 6 title & 4 description structures, 1 Short/day cadence. | **Gap:** The 3 older live Shorts from 17 Dec 2026 still use the old template (review before YPP application). |
+| **Reused content & Creative Commons** | Borrowed footage (including CC BY) must be significantly transformed with original editorial/commentary value; CC BY requires attribution and list of changes. | **Aligned:** Non-English Indian stories are translated, English-dubbed, paired with original intro/closing commentary, custom AI illustrations (2.0-2.6 s, <=27%), captions, and full CC BY attribution + change list. | **Gap:** Human YPP reviewers still judge transformation holistically; human-voiced or deeper story-specific commentary strengthens borderline cases over purely templated hooks. |
+| **Altered or synthetic content disclosure** (`answer/14328491`) | Realistic AI-generated/altered audio or visuals must be disclosed; disclosure is not a free pass to break other policies. | **Aligned:** `containsSyntheticMedia: true` set on every upload + explicit AI voice & illustration disclosure in English and every localized description. | None. |
+| **Shorts YPP eligibility thresholds** (`answer/72851`) | 1,000 subscribers + **10M valid public Shorts views in 90 days** (or 4,000 public watch hours in 12 months, excluding Shorts Feed hours), 2-Step Verification, Advanced Features, active AdSense, no active Community Guidelines strikes. Updated YPP terms take effect 1 Feb 2027 (accept in Studio by 31 Jan 2027). | **Aligned (cadence):** Shorts-first 1/day + winning-Short Long gate (>=1,000 views). | **Gap:** Channel is early-stage (3 live Shorts, max 241 views); must build subs/views organically, ensure 2-Step Verification & Advanced Features are active, and accept updated YPP terms in Studio before 31 Jan 2027 if monetizing. |
+| **Spam, misleading & translated metadata** (`answer/2801973`) | No misleading titles/thumbnails, keyword stuffing, or junk/spam translations. | **Aligned:** Real-footage caption-free thumbnails, honest story-derived hooks, strict script/length/garble checks on all localized titles/descriptions, CC BY + AI disclosure in every language. | **Gap:** Current OAuth token (`secrets/youtube_token.json`) has `youtube` + `youtube.upload` (sufficient for `localizations`), but needs a one-time re-login with `youtube.force-ssl` (now in `youtube_login.py`) for `captions.insert` to upload SRT tracks automatically. |
+| **OAuth & Analytics operational gaps** | — | Local upload login is `LOGIN_OK`; public stats learning works. | **Gaps:** (1) Google OAuth app is likely in Testing mode (7-day refresh-token expiry — publish to Production in Cloud Console). (2) YouTube Analytics API is still disabled on Google project `165192673385`. (3) Related channels (HypeCuts, GTA) share YPP policy risk. |
