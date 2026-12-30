@@ -96,6 +96,31 @@ def build_srt(cues):
     return "\n".join(blocks)
 
 
+SENTENCE_END = re.compile(r"[.?!\u0964\u0965][\"')\]]*$")
+
+
+def group_sentence_cues(cues, max_dur=7.0, max_chars=90, max_gap=1.2):
+    """Merge on-screen caption chunks (2-4 words each) into sentence-level subtitle cues.
+
+    Word chunks translate badly on their own ("This is our" / "wish,"), so subtitle tracks use whole sentences:
+    chunks are joined until the text ends a sentence, the next chunk starts after a pause, or the cue would
+    exceed max_dur / max_chars. Timing spans from the first chunk start to the last chunk end."""
+    out = []
+    cur = None
+    for t0, t1, txt in cues:
+        if cur is not None:
+            gap = t0 - cur[1]
+            if (not SENTENCE_END.search(cur[2]) and gap <= max_gap and (t1 - cur[0]) <= max_dur
+                    and len(cur[2]) + 1 + len(txt) <= max_chars):
+                cur = (cur[0], t1, (cur[2] + " " + txt).strip())
+                continue
+            out.append(cur)
+        cur = (t0, t1, txt)
+    if cur is not None:
+        out.append(cur)
+    return out
+
+
 def extract_cues(project_dir):
     """Extract timed English caption cues [(t0, t1, text), ...] from a rendered project.
     Prefers out/overlays.json (exact final timeline including intro/closing commentary); falls back to tts/timeline.json."""
@@ -111,7 +136,7 @@ def extract_cues(project_dir):
                 if txt and float(c[1]) > float(c[0]):
                     cues.append((float(c[0]), float(c[1]), txt))
         if cues:
-            return cues
+            return group_sentence_cues(cues)
     tl_path = P / "tts" / "timeline.json"
     if tl_path.exists():
         tl = json.loads(tl_path.read_text())
@@ -211,8 +236,11 @@ class NLLBTranslator:
         import ctranslate2
         from tokenizers import Tokenizer
         self._tok = Tokenizer.from_file(str(self.model_dir / "tokenizer.json"))
+        # int8 / int8_float32 decoding is non-deterministic and often garbled on this CPU (AMX/AVX-512 VNNI
+        # int8 kernels, observed 30 Dec 2026); float32 is stable and fast enough for a few dozen short lines.
         self._tr = ctranslate2.Translator(
             str(self.model_dir),
+            compute_type=os.environ.get("FELT_NLLB_COMPUTE", "float32"),
             device=self.device,
             inter_threads=self.inter_threads,
             intra_threads=self.intra_threads,
@@ -267,11 +295,29 @@ def _get_translator():
     return _DEFAULT_TRANSLATOR
 
 
+def normalize_description(desc):
+    """Turn literal backslash-n sequences (a description_variant bug until 30 Dec 2026) into real line breaks."""
+    return (desc or "").replace("\\n", "\n")
+
+
+def attribution_block(en_desc):
+    """English CC BY attribution + AI disclosure lines, kept verbatim in every localized description so the
+    credit, licence link and disclosure are never lost or garbled by machine translation."""
+    keep = []
+    for line in normalize_description(en_desc).splitlines():
+        t = line.strip()
+        if (t.startswith("Original video:") or t.startswith("Original clip:") or _URL_RE.fullmatch(t)
+                or t.startswith("Licence:") or t.startswith("License:")
+                or t.startswith("The English voice is AI-generated")):
+            keep.append(t)
+    return keep
+
+
 def translate_description(desc, lang, translate_fn):
     """Translate a description paragraph-by-paragraph while preserving URLs, CC BY licence link, and hashtags."""
     if lang == "en":
         return desc[:4900]
-    lines = (desc or "").splitlines()
+    lines = normalize_description(desc).splitlines()
     to_translate = []
     slots = []
     for line in lines:
@@ -298,8 +344,29 @@ def translate_description(desc, lang, translate_fn):
             if urls:
                 tr_line = f"{tr_line} ({' '.join(urls)})" if tr_line else " ".join(urls)
             out_lines.append(tr_line)
+    block = attribution_block(desc)
+    if block:
+        out_lines += ["", "---"] + block
     result = "\n".join(out_lines).strip()
     return result[:4900]
+
+
+def split_shorts_tag(title):
+    t = (title or "").strip()
+    m = re.search(r"\s*#shorts\s*$", t, re.I)
+    if m:
+        return t[:m.start()].strip(), True
+    return t, False
+
+
+_TITLE_JUNK_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069\u266a-\u266f\u2605\u2606*_|~^<>{}\[\]\\]")
+
+
+def clean_title(t):
+    """Drop bidi control marks and stray symbols (e.g. a music note) that NLLB sometimes emits."""
+    t = _TITLE_JUNK_RE.sub(" ", t or "")
+    t = re.sub(r"\s{2,}", " ", t).strip(" -:.")
+    return t.strip()
 
 
 def check_localized_metadata(en_title, en_desc, loc_title, loc_desc, lang):
@@ -316,7 +383,7 @@ def check_localized_metadata(en_title, en_desc, loc_title, loc_desc, lang):
         if url not in loc_desc:
             return False, f"missing required URL {url}"
     # Script check on the non-URL / non-hashtag body of the description
-    body = _URL_RE.sub("", loc_desc)
+    body = _URL_RE.sub("", loc_desc.split("\n---\n", 1)[0])   # translated part only; verbatim English credit block follows
     body = re.sub(r"#[A-Za-z0-9_]+", "", body).strip()
     info = LANGUAGES.get(lang)
     if info and info[2]:
@@ -381,7 +448,10 @@ def generate_for_project(project_dir, title, description, out_dir, *,
         # Localized title & description (skip "en" in localizations map since snippet.defaultLanguage="en")
         if lang != "en":
             try:
-                loc_title = (tr_fn([title], lang)[0] or "").strip()
+                base_title, shorts_tag = split_shorts_tag(title)
+                loc_title = clean_title((tr_fn([base_title], lang)[0] or "").strip())
+                if shorts_tag:
+                    loc_title = f"{loc_title} #Shorts"
                 if len(loc_title) > 100:
                     loc_title = loc_title[:97].rsplit(" ", 1)[0].rstrip(" ,;:-") + "..."
                 loc_desc = translate_description(description, lang, tr_fn)
@@ -393,6 +463,9 @@ def generate_for_project(project_dir, title, description, out_dir, *,
             except Exception as e:
                 dropped[f"{lang}_meta"] = f"meta_error: {type(e).__name__}: {e}"[:160]
 
+    for old in out_dir.glob("*.srt"):
+        if old.stem not in captions:
+            old.unlink()   # never leave a stale/failed track that could be uploaded by mistake
     result = {
         "captions": captions,
         "localizations": localizations,

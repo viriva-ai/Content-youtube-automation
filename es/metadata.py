@@ -144,7 +144,7 @@ def description_variant(item, hook, hashtags, commentary=None, project_key="", p
     if synthetic:
         lines.append(DISCLOSURE)
     lines += ["", " ".join(hashtags)]
-    desc = "\\n".join(lines).strip()
+    desc = "\n".join(lines).strip()
     assert ATTRIB_MARK in desc and (not synthetic or DISCLOSURE in desc)
     return desc, idx
 

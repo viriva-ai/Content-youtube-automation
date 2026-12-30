@@ -175,3 +175,31 @@ def test_upload_multilingual_non_fatal_on_missing_caption_scope(tmp_path):
     assert summary["captions_uploaded"] == []
     assert len(summary["captions_failed"]) == 1  # stopped immediately after 403 insufficient scope
     assert "youtube.force-ssl" in summary.get("scope_note", "")
+
+def test_description_variant_uses_real_newlines():
+    from es import metadata
+    item = {"title": "Real Story", "channel": "Creator", "url": "https://www.youtube.com/watch?v=abc123",
+            "tier_reason": "Creative Commons BY"}
+    for prev in (None, 0, 1, 2, 3):
+        desc, _ = metadata.description_variant(item, "A mother worked every night", ["#Shorts"], {"closing": "Never give up."},
+                                               "k", prev, True)
+        assert chr(92) + "n" not in desc
+        assert desc.count("\n") >= 5
+        assert "creativecommons.org/licenses/by/3.0/" in desc
+
+
+def test_sentence_grouping_and_localized_credit_block():
+    chunks = [(0.2, 1.0, "This is a story about"), (1.0, 2.0, "quiet courage:"), (2.0, 4.8, "Rules of Life and Death."),
+              (5.0, 5.7, "This is our"), (5.7, 6.1, "wish,")]
+    g = localize.group_sentence_cues(chunks)
+    assert g[0] == (0.2, 4.8, "This is a story about quiet courage: Rules of Life and Death.")
+    assert g[1][2] == "This is our wish,"
+    lit = "Hook\\n\\nOriginal video: \"Real Story\" by Creator\\nhttps://www.youtube.com/watch?v=abc123\\n" \
+          "Licence: Creative Commons BY (https://creativecommons.org/licenses/by/3.0/). Changes: cut.\\n\\n" \
+          "The English voice is AI-generated from a translation of the original speaker."
+    out = localize.translate_description(lit, "hi", lambda texts, lang: ["अनुवादित पंक्ति" for _ in texts])
+    assert chr(92) + "n" not in out
+    assert 'Original video: "Real Story" by Creator' in out
+    assert "https://creativecommons.org/licenses/by/3.0/" in out
+    assert localize.split_shorts_tag("Rules of Life and Death | A Felt Story #Shorts") == ("Rules of Life and Death | A Felt Story", True)
+    assert localize.clean_title("Règles \u266a Une histoire\u202c") == "Règles Une histoire"
