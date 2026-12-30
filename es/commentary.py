@@ -49,47 +49,109 @@ def _fill(tpl, hook):
     return s if len(s.split()) <= MAX_WORDS else None
 
 
-def generate(hook, lines=None, project_key="", previous=None, avoid_previous=True):
-    """{"intro", "closing", "intro_style", "closing_style"} tailored to the story hook.
+CLAIM_WORDS = {
+    "courage": r"\b(courage\w*|brave\w*|fearless\w*)\b",
+    "love": r"\b(love[sd]?|loving|loved ones)\b",
+    "victory": r"\b(victor\w*|won|win|success\w*|achieve\w*|cleared|rank)\b",
+    "patience": r"\b(patien\w*|hard work|worked hard|years)\b",
+    "proud": r"\b(proud\w*|happy|happiness|congratulat\w*)\b",
+    "hope": r"\b(hope\w*)\b",
+    "effort": r"\b(effort\w*|hard work|worked hard|struggle\w*)\b",
+}
 
-    previous: commentary dict of the prior Short (default: from the rotation state)."""
+
+def _supported(text, window_text):
+    """Every claim word used in a commentary line must appear (as a word stem) in the window's dub text."""
+    for key, pat in CLAIM_WORDS.items():
+        if re.search(pat, text, re.I) and not re.search(pat, window_text, re.I):
+            return False
+    return True
+
+
+def _excerpt(lines, max_words=12):
+    """A short verbatim excerpt from the window: the first dub line of 4..max_words words that names a person."""
+    from . import fit
+    for l in lines or []:
+        t = " ".join(str(l[3] if isinstance(l, (list, tuple)) and len(l) > 3 else l).split()).strip()
+        w = t.split()
+        if 4 <= len(w) <= max_words and fit.PERSON_RE.search(t):
+            return t.rstrip(".!?,;: ")
+    return None
+
+
+def generate(hook, lines=None, project_key="", previous=None, avoid_previous=True, item=None):
+    """Faithful commentary, or None when no faithful line can be built (render then skips commentary).
+
+    30 Dec 2026: commentary must be built from what the window actually says. Generic claims ("quiet courage",
+    "someone refusing to give up on someone they love", "victory", "proud moment") are only used when the
+    window's dub text supports them. The intro quotes a short verbatim excerpt of the window; the closing is a
+    supported reflection. If the content-fit check says the window is not a specific person's real-life story,
+    or no usable excerpt exists, returns None instead of inventing a line."""
+    from . import fit
     hook = _clean_hook(hook)
+    lines = lines or []
+    window_text = " ".join(str(l[3]) for l in lines if isinstance(l, (list, tuple)) and len(l) > 3)
+    if item is not None and not fit.check(item, lines)[0]:
+        return None
+    if item is None and not fit.window_narrates_event(lines)[0]:
+        return None
+    excerpt = _excerpt(lines)
+    if not excerpt:
+        return None
     if previous is None and avoid_previous:
         previous = style.previous_field(project_key, "commentary") or {}
     previous = previous or {}
     n = style._hash(project_key or hook)
-    intro = closing = None
-    i_style = c_style = 0
-    for k in range(len(INTROS)):
-        idx = (n + k) % len(INTROS)
-        cand = _fill(INTROS[idx], hook)
-        if cand and idx != previous.get("intro_style") and cand != previous.get("intro"):
+    intro_opts = [
+        f"In their own words: {excerpt}.",
+        f"Listen to this, in their own words: {excerpt}.",
+        f"Here is how it is told: {excerpt}.",
+    ]
+    intro = None
+    i_style = 0
+    for k in range(len(intro_opts)):
+        idx = (n + k) % len(intro_opts)
+        cand = intro_opts[idx]
+        if len(cand.split()) <= MAX_WORDS + 4 and idx != previous.get("intro_style"):
             intro, i_style = cand, idx
             break
+    if intro is None:
+        intro = intro_opts[0] if len(intro_opts[0].split()) <= MAX_WORDS + 4 else None
+    if intro is None:
+        return None
+    closing = None
+    c_style = 0
     for k in range(len(CLOSINGS)):
         idx = (n // 7 + k) % len(CLOSINGS)
-        cand = _fill(CLOSINGS[idx], hook)
-        if cand and idx != previous.get("closing_style") and cand != previous.get("closing"):
+        cand = CLOSINGS[idx]
+        if _supported(cand, window_text) and idx != previous.get("closing_style"):
             closing, c_style = cand, idx
             break
-    intro = intro or INTROS[0]
-    closing = closing or CLOSINGS[0]
+    if closing is None:
+        # neutral closing that makes no claim about the people in the story
+        closing, c_style = "Thank you for listening to this story, told in the speaker's own words.", len(CLOSINGS)
     return {"intro": intro, "closing": closing, "intro_style": i_style, "closing_style": c_style,
-            "original_commentary": True}
+            "original_commentary": True, "faithful_excerpt": excerpt}
 
 
 def ensure(P, C, kind="short", persist=True):
-    """Commentary dict stored in the project config (generated once, faithful to the hook)."""
+    """Commentary dict stored in the project config, or None when no faithful commentary can be built.
+
+    A stored commentary is re-validated against the current window so older generic lines are not reused."""
     com = C.get("commentary")
-    if isinstance(com, dict) and com.get("intro") and com.get("closing"):
-        return com
     if com is False or C.get("commentary_enabled") is False:
         return None
+    lines = [l for l in C.get("lines", []) if len(l) > 3]
+    item = C.get("source_meta") or None
+    if isinstance(com, dict) and com.get("intro") and com.get("closing") and com.get("faithful_excerpt"):
+        window_text = " ".join(str(l[3]) for l in lines)
+        if com["faithful_excerpt"] in window_text and _supported(com["closing"], window_text):
+            return com
     hook = C.get("hook") or " ".join(x for x in (C.get("title") or []) if x)
     key = str((C.get("source_meta") or {}).get("id") or P.name)
-    com = generate(hook, [l[3] for l in C.get("lines", []) if len(l) > 3], project_key=key)
-    C["commentary"] = com
-    if persist:
+    com = generate(hook, lines, project_key=key, item=item)
+    C["commentary"] = com if com else False
+    if persist and com:
         style.record(key, kind, commentary=com)
     return com
 

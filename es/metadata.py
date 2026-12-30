@@ -58,6 +58,16 @@ def for_project(cfg, timeline, item, cats, lw=None):
     slots = cfg.get("title_slots") or {}
     ranked = keywords.titles(cats, slots, band=cfg.get("title"), lw=lw)
     tg, hs = keywords.tags(cats, text, lw=lw, band=cfg.get("title"))
+    # 30 Dec 2026: "true story / success story / dream come true / real life story" tags only when the content-fit
+    # check confirms the window is a specific person's real-life story (es/fit.py).
+    from . import fit
+    fit_lines = cfg.get("lines") or []
+    fit_item = dict(item or {})
+    fit_item.setdefault("title", (cfg.get("source_meta") or {}).get("title"))
+    fit_item["channel"] = fit_item.get("channel") or (cfg.get("source_meta") or {}).get("channel")
+    fit_ok = fit.check(fit_item, fit_lines)[0] if fit_lines else False
+    tg = fit.filter_tags(tg, fit_ok)
+    hs = fit.filter_tags(hs, fit_ok) or ["#Shorts"]
     hook = " ".join(cfg.get("title", [])).strip() or (ranked[0]["title"] if ranked else "")
     from . import style
     key = str((cfg.get("source_meta") or {}).get("id") or item.get("id") or hook)

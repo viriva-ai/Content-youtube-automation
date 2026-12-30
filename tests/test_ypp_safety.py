@@ -78,8 +78,12 @@ def test_theme_and_track_rotation_never_repeats_previous(tmp_path, monkeypatch):
 
 def test_commentary_varies_and_is_short():
     from es import commentary
-    a = commentary.generate("A farmer's daughter cracked UPSC at home", project_key="p1", previous={})
-    b = commentary.generate("A farmer's daughter cracked UPSC at home", project_key="p2", previous=a)
+    lines = [[0, 3, "s1", "I'm so happy that my daughter cleared the UPSC."],
+             [3, 6, "s1", "I'm a farmer. I work in the fields."],
+             [6, 9, "s1", "She did all the housework, and studied right here at home."],
+             [9, 12, "s1", "She just worked hard. It was her fourth attempt."]]
+    a = commentary.generate("A farmer's daughter cracked UPSC at home", lines, project_key="p1", previous={})
+    b = commentary.generate("A farmer's daughter cracked UPSC at home", lines, project_key="p2", previous=a)
     assert a["intro_style"] != b["intro_style"] and a["closing_style"] != b["closing_style"]
     for c in (a, b):
         assert len(c["intro"].split()) <= commentary.MAX_WORDS and len(c["closing"].split()) <= commentary.MAX_WORDS
