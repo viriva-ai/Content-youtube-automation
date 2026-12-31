@@ -185,3 +185,102 @@ def auto_crop(path, start, end, n=8):
     cx = int(min(max(0, mx - cw / 2), w - cw))
     cy = int(min(max(0, my - 0.38 * ch), h - ch))
     return [cx, cy, cw]
+
+
+WIDE_LAYOUT = "wide_full_frame"   # full source frame scaled to 1080 wide, centred in the 1080x845 middle panel
+PANEL_W, PANEL_H, PANEL_Y = 1080, 845, 300
+
+
+def wide_geometry(w, h):
+    """Where the full source frame lands in the 1080x1920 Short: scaled to 1080 wide (shrunk only if it would not
+    fit the 845 px panel, e.g. portrait sources), centred in the middle panel. Returns dict with pixel box."""
+    sw = PANEL_W
+    sh = int(round(h * sw / w))
+    if sh > PANEL_H:
+        sh = PANEL_H
+        sw = int(round(w * sh / h))
+    sw -= sw % 2; sh -= sh % 2
+    x = (PANEL_W - sw) // 2
+    y = PANEL_Y + (PANEL_H - sh) // 2
+    return {"scaled_w": sw, "scaled_h": sh, "x": x, "y": y, "source_w": w, "source_h": h}
+
+
+def wide_fallback_allowed(rep):
+    """Only framing failures of the speaker crop qualify: head cut by the crop, or two similar-size people.
+    Burned-in text, tiny faces and 'no face' failures are never rescued by the wide layout."""
+    reasons = rep.get("reasons") or []
+    if rep.get("ok") or not reasons:
+        return False
+    framing = [r for r in reasons if "head cut off" in r or "two people of similar size" in r]
+    other = [r for r in reasons if r not in framing]
+    return bool(framing) and not other
+
+
+def analyze_wide(path, start=None, end=None, n=12, rules=None):
+    """Frame check for the wide layout: the whole source frame is shown, so heads are checked against the source
+    frame edges only (layout 'long' = full frame), and the two-person vertical-crop rule does not apply because
+    nobody is cropped out. Tiny-face, face-share and burned-in-text limits are the unchanged ones. In addition the
+    largest face must stay >= min_face_h of the SOURCE frame height after scaling is irrelevant (scale keeps the
+    ratio), so the existing tiny-face limit applies directly."""
+    rep = analyze(path, start, end, n, rules, crop=None, layout="long")
+    rep["layout"] = WIDE_LAYOUT
+    try:
+        w, h, _ = probe(path)
+        rep["wide_geometry"] = wide_geometry(w, h)
+    except Exception:
+        pass
+    return rep
+
+
+def check_rendered_short(base_path, layout="speaker_crop", start=None, end=None, n=12, rules=None, box=None):
+    """Frame check on the ACTUAL rendered Short layout (out/base.mp4, graded footage before captions).
+
+    Looks only at the middle panel (y 300..1145). For the wide layout the picture is the centred full-frame box,
+    so the panel is cropped to that box first; blurred background never counts. Same limits as the source check:
+    tiny faces (median face height vs the picture height), face share, burned-in text, head cut by the picture edge.
+    The two-person rule applies only to the speaker-crop layout."""
+    rules = rules or {}
+    cv2 = _cv()
+    from .quality import head_check
+    cap = cv2.VideoCapture(str(base_path))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    total = (cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0) / fps
+    a = start if start is not None else 0.0
+    b = end if end is not None else total
+    frames_ = []
+    for k in range(n):
+        t = a + (b - a) * (k + 0.5) / n
+        cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+        ok, fr = cap.read()
+        if ok:
+            frames_.append(fr)
+    cap.release()
+    per_frame, face_h, with_face, subs = [], [], 0, 0
+    for img in frames_:
+        panel = img[PANEL_Y:PANEL_Y + PANEL_H, 0:PANEL_W]
+        pic = panel
+        if layout == WIDE_LAYOUT and box:
+            x, y, w_, h_ = box
+            pic = img[y:y + h_, x:x + w_]
+        fs = faces(pic)
+        per_frame.append(fs)
+        if fs:
+            with_face += 1
+            face_h.append(max(f[3] for f in fs) / pic.shape[0])
+        if text_bands(pic, (0.55, 1.0)) > 0:
+            subs += 1
+    med = statistics.median(face_h) if face_h else 0.0
+    reasons = []
+    if with_face and med < rules.get("min_face_h", 0.09):
+        reasons.append(f"tiny faces (median face height {med:.1%} of frame)")
+    if with_face < len(frames_) * rules.get("min_face_share", 0.4):
+        reasons.append(f"speaker face visible in only {with_face}/{len(frames_)} sampled frames")
+    share = subs / max(1, len(frames_))
+    if share >= rules.get("max_subtitle_share", 0.5):
+        reasons.append(f"possible burned-in subtitles ({subs}/{len(frames_)} frames)")
+    hok, hwhy, hst = head_check(per_frame, pic.shape[1] if frames_ else 1, pic.shape[0] if frames_ else 1, None,
+                                rules.get("head_check"))
+    reasons += hwhy
+    return {"ok": not reasons, "reasons": reasons, "layout": layout, "frames": len(frames_), "face_frames": with_face,
+            "median_face_h": round(med, 3), "subtitle_share": round(share, 2), "head_check": {**hst, "ok": hok},
+            "checked_on": "rendered base.mp4 middle panel"}

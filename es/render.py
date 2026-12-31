@@ -499,8 +499,20 @@ def render(project, allow_unreviewed_images=False, auto_checked=False, preview=F
     SEGS = C["segs"]; SRC = C["_src"]
     ins = " ".join(f"-ss {sg[0]} -t {sg[1] - sg[0]:.3f} -i '{SRC}'" for sg in SEGS)
     fc = ""
+    wide = C.get("layout") == "wide_full_frame"   # 31 Dec 2026: full source frame in the middle panel (no speaker crop)
+    if wide:
+        from .frames import probe as _probe, wide_geometry
+        _sw, _sh, _ = _probe(SRC)
+        WG = wide_geometry(_sw, _sh)
     for i, (s, e, cx, cy, cw, *opt) in enumerate(SEGS):
         ch = round(cw * 610 / 780)
+        if wide:
+            fg = f"scale={WG['scaled_w']}:{WG['scaled_h']}:flags=lanczos," + GRADE
+            ov = f"overlay={WG['x']}:{WG['y']}"
+            fc += (f"[{i}:v]fps={FPS},setpts=PTS-STARTPTS,split[a{i}][b{i}];[a{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,"
+                   f"eq=brightness=-0.18:saturation=0.7[bg{i}];[b{i}]{fg}[fg{i}];"
+                   f"[bg{i}][fg{i}]{ov},setsar=1[v{i}];")
+            continue
         bgsrc = f"crop={cw}:{ch}:{cx}:{cy}," if opt else ""
         ins_px = int(theme.get("panel_inset") or 0)
         if ins_px:
@@ -619,7 +631,7 @@ def render(project, allow_unreviewed_images=False, auto_checked=False, preview=F
                                                    "story_clip_s": CLIP, "segs": SEGS,
                                                    "theme": theme["id"], "commentary": com if intro_audio is not None else None,
                                                    "caption_box": [0, CAP_TOP, 1080, 260], "caption_center_y": CAPTION_CY,
-                                                   "caption_layout": "centered", "hook_y": 1170, "insert_box": [0, 540, 1080, 600],
+                                                   "layout": C.get("layout") or "speaker_crop", "wide_box": ([WG["x"], WG["y"], WG["scaled_w"], WG["scaled_h"]] if wide else None), "caption_layout": "centered", "hook_y": 1170, "insert_box": [0, 540, 1080, 600],
                                                    "top_cc_band_px": 300, "music_track": C.get("_music_track"),
                                                    "color_grade": GRADE}, indent=1))
     dec = subprocess.Popen(f'ffmpeg -nostdin -v error -i "{OUT}/base.mp4" -f rawvideo -pix_fmt rgb24 -', shell=True, stdout=subprocess.PIPE)

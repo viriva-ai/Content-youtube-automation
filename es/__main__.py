@@ -51,11 +51,28 @@ elif a.cmd == "prepare":
         if layout == "long":
             sg[2:5] = [0, 0, 0]
             rep = frames.analyze(src, sg[0], sg[1], n=20, rules=rules, crop=None, layout="long")
+        elif cfg.get("layout") == frames.WIDE_LAYOUT and sg[2] is not None:
+            rep = frames.analyze_wide(src, sg[0], sg[1], rules=rules)
         elif sg[2] is None:
             sg[2:5], rep = frames.reframe(src, sg[0], sg[1], rules=rules)
             cfg["crop_auto"] = True
         else:
             rep = frames.analyze(src, sg[0], sg[1], rules=rules, crop=sg[2:5])
+        if layout == "short" and not rep.get("ok", True) and frames.wide_fallback_allowed(rep):
+            # 31 Dec 2026: the speaker crop would cut a head / split two similar-size people -> show the full
+            # source frame (scaled to 1080 wide) in the middle panel, and re-run the frame check on that layout.
+            sg[2:5], rep_crop = sg[2:5], rep
+            rep = frames.analyze_wide(src, sg[0], sg[1], rules=rules)
+            rep["crop_layout_problems"] = rep_crop.get("reasons", [])
+            if rep.get("ok"):
+                cfg["layout"] = frames.WIDE_LAYOUT
+                print("wide-frame fallback: speaker crop failed (" + "; ".join(rep_crop.get("reasons", []))
+                      + "); full source frame passes the frame check")
+            else:
+                print("wide-frame fallback rejected: " + "; ".join(rep.get("reasons", [])))
+                rep = rep_crop
+                if cfg.get("layout") == frames.WIDE_LAYOUT:
+                    cfg.pop("layout", None)
         rep.pop("_faces", None)
         print("frames", sg[:2], json.dumps(rep))
         if not rep.get("ok", True):
