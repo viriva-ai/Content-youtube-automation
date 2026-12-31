@@ -95,7 +95,7 @@ def transcribe_window(audio_path, language, window, model_size=None):
     a = int(off * 16000)
     b = min(len(audio), int((float(window[1]) + 2.0) * 16000))
     segs, _ = m.transcribe(audio[a:b], task="transcribe", language=language, vad_filter=True,
-                           condition_on_previous_text=False, temperature=0.0, beam_size=5)
+                           condition_on_previous_text=False, beam_size=5)
     return [{**s, "start": s["start"] + off, "end": s["end"] + off}
             for s in _segs(segs, (b - a) / 16000, f"transcribe_window ({language}, {chosen})")]
 

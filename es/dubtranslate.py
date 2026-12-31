@@ -204,9 +204,35 @@ def _native_ends_sentence(text):
     return bool(INDIC_SENT_END.search(str(text or "").strip()))
 
 
+def _is_valid_native_segs(segs, min_words=10):
+    """True if native segments have real readable text (no UTF-8 replacement garbage and >= min_words)."""
+    if not segs:
+        return False
+    full = " ".join(str(s.get("text", "")) for s in segs)
+    if "\ufffd" in full:
+        return False
+    return len(full.split()) >= min_words
+
+
+def _dedup_overlap_words(prev_text, next_text):
+    """Strip repeated rolling-caption prefix words when adjacent YouTube captions overlap in time."""
+    pw = str(prev_text).split()
+    nw = str(next_text).split()
+    if not pw or not nw:
+        return str(next_text).strip()
+    norm = lambda x: x.strip(".,?!|\u0964\u0965 ")
+    best = 0
+    for k in range(min(len(pw), len(nw), 8), 0, -1):
+        if [norm(x) for x in pw[-k:]] == [norm(x) for x in nw[:k]]:
+            best = k
+            break
+    return " ".join(nw[best:]).strip()
+
+
 def merge_native_segments(segs, max_gap_s=2.0, max_group_s=MAX_NATIVE_GROUP_S, max_words=MAX_NATIVE_GROUP_WORDS):
     """Merge native-language Whisper/caption segments into complete sentences.
-    Reuses dubmerge's boundary idea (sentence punctuation + gap + max duration/word cap) with Indic danda support."""
+    Reuses dubmerge's boundary idea (sentence punctuation + gap + max duration/word cap) with Indic danda support
+    and rolling-caption overlap deduplication."""
     clean = []
     for s in segs or []:
         t = " ".join(str(s.get("text", "")).split()).strip()
@@ -220,15 +246,19 @@ def merge_native_segments(segs, max_gap_s=2.0, max_group_s=MAX_NATIVE_GROUP_S, m
     cur = dict(clean[0])
     for nxt in clean[1:]:
         gap = nxt["start"] - cur["end"]
+        nxt_txt = _dedup_overlap_words(cur["text"], nxt["text"]) if gap < -0.05 else nxt["text"]
+        if not nxt_txt:
+            cur["end"] = round(max(cur["end"], nxt["end"]), 2)
+            continue
         dur = nxt["end"] - cur["start"]
-        words = len(cur["text"].split()) + len(nxt["text"].split())
+        words = len(cur["text"].split()) + len(nxt_txt.split())
         if (not _native_ends_sentence(cur["text"]) and gap <= max_gap_s
                 and dur <= max_group_s and words <= max_words):
-            cur["text"] = (cur["text"] + " " + nxt["text"]).strip()
+            cur["text"] = (cur["text"] + " " + nxt_txt).strip()
             cur["end"] = round(max(cur["end"], nxt["end"]), 2)
         else:
             out.append(cur)
-            cur = dict(nxt)
+            cur = {"start": nxt["start"], "end": nxt["end"], "text": nxt_txt}
     out.append(cur)
     return out
 
