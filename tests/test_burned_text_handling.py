@@ -1,6 +1,11 @@
 """Tests for burned-in text detection, crop-out / theme cover-band handling, and strict limits (31 Dec 2026)."""
-import cv2
 import numpy as np
+import pytest
+
+try:
+    import cv2
+except ImportError:
+    cv2 = None
 
 from es import frames, render
 
@@ -17,6 +22,7 @@ def _make_frame_with_subtitles(H=720, W=1280, bands=((620, 665),)):
     return img
 
 
+@pytest.mark.skipif(cv2 is None, reason="opencv not installed in minimal CI")
 def test_text_band_boxes_detects_lower_subtitle():
     img = _make_frame_with_subtitles(720, 1280, bands=((620, 665),))
     boxes = frames.text_band_boxes(img, (0.55, 1.0))
@@ -24,10 +30,16 @@ def test_text_band_boxes_detects_lower_subtitle():
     assert frames.text_bands(img, (0.55, 1.0)) == len(boxes)
 
 
-def test_detect_text_band_safe_cover_passes():
+def test_detect_text_band_safe_cover_passes(monkeypatch):
     """Lower-third burned-in text (<= 22% height, well below face) passes detect_text_band."""
-    img = _make_frame_with_subtitles(720, 1280, bands=((630, 675),))
-    # Face sits comfortably in upper half (y=120..300)
+    if cv2 is not None:
+        img = _make_frame_with_subtitles(720, 1280, bands=((630, 675),))
+    else:
+        img = np.full((720, 1280, 3), 45, dtype=np.uint8)
+        monkeypatch.setattr(
+            frames, "text_band_boxes",
+            lambda im, region=(0.6, 1.0): [] if int(im[630:675].max()) == 0 else [(180, 635, 640, 35)],
+        )
     per_frame_faces = [[(540, 120, 180, 180)] for _ in range(4)]
     fr = [(float(i), img) for i in range(4)]
 
@@ -37,10 +49,16 @@ def test_detect_text_band_safe_cover_passes():
     assert tb["residual_subtitle_share"] == 0.0
 
 
-def test_detect_text_band_rejects_over_22_percent():
+def test_detect_text_band_rejects_over_22_percent(monkeypatch):
     """If covering the text bands requires > 22% of frame height, reject."""
-    # Two separated text bands spanning y=460..690 -> ~32% of 720px height
-    img = _make_frame_with_subtitles(720, 1280, bands=((460, 505), (645, 690)))
+    if cv2 is not None:
+        img = _make_frame_with_subtitles(720, 1280, bands=((460, 505), (645, 690)))
+    else:
+        img = np.full((720, 1280, 3), 45, dtype=np.uint8)
+        monkeypatch.setattr(
+            frames, "text_band_boxes",
+            lambda im, region=(0.6, 1.0): [(180, 465, 640, 35), (180, 650, 640, 35)],
+        )
     per_frame_faces = [[(540, 80, 160, 160)] for _ in range(4)]
     fr = [(float(i), img) for i in range(4)]
 
@@ -49,9 +67,16 @@ def test_detect_text_band_rejects_over_22_percent():
     assert "22%" in tb["reason"]
 
 
-def test_detect_text_band_rejects_face_overlap():
+def test_detect_text_band_rejects_face_overlap(monkeypatch):
     """Cover band must NEVER cover any part of a speaker's face (including chin margin)."""
-    img = _make_frame_with_subtitles(720, 1280, bands=((540, 585),))
+    if cv2 is not None:
+        img = _make_frame_with_subtitles(720, 1280, bands=((540, 585),))
+    else:
+        img = np.full((720, 1280, 3), 45, dtype=np.uint8)
+        monkeypatch.setattr(
+            frames, "text_band_boxes",
+            lambda im, region=(0.6, 1.0): [(180, 545, 640, 35)],
+        )
     # Face extends down to y=420+160=580 -> overlaps [540, 585]!
     per_frame_faces = [[(540, 420, 160, 160)] for _ in range(4)]
     fr = [(float(i), img) for i in range(4)]
@@ -91,12 +116,19 @@ def test_render_text_mask_filter_theme_and_cap():
 
 def test_resolve_text_band_prefers_crop_out_then_cover_band(monkeypatch):
     """Order of preference: (a) crop_out when shifting crop upward passes analyze; else (b) cover_band."""
-    img = _make_frame_with_subtitles(720, 1280, bands=((635, 680),))
+    if cv2 is not None:
+        img = _make_frame_with_subtitles(720, 1280, bands=((635, 680),))
+    else:
+        img = np.full((720, 1280, 3), 45, dtype=np.uint8)
+        monkeypatch.setattr(
+            frames, "text_band_boxes",
+            lambda im, region=(0.6, 1.0): [] if int(im[-85:].max()) == 0 else [(100, im.shape[0] - 80, 500, 35)],
+        )
     fr = [(float(i), img) for i in range(4)]
     monkeypatch.setattr(frames, "sample", lambda *a, **kw: fr)
     monkeypatch.setattr(frames, "faces", lambda im: [(540, 100, 160, 160)])
 
-    # Case (a): shifting crop upward (cy < 100) removes the text band and passes
+    # Case (a): shifting crop upward (cy < 60) removes the text band and passes
     def fake_analyze_crop_ok(path, start, end, n=12, rules=None, crop=None, layout="short"):
         if crop and crop[1] < 60:
             return {"ok": True, "reasons": [], "crop": crop, "_faces": [[(540, 100, 160, 160)]] * 4}
