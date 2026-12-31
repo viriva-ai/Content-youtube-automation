@@ -58,6 +58,21 @@ elif a.cmd == "prepare":
             cfg["crop_auto"] = True
         else:
             rep = frames.analyze(src, sg[0], sg[1], rules=rules, crop=sg[2:5])
+        if layout == "short" and not rep.get("ok", True) and frames.burned_text_only(rep):
+            # 31 Dec 2026: burned-in text handling — (a) crop it out if head/face stay clear, else (b) cover <=22% band
+            tb_res = frames.resolve_text_band(src, sg[0], sg[1], crop=sg[2:5] if cfg.get("layout") != frames.WIDE_LAYOUT else None,
+                                              rules=rules, layout="long" if cfg.get("layout") == frames.WIDE_LAYOUT else "short")
+            if tb_res["method"] == "crop_out":
+                sg[2:5] = tb_res["crop"]
+                cfg.pop("text_mask", None)
+                rep = tb_res["report"]
+                print("burned-in text resolved via crop_out:", sg[2:5])
+            elif tb_res["method"] == "cover_band":
+                cfg["text_mask"] = tb_res["text_mask"]
+                rep = tb_res["report"]
+                print("burned-in text resolved via cover_band:", cfg["text_mask"])
+            else:
+                rep = tb_res["report"]
         if layout == "short" and not rep.get("ok", True) and frames.wide_fallback_allowed(rep):
             # 31 Dec 2026: the speaker crop would cut a head / split two similar-size people -> show the full
             # source frame (scaled to 1080 wide) in the middle panel, and re-run the frame check on that layout.
@@ -68,6 +83,18 @@ elif a.cmd == "prepare":
                 cfg["layout"] = frames.WIDE_LAYOUT
                 print("wide-frame fallback: speaker crop failed (" + "; ".join(rep_crop.get("reasons", []))
                       + "); full source frame passes the frame check")
+            elif frames.burned_text_only(rep):
+                tb_w = frames.resolve_text_band(src, sg[0], sg[1], crop=None, rules=rules, layout="long")
+                if tb_w["method"] == "cover_band":
+                    cfg["layout"] = frames.WIDE_LAYOUT
+                    cfg["text_mask"] = tb_w["text_mask"]
+                    rep = tb_w["report"]
+                    print("wide-frame fallback + cover_band resolved burned-in text:", cfg["text_mask"])
+                else:
+                    print("wide-frame fallback rejected (uncoverable burned-in text): " + tb_w.get("reason", ""))
+                    rep = rep_crop
+                    if cfg.get("layout") == frames.WIDE_LAYOUT:
+                        cfg.pop("layout", None)
             else:
                 print("wide-frame fallback rejected: " + "; ".join(rep.get("reasons", [])))
                 rep = rep_crop

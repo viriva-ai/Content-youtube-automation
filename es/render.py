@@ -336,6 +336,32 @@ def _to_sr(a, sr):
     return np.asarray(a, np.float32)
 
 
+def _text_mask_filter(C, theme, panel_h):
+    """FFmpeg filter fragment to cover a detected burned-in text band with a soft theme-matched band.
+    Strictly enforces <= 22% of panel height and never touches the top 300 px band."""
+    tm = C.get("text_mask") or {}
+    if not tm:
+        return ""
+    y0f = float(tm.get("y0_frac", 0.0))
+    y1f = float(tm.get("y1_frac", 0.0))
+    if y1f <= y0f or (y1f - y0f) > 0.225:
+        return ""
+    my = max(0, int(round(y0f * panel_h)))
+    mh = max(2, int(round((y1f - y0f) * panel_h)))
+    if my + mh > panel_h:
+        mh = max(2, panel_h - my)
+    c0 = (theme.get("band") or [(24, 18, 36)])[0]
+    hex_c = f"0x{int(c0[0]):02x}{int(c0[1]):02x}{int(c0[2]):02x}"
+    # Soft feathered edges (6 px top/bottom at 0.45 opacity) + solid theme-matched cover (0.94 opacity)
+    parts = []
+    if my >= 6:
+        parts.append(f"drawbox=x=0:y={my - 6}:w=iw:h=6:color={hex_c}@0.45:t=fill")
+    parts.append(f"drawbox=x=0:y={my}:w=iw:h={mh}:color={hex_c}@0.94:t=fill")
+    if my + mh + 6 <= panel_h:
+        parts.append(f"drawbox=x=0:y={my + mh}:w=iw:h=6:color={hex_c}@0.45:t=fill")
+    return "," + ",".join(parts)
+
+
 def theme_band(theme):
     """Empty top 300 px band in the theme palette (never any text: YouTube Shorts CC sits there)."""
     import numpy as np
@@ -507,7 +533,7 @@ def render(project, allow_unreviewed_images=False, auto_checked=False, preview=F
     for i, (s, e, cx, cy, cw, *opt) in enumerate(SEGS):
         ch = round(cw * 610 / 780)
         if wide:
-            fg = f"scale={WG['scaled_w']}:{WG['scaled_h']}:flags=lanczos," + GRADE
+            fg = f"scale={WG['scaled_w']}:{WG['scaled_h']}:flags=lanczos," + GRADE + _text_mask_filter(C, theme, WG["scaled_h"])
             ov = f"overlay={WG['x']}:{WG['y']}"
             fc += (f"[{i}:v]fps={FPS},setpts=PTS-STARTPTS,split[a{i}][b{i}];[a{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,"
                    f"eq=brightness=-0.18:saturation=0.7[bg{i}];[b{i}]{fg}[fg{i}];"
@@ -517,10 +543,10 @@ def render(project, allow_unreviewed_images=False, auto_checked=False, preview=F
         ins_px = int(theme.get("panel_inset") or 0)
         if ins_px:
             pw = 1080 - 2 * ins_px; ph = round(845 * pw / 1080)
-            fg = (f"crop={cw}:{ch}:{cx}:{cy},scale={pw}:{ph}:flags=lanczos," + GRADE)
+            fg = (f"crop={cw}:{ch}:{cx}:{cy},scale={pw}:{ph}:flags=lanczos," + GRADE + _text_mask_filter(C, theme, ph))
             ov = f"overlay={ins_px}:{300 + (845 - ph) // 2}"
         else:
-            fg = f"crop={cw}:{ch}:{cx}:{cy},scale=1080:845:flags=lanczos," + GRADE
+            fg = f"crop={cw}:{ch}:{cx}:{cy},scale=1080:845:flags=lanczos," + GRADE + _text_mask_filter(C, theme, 845)
             ov = "overlay=0:300"
         fc += (f"[{i}:v]fps={FPS},setpts=PTS-STARTPTS,split[a{i}][b{i}];[a{i}]{bgsrc}scale=-2:1920,crop=1080:1920,boxblur=30:3,"
                f"eq=brightness=-0.18:saturation=0.7[bg{i}];[b{i}]{fg}[fg{i}];"
@@ -633,7 +659,7 @@ def render(project, allow_unreviewed_images=False, auto_checked=False, preview=F
                                                    "caption_box": [0, CAP_TOP, 1080, 260], "caption_center_y": CAPTION_CY,
                                                    "layout": C.get("layout") or "speaker_crop", "wide_box": ([WG["x"], WG["y"], WG["scaled_w"], WG["scaled_h"]] if wide else None), "caption_layout": "centered", "hook_y": 1170, "insert_box": [0, 540, 1080, 600],
                                                    "top_cc_band_px": 300, "music_track": C.get("_music_track"),
-                                                   "color_grade": GRADE}, indent=1))
+                                                   "color_grade": GRADE, "text_mask": C.get("text_mask")}, indent=1))
     dec = subprocess.Popen(f'ffmpeg -nostdin -v error -i "{OUT}/base.mp4" -f rawvideo -pix_fmt rgb24 -', shell=True, stdout=subprocess.PIPE)
     enc = subprocess.Popen(f'ffmpeg -nostdin -y -v error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r {FPS} -i - -i "{OUT}/mix_raw.wav" '
                            f'-af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p '

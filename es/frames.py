@@ -68,24 +68,203 @@ def faces(img, min_score=0.75):
     return out
 
 
-def text_bands(img, region=(0.6, 1.0)):
-    """Count wide, short, high-contrast horizontal bands (how burned-in captions look)."""
+MAX_TEXT_COVER_SHARE = 0.22   # never cover more than ~22% of the frame height
+
+
+def text_band_boxes(img, region=(0.6, 1.0)):
+    """Return bounding boxes [(x, y, w, h), ...] in full-image pixel coordinates of wide, short,
+    high-contrast horizontal text bands (burned-in subtitles, captions, lower-thirds, name labels)."""
     cv2 = _cv()
     H, W = img.shape[:2]
     y0, y1 = int(H * region[0]), int(H * region[1])
+    if y1 <= y0 or W <= 0:
+        return []
     g = cv2.cvtColor(img[y0:y1], cv2.COLOR_BGR2GRAY)
     grad = cv2.morphologyEx(g, cv2.MORPH_GRADIENT, cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3)))
     _, bw = cv2.threshold(grad, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
     bw = cv2.morphologyEx(bw, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (max(9, W // 60), 3)))
     cnts, _ = cv2.findContours(bw, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    n = 0
+    boxes = []
     for c in cnts:
         x, y, w, h = cv2.boundingRect(c)
         if w > 0.22 * W and 0.025 * H < h < 0.11 * H and w / h > 6:
             roi = bw[y:y + h, x:x + w]
             if 0.25 < (roi > 0).mean() < 0.85:
-                n += 1
-    return n
+                boxes.append((int(x), int(y + y0), int(w), int(h)))
+    return boxes
+
+
+def text_bands(img, region=(0.6, 1.0)):
+    """Count wide, short, high-contrast horizontal bands (how burned-in captions look)."""
+    return len(text_band_boxes(img, region))
+
+
+def burned_text_only(rep):
+    """True iff the frame report failed ONLY on burned-in subtitles (no tiny faces, head cut,
+    two-person split, or low face share)."""
+    reasons = rep.get("reasons") or []
+    if rep.get("ok") or not reasons:
+        return False
+    return all("burned-in subtitles" in str(r).lower() for r in reasons)
+
+
+def _crop_view(img, crop):
+    if crop and crop[0] is not None:
+        cx, cy, cw = crop[:3]
+        ch = round(cw * 610 / 780)
+        return img[cy:cy + ch, cx:cx + cw], (cx, cy, cw, ch)
+    H, W = img.shape[:2]
+    return img, (0, 0, W, H)
+
+
+def detect_text_band(frames_list, per_frame_faces, crop=None, max_cover_share=MAX_TEXT_COVER_SHARE,
+                     region=(0.55, 1.0), pad_px=6):
+    """Detect the vertical band covering burned-in text in the active view, verify it is <= max_cover_share
+    of the view height, verify it never overlaps any detected face (with chin allowance), and verify that
+    masking the band removes burned-in text bands on the sampled frames.
+
+    frames_list: [(t, img), ...] (or [img, ...]).
+    per_frame_faces: [[(x, y, w, h), ...], ...] in SOURCE image coordinates.
+    Returns dict with keys: ok, reason, y0, y1, y0_frac, y1_frac, cover_share, residual_subtitle_share.
+    """
+    imgs = [f[1] if isinstance(f, tuple) else f for f in (frames_list or [])]
+    if not imgs:
+        return {"ok": False, "reason": "no frames sampled"}
+    views = [_crop_view(img, crop) for img in imgs]
+    view_h = views[0][0].shape[0]
+    if view_h <= 0:
+        return {"ok": False, "reason": "empty view"}
+
+    ys0, ys1 = [], []
+    for view, _ in views:
+        for (_, by, _, bh) in text_band_boxes(view, region):
+            ys0.append(by)
+            ys1.append(by + bh)
+    if not ys0:
+        return {"ok": False, "reason": "no text band boxes detected"}
+
+    y0 = max(0, min(ys0) - pad_px)
+    y1 = min(view_h, max(ys1) + pad_px)
+    cover_share = (y1 - y0) / view_h
+    if cover_share > max_cover_share:
+        return {
+            "ok": False,
+            "reason": f"burned-in text band covers {cover_share:.1%} of frame height (> {max_cover_share:.0%} limit)",
+            "y0": y0, "y1": y1, "y0_frac": round(y0 / view_h, 4), "y1_frac": round(y1 / view_h, 4),
+            "cover_share": round(cover_share, 4),
+        }
+
+    # Verify the band never covers any part of a detected face (with chin margin)
+    for (_, (cx, cy, cw, ch)), fs in zip(views, per_frame_faces or []):
+        for (fx, fy, fw, fh) in (fs or []):
+            # Convert face box to view coordinates
+            vfy0 = fy - cy - 0.15 * fh
+            vfy1 = fy - cy + 1.15 * fh
+            vfx0 = fx - cx
+            vfx1 = fx - cx + fw
+            if vfx1 <= 0 or vfx0 >= cw:
+                continue
+            if y0 < vfy1 and y1 > vfy0:
+                return {
+                    "ok": False,
+                    "reason": "burned-in text band overlaps a speaker's face",
+                    "y0": y0, "y1": y1, "y0_frac": round(y0 / view_h, 4), "y1_frac": round(y1 / view_h, 4),
+                    "cover_share": round(cover_share, 4),
+                }
+
+    # Re-run text_bands on every sampled frame with [y0:y1] masked to verify no residual text remains
+    residual = 0
+    for view, _ in views:
+        masked = view.copy()
+        masked[y0:y1, :] = 0
+        if text_bands(masked, region) > 0:
+            residual += 1
+    res_share = round(residual / max(1, len(views)), 2)
+    if res_share >= 0.5:
+        return {
+            "ok": False,
+            "reason": f"leftover burned-in text/watermark outside covered band ({residual}/{len(views)} frames)",
+            "y0": y0, "y1": y1, "y0_frac": round(y0 / view_h, 4), "y1_frac": round(y1 / view_h, 4),
+            "cover_share": round(cover_share, 4), "residual_subtitle_share": res_share,
+        }
+
+    return {
+        "ok": True,
+        "reason": "",
+        "y0": y0, "y1": y1,
+        "y0_frac": round(y0 / view_h, 4),
+        "y1_frac": round(y1 / view_h, 4),
+        "cover_share": round(cover_share, 4),
+        "residual_subtitle_share": res_share,
+        "mode": "theme_blur",
+    }
+
+
+def resolve_text_band(path, start, end, crop=None, rules=None, n=12, layout="short",
+                      max_cover_share=MAX_TEXT_COVER_SHARE):
+    """Resolve burned-in text in order of preference:
+      (a) Crop it out (shift crop upward above the text band) if full head/face stay inside with margin.
+      (b) Cover it with a theme-matched blurred/solid band (<= 22% height, zero face overlap, clean re-check).
+    Never rescues tiny faces, head cut, two-person splits, or watermarks outside the coverable band.
+    Returns dict: {method: 'crop_out'|'cover_band'|'reject', crop, text_mask, report, reason}.
+    """
+    rules = rules or {}
+    base_rep = analyze(path, start, end, n=n, rules=rules, crop=crop, layout=layout)
+    if base_rep.get("ok"):
+        return {"method": "none", "crop": crop, "text_mask": None, "report": base_rep, "reason": ""}
+    if not burned_text_only(base_rep):
+        return {"method": "reject", "crop": crop, "text_mask": None, "report": base_rep,
+                "reason": "; ".join(base_rep.get("reasons") or [])}
+
+    fr = sample(path, start, end, n)
+    if not fr:
+        return {"method": "reject", "crop": crop, "text_mask": None, "report": base_rep, "reason": "no frames"}
+    H, W = fr[0][1].shape[:2]
+
+    # (a) Try cropping the burned-in text band out by shifting the crop upward
+    if layout == "short" and crop and crop[0] is not None:
+        cx, cy, cw = crop[:3]
+        ch = round(cw * 610 / 780)
+        # Find highest text-band y in source coordinates inside this crop
+        src_ty = []
+        for _, img in fr:
+            view, _ = _crop_view(img, crop)
+            for (_, by, _, _) in text_band_boxes(view, (0.55, 1.0)):
+                src_ty.append(cy + by)
+        if src_ty:
+            min_ty = min(src_ty)
+            cand_cys = sorted({max(0, min_ty - ch - 4), max(0, min_ty - ch - 20), 0})
+            for cy2 in cand_cys:
+                if cy2 >= cy or cy2 + ch > H:
+                    continue
+                c2 = [cx, int(cy2), cw]
+                r2 = analyze(path, start, end, n=n, rules=rules, crop=c2, layout=layout)
+                if r2.get("ok"):
+                    r2["text_band_resolved"] = "crop_out"
+                    return {"method": "crop_out", "crop": c2, "text_mask": None, "report": r2, "reason": ""}
+
+    # (b) Otherwise compute a safe theme-matched cover band (<= 22% height, zero face overlap)
+    per_frame = base_rep.get("_faces") or [faces(img) for _, img in fr]
+    tb = detect_text_band(fr, per_frame, crop=crop if layout == "short" else None, max_cover_share=max_cover_share)
+    if tb.get("ok"):
+        masked_rep = dict(base_rep)
+        masked_rep["ok"] = True
+        masked_rep["reasons"] = []
+        masked_rep["text_band_resolved"] = "cover_band"
+        masked_rep["text_mask"] = {
+            "y0_frac": tb["y0_frac"],
+            "y1_frac": tb["y1_frac"],
+            "cover_share": tb["cover_share"],
+            "mode": "theme_blur",
+        }
+        masked_rep["residual_subtitle_share"] = tb["residual_subtitle_share"]
+        return {"method": "cover_band", "crop": crop, "text_mask": masked_rep["text_mask"],
+                "report": masked_rep, "reason": ""}
+
+    fail_rep = dict(base_rep)
+    fail_rep["reasons"] = list(base_rep.get("reasons") or []) + [tb.get("reason", "text band not coverable")]
+    return {"method": "reject", "crop": crop, "text_mask": None, "report": fail_rep,
+            "reason": tb.get("reason", "text band not coverable")}
 
 
 def analyze(path, start=None, end=None, n=12, rules=None, crop=None, layout="short"):
