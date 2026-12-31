@@ -109,7 +109,11 @@ def run(date, transcribe=False, limit=5):
     niche = load_yaml("niche.yaml")
     day = read_json(ROOT / "data" / "candidates" / f"{date}.json", {"candidates": []})
     made = tried = fetched = 0
-    for c in day["candidates"][:limit]:
+    # limit = how many NEW pending drafts to write. Already-drafted items at the top of the ranked
+    # list must not consume the limit, or later rights-passed candidates never reach review/pending.
+    for c in day["candidates"]:
+        if made >= limit:
+            break
         if not (c.get("rights") or {}).get("ok", True):
             continue
         dest = ROOT / "review" / "pending" / f"{c['id']}.json"
