@@ -74,3 +74,18 @@ def long_gate(uploaded_path=None, views=None, fetch=None):
                 "min_views": min_views, "winners": winners}
     return {"open": False, "reason": f"no published Short has reached {min_views} views yet (best {best})",
             "views": stats, "min_views": min_views, "winners": []}
+
+
+def short_queue_blocked(st):
+    """True if a pending item must stay out of the SHORT production queue.
+
+    A failed or staged Short stays out. A staged long video stays out.
+    A long-video attempt that failed at frames or rights does NOT exclude the item when the Short
+    itself was never tried (status missing) or is waiting for a retry. 31 Dec 2026.
+    """
+    st = st or {}
+    if st.get("status") in ("failed", "staged"):
+        return True
+    if st.get("long_status") == "staged":
+        return True
+    return False

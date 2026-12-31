@@ -135,6 +135,18 @@ discovery:                     # Creative Commons search only (videoLicense=crea
     - "maa ki kurbani sachi kahani"
   # Added 17 Dec 2026 (t70u): main path = Indian non-English speech translated to English
   indic_queries:
+    - "आपबीती कहानी"
+    - "मेरी कहानी संघर्ष"
+    - "संघर्ष की कहानी"
+    - "माँ के संघर्ष की कहानी"
+    - "inspiring story of a mother हिंदी"
+    - "என் வாழ்க்கை கதை"
+    - "என் கதை உண்மை"
+    - "నా కథ నా జీవితం"
+    - "నా జీవిత కథ కష్టం"
+    - "ನನ್ನ ಜೀವನದ ಕಥೆ"
+    - "ನನ್ನ ಕಥೆ ಹೋರಾಟ"
+    - "VideoVolunteers कहानी"
     - "मेरी कहानी संघर्ष इंटरव्यू"
     - "गरीबी से सफलता तक मेरी कहानी"
     - "माँ ने मजदूरी करके पढ़ाया इंटरव्यू"

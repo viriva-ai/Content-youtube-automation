@@ -176,7 +176,7 @@ def test_discovery_queue_rotates_dedupes_and_ranks(monkeypatch, tmp_path):
     def fake(cmd, **k):
         calls.append(cmd[-1])
         n = len(calls)
-        entries = [{"id": "same", "title": "Mother struggle story", "duration": 600},
+        entries = [{"id": "same", "title": "मेरी कहानी संघर्ष इंटरव्यू", "duration": 600},
                    {"id": f"v{n}", "title": "मेरी संघर्ष कहानी इंटरव्यू", "duration": 600},
                    {"id": f"s{n}", "title": "Mother story", "duration": 30}]
         return types.SimpleNamespace(returncode=0, stdout=json.dumps({"entries": entries}), stderr="")

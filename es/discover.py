@@ -88,6 +88,69 @@ QUEUE = ROOT / "data" / "candidates" / "discovery_queue.json"
 STATE = ROOT / "data" / "candidates" / "discovery_state.json"
 
 
+
+ENGLISH_HINT = re.compile(
+    r"\b(the|and|of|with|from|this|that|how|why|what|my|your|his|her|their|story|stories|life|interview|"
+    r"success|struggle|journey|about|into|for|was|were|have|has|who|when|after|before)\b", re.I)
+NEWS_CHANNEL = re.compile(r"news|live|\btv\b|samachar|समाचार|न्यूज", re.I)
+NEWS_TITLE = re.compile(r"\|\|[^|]*(news|समाचार|न्यूज़|न्यूज)|\bnews\b|समाचार|ब्रेकिंग|breaking", re.I)
+DISTRICT_COLON = re.compile(r"^\s*[^:|]{2,28}:\s*\S")
+STORY_BOOST = re.compile(
+    r"मेरी कहानी|संघर्ष की कहानी|आपबीती|मेरी आपबीती|माँ की कहानी|मां की कहानी|"
+    r"என் கதை|என் வாழ்க்கை|నా కథ|నా జీవిత|ನನ್ನ ಕಥೆ|ನನ್ನ ಜೀವನ|"
+    r"video\s*volunteers|indiaunheard|chal\s*chitra|"
+    r"inspiring story of a mother|mother'?s struggle|"
+    r"माँ का संघर्ष|मां का संघर्ष|विधवा माँ|विधवा मां",
+    re.I)
+TRUSTED_STORY_CHANNELS = re.compile(r"video\s*volunteers|chal\s*chitra|indiaunheard|community radio", re.I)
+
+
+def looks_english_source(title, channel="", trusted=False):
+    """True when the title/channel look like an English-language source.
+
+    Indian-script titles and transliterated Indian-language titles are kept. Trusted community-video
+    channels (VideoVolunteers, ChalChitra Abhiyaan) are kept even when their title is English, because
+    the speech is often an Indian-language testimony. Caption language is used later, after transcription.
+    """
+    title, channel = title or "", channel or ""
+    if trusted or TRUSTED_STORY_CHANNELS.search(channel):
+        return False
+    if INDIC_SCRIPT.search(title) or INDIC_SCRIPT.search(channel):
+        return False
+    if INDIC_LATIN.search(title) or INDIC_LATIN.search(channel):
+        return False
+    letters = [ch for ch in title if ch.isalpha()]
+    if not letters:
+        return False
+    ascii_share = sum(1 for ch in letters if ord(ch) < 128) / len(letters)
+    if ascii_share < 0.9:
+        return False
+    return bool(ENGLISH_HINT.search(title))
+
+
+def news_bulletin(title, channel=""):
+    """True for local news-bulletin patterns: district + colon titles, '|| ... News', news/live/TV/samachar channels."""
+    title, channel = title or "", channel or ""
+    if NEWS_CHANNEL.search(channel):
+        return True
+    if NEWS_TITLE.search(title):
+        return True
+    if DISTRICT_COLON.search(title) and not STORY_BOOST.search(title):
+        return True
+    return False
+
+
+def story_rank_bonus(title, channel="", query=""):
+    """Positive for first-person / NGO testimony signals; negative for news-bulletin patterns."""
+    blob = " ".join([title or "", channel or "", query or ""])
+    bonus = 0
+    if STORY_BOOST.search(blob) or TRUSTED_STORY_CHANNELS.search(channel or ""):
+        bonus += 4
+    if news_bulletin(title, channel):
+        bonus -= 6
+    return bonus
+
+
 def indic_priority(title, query=""):
     """2 = Indian-script title, 1 = transliterated Indian-language title or found by an Indian-language query, 0 = other."""
     title, query = title or "", query or ""
@@ -103,6 +166,8 @@ def _screen(c, niche, sources):
     tier, why = classify(c, sources)
     c["pre_score"] = metadata_score(c.get("title") or "", niche["lexicon"])
     reason = why if tier == "X" else (None if not c.get("duration") or c["duration"] >= niche.get("min_duration_s", 0) else "too short")
+    if not reason and looks_english_source(c.get("title"), c.get("channel"), bool(c.get("trusted_channel"))):
+        reason = "english-language source"
     return reason or off_niche({**c, "pre_score": max(c["pre_score"], niche.get("min_pre_score", 0))}, niche)
 
 
@@ -136,7 +201,9 @@ def _qitem(c, first_seen, query, mode):
 
 
 def _rank(items):
-    return sorted(items, key=lambda c: (-(c.get("indic_priority") or 0), -(c.get("pre_score") or 0), c.get("first_seen") or ""))
+    return sorted(items, key=lambda c: (-(c.get("indic_priority") or 0),
+                                        -(story_rank_bonus(c.get("title"), c.get("channel"), c.get("query") if isinstance(c.get("query"), str) else "")),
+                                        -(c.get("pre_score") or 0), c.get("first_seen") or ""))
 
 
 def _prune(q, pipe, today):
@@ -343,7 +410,9 @@ def run(runner=subprocess.run, today=None, use_api=None):
         (found if c["rights"]["ok"] else rejected).append(c)
     for c in found:   # Indian-language titles first (main path), then transliterated/Indic-query finds, then score
         c["indic_priority"] = indic_priority(c.get("title"), c.get("query") if isinstance(c.get("query"), str) else "")
-    found.sort(key=lambda c: (-c["indic_priority"], -c["pre_score"]))
+    found.sort(key=lambda c: (-c["indic_priority"],
+                              -story_rank_bonus(c.get("title"), c.get("channel"), c.get("query") if isinstance(c.get("query"), str) else ""),
+                              -c["pre_score"]))
     reasons = {}
     for c in rejected:
         k = c["rights"]["reasons"][0].split(" (")[0].split(":")[0]
