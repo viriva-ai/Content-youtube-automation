@@ -27,6 +27,104 @@ REL = r"(mother|mom|mum|father|dad|papa|husband|wife|son|daughter|brother|sister
 RELN = {"mom": "mother", "mum": "mother", "dad": "father", "papa": "father"}
 
 
+
+# Indian-language emotional & real-life story terms across Devanagari (Hindi/Marathi/Nepali) and other Indic scripts
+INDIC_EMOTION = re.compile(
+    r"(?:आँखें\s*नम|आंखें\s*नम|आँसू|आंसू|रो\s*पड़|सच्ची\s*कहानी|मार्मिक\s*कहानी|भावुक|इमोशनल|"
+    r"संघर्ष|दर्द|दुख|दुःख|त्याग|गरीब|गरीबी|ग़रीब|भूख|भूखे|अकेले|लाचार|मजबूर|"
+    r"माँ|मां|माता|पिता|पापा|बेटी|बेटा|बच्चे|बच्चों|परिवार|विधवा|अनाथ|किसान|मजदूर|मेहनतकश|"
+    r"कैंसर|मौत|निधन|गुजर\s*ग|सपना|सपने|उम्मीद|हिम्मत|हौसला|हौसलें|सफलता|कहानी|सफर|जिंदगी|ज़िंदगी|जीवन|"
+    r"गाँव|गांव|घर|आँख|दिल|"
+    # Marathi
+    r"आई|वडील|मुलगी|मुलगा|कष्ट|लढा|दुःख|गोष्ट|"
+    # Tamil
+    r"அம்மா|அப்பா|மகள்|மகன்|கண்ணீர்|போராட்டம்|வலி|ஏழ்மை|கதை|உண்மை|"
+    # Telugu
+    r"అమ్మ|నాన్న|కూతురు|కొడుకు|కన్నీళ్లు|పోరాటం|బాధ|పేదరికం|కథ|"
+    # Kannada
+    r"ಅಮ್ಮ|ಅಪ್ಪ|ಮಗಳು|ಮಗ|ಕಣ್ಣೀರು|ಹೋರಾಟ|ನೋವು|ಬಡತನ|ಕಥೆ|"
+    # Malayalam
+    r"അമ്മ|അച്ഛൻ|മകൾ|മകൻ|കണ്ണീർ|പോരാട്ടം|വേദന|ദാരിദ്ര്യം|കഥ|"
+    # Bengali
+    r"মা|বাবা|মেয়ে|ছেলে|কান্না|সংগ্রাম|কষ্ট|দারিদ্র্য|গল্প|সত্যি|"
+    # Gujarati
+    r"માતા|પિતા|દીકરી|દીકરો|આંસુ|સંઘર્ષ|દર્દ|ગરીબી|વાર્તા|"
+    # Punjabi (Gurmukhi)
+    r"ਮਾਂ|ਪਿਤਾ|ਧੀ|ਪੁੱਤ|ਹੰਝੂ|ਸੰਘਰਸ਼|ਦਰਦ|ਗਰੀਬੀ|ਕਹਾਣੀ)"
+)
+
+_SCRIPT_TO_LANG = [
+    (0x0900, 0x097F, "hi"),  # Devanagari (Hindi / Marathi)
+    (0x0B80, 0x0BFF, "ta"),  # Tamil
+    (0x0C00, 0x0C7F, "te"),  # Telugu
+    (0x0C80, 0x0CFF, "kn"),  # Kannada
+    (0x0D00, 0x0D7F, "ml"),  # Malayalam
+    (0x0980, 0x09FF, "bn"),  # Bengali
+    (0x0A80, 0x0AFF, "gu"),  # Gujarati
+    (0x0A00, 0x0A7F, "pa"),  # Gurmukhi (Punjabi)
+    (0x0600, 0x06FF, "ur"),  # Arabic/Urdu
+]
+
+
+def has_indic_emotion(text):
+    """True if text contains Hindi or other Indian-language emotional/story words."""
+    return bool(INDIC_EMOTION.search(str(text or "")))
+
+
+def _infer_indic_lang(text, source_language=None):
+    if source_language and source_language != "en":
+        return source_language
+    counts = {}
+    for ch in str(text or ""):
+        cp = ord(ch)
+        for lo, hi, lang in _SCRIPT_TO_LANG:
+            if lo <= cp <= hi:
+                counts[lang] = counts.get(lang, 0) + 1
+                break
+    if not counts:
+        return "hi"
+    return max(counts.items(), key=lambda kv: kv[1])[0]
+
+
+def _clean_hook_candidate(text):
+    head = re.sub(r"\b(cca|cca report|report|video volunteers|full video|watch|hindi|marathi|tamil|telugu|kannada)\b\s*$", "",
+                  str(text or "").strip(), flags=re.I)
+    head = re.sub(r"[^A-Za-z0-9\s'.,!?&-]", "", head).strip(" !?.,'\"-")
+    head = re.sub(r"\s+", " ", head)
+    if head and (head.isupper() or head == head.lower()):
+        head = head.capitalize()
+    elif head and head[0].islower():
+        head = head[0].upper() + head[1:]
+    return head
+
+
+def _try_hook_candidate(head, tried, allow_indic_story=False):
+    if not head:
+        return None
+    # Try full candidate, article-stripped, and concise sub-clauses if long
+    variants = [head]
+    short = re.sub(r"^(the|a|an)\s+", "", head, flags=re.I)
+    if short != head and short:
+        variants.append(short[0].upper() + short[1:])
+    if len(head) > 44:
+        for sub in re.split(r"[,;:\u2014\u2013-]", head):
+            sc = _clean_hook_candidate(sub)
+            if sc and sc not in variants:
+                variants.append(sc)
+    for v in variants:
+        ok, why = hook_ok(v)
+        if not ok and allow_indic_story and why == ["no emotional story word"]:
+            # Source Indic title explicitly had an emotional/story word (e.g. 'सच्ची कहानी', 'आँखें नम')
+            # and passed every other hook_ok gate (length, casing, non-clickbait FORMAT, no dangling end).
+            if re.search(r"\b(story|journey|life|true|real|hero|mother|father|child|children|village|farmer|teacher|student|woman|man)\b", v, re.I):
+                ok, why = True, []
+        if ok and wrap2(v):
+            return v
+    ok0, why0 = hook_ok(head)
+    tried.append(f"title '{head[:40]}': {', '.join(why0) or 'does not fit 2 lines'}")
+    return None
+
+
 def hook_ok(text, max_line=22):
     """True if text reads as a complete emotional story title that fits the 2-line hook band."""
     t = (text or "").strip()
@@ -62,7 +160,7 @@ def wrap2(text, width=22):
     return lines if len(lines) <= 2 and all(len(l) <= width for l in lines) else None
 
 
-def make_hook(source_title, en_lines, gender):
+def make_hook(source_title, en_lines, gender, source_language=None, translate_fn=None):
     """Returns (hook, origin) or (None, reasons). gender in {'male','female'} picks He/She for transcript facts."""
     tried = []
     # bilingual titles ("हिंदी शीर्षक | English title - CCA"): try every English part of the title
@@ -84,6 +182,34 @@ def make_hook(source_title, en_lines, gender):
         if short != head and hook_ok(short.capitalize())[0] and wrap2(short.capitalize()):
             return short[0].upper() + short[1:], "source title"
         tried.append(f"title '{head[:40]}': {', '.join(why) or 'does not fit 2 lines'}")
+    # Non-English / bilingual Indic titles (e.g. "Mother's Day पर बच्चों की आँखें नम | HM की सच्ची कहानी"):
+    # split on separators first so NLLB translates each clause cleanly, and check Indic emotional/story words.
+    non_ascii_parts = [p.strip() for p in re.split(r"[|:#()\[\]]|\s[-–—]\s", st_) if p.strip() and re.search(r"[^\x00-\x7f]", p)]
+    if non_ascii_parts:
+        lang = _infer_indic_lang(st_, source_language)
+        indic_hits = [has_indic_emotion(p) for p in non_ascii_parts]
+        # Only translate parts when at least one part has Indic emotional/story words OR source_language is Indic
+        if any(indic_hits) or lang != "en":
+            if translate_fn is None:
+                try:
+                    from .localize import _get_translator, LANGUAGES
+                    if lang in LANGUAGES:
+                        tr_obj = _get_translator()
+                        translate_fn = lambda texts, _l=lang: tr_obj.translate_batch(texts, "en", _l)
+                except Exception:
+                    translate_fn = None
+            if translate_fn is not None:
+                try:
+                    translated_parts = translate_fn(non_ascii_parts)
+                except Exception:
+                    translated_parts = []
+                # Prefer parts that matched INDIC_EMOTION first
+                ordered = sorted(zip(indic_hits, translated_parts), key=lambda x: not x[0])
+                for has_ind, tr_part in ordered:
+                    cand = _clean_hook_candidate(tr_part)
+                    hit = _try_hook_candidate(cand, tried, allow_indic_story=bool(has_ind))
+                    if hit:
+                        return hit, "source title (translated)"
     P, poss = ("She", "her") if gender == "female" else ("He", "his") if gender == "male" else (None, None)
     # facts come from the source title (the uploader's own claim) and the spoken transcript, never invented
     text = ((source_title or "") + " . " + " ".join(en_lines)).casefold()

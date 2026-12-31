@@ -177,12 +177,17 @@ def run_one(item_id, transcribe=True):
     if tr["language"] != "en" and not tr.get("translated_window"):
         w = choose_window(tr, niche)
         if w:
-            from .transcribe import translate_window
+            from .transcribe import translate_window, transcribe_window
             audio = cached_audio(item_id, old)
             if not audio:
                 from .ytdlp import cooldown_left
                 why = "DOWNLOAD_BLOCKED " if cooldown_left() > 0 else ""
                 raise SystemExit(f"{item_id}: {why}no English translation: audio for the chosen window could not be downloaded")
+            if not tr.get("native_window"):
+                try:
+                    tr["native_window"] = transcribe_window(audio, tr["language"], (w["start"], w["end"]))
+                except Exception as e:
+                    print(f"{item_id}: transcribe_window skipped:", type(e).__name__, e)
             tr["en"] = translate_window(audio, tr["language"], (w["start"], w["end"]))
             tr["translated_window"] = [w["start"], w["end"]]
             write_json(cache, tr)

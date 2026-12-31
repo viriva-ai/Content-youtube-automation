@@ -66,6 +66,40 @@ def transcribe(audio_path, model_size=None, pick=None, translate=True):
     return {"language": info.language, "native": native, "en": en}
 
 
+def _window_model_size():
+    """Optional larger Whisper model for the selected 30-60 s window only (env FELT_WINDOW_WHISPER_MODEL or
+    config/pipeline.yaml production.window_whisper_model; falls back to _model_size())."""
+    import os
+    env_m = os.environ.get("FELT_WINDOW_WHISPER_MODEL", "").strip()
+    if env_m:
+        return env_m
+    try:
+        from .common import load_yaml
+        return (load_yaml("pipeline.yaml").get("production") or {}).get("window_whisper_model") or _model_size()
+    except Exception:
+        return _model_size()
+
+
+def transcribe_window(audio_path, language, window, model_size=None):
+    """Native-language Whisper transcription of [start-2 s, end+2 s] with explicit language and beam_size=5.
+    Returns segments with absolute timestamps."""
+    from faster_whisper import WhisperModel
+    chosen = model_size or _window_model_size()
+    try:
+        m = WhisperModel(chosen, device="cpu", compute_type="int8")
+    except Exception:
+        chosen = _model_size()
+        m = WhisperModel(chosen, device="cpu", compute_type="int8")
+    audio = load_audio(audio_path)
+    off = max(0.0, float(window[0]) - 2.0)
+    a = int(off * 16000)
+    b = min(len(audio), int((float(window[1]) + 2.0) * 16000))
+    segs, _ = m.transcribe(audio[a:b], task="transcribe", language=language, vad_filter=True,
+                           condition_on_previous_text=False, temperature=0.0, beam_size=5)
+    return [{**s, "start": s["start"] + off, "end": s["end"] + off}
+            for s in _segs(segs, (b - a) / 16000, f"transcribe_window ({language}, {chosen})")]
+
+
 def translate_window(audio_path, language, window, model_size=None):
     """English translation of [start-2 s, end+2 s] only. Returns segments with absolute timestamps."""
     from faster_whisper import WhisperModel
