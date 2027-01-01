@@ -30,13 +30,17 @@ def test_source_face_score_boundary():
     at = hit(1, score=0.75, votes=("8-12", "8-12"), child=0.9)
     assert minors.source_verdict([below])["ok"]
     assert not minors.source_verdict([at])["ok"]
+    teen = ("15-20", "25-32")
     assert not minors.source_verdict([hit(2, score=0.75), hit(3, score=0.75)])["ok"]
+    assert minors.source_verdict([hit(2, votes=teen), hit(3, votes=teen)])["tier"] == "review"
 
 
 def test_source_rejects_repeated_agreeing_or_strong_minor_predictions():
-    assert minors.source_verdict([hit(1.0)])["ok"]
+    single = minors.source_verdict([hit(1.0)])
+    assert single["ok"] and single["tier"] == "review"
     assert not minors.source_verdict([hit(1.0), hit(2.0)])["ok"]
-    assert not minors.source_verdict([hit(1.0, votes=("15-20", "8-12"))])["ok"]
+    agree = minors.source_verdict([hit(1.0, votes=("15-20", "8-12"))])
+    assert agree["ok"] and agree["tier"] == "review"
     # Q71CMFw8CiE: one frame with a high child-bucket probability.
     assert not minors.source_verdict([hit(55.75, score=0.946, child=0.957)])["ok"]
 

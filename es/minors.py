@@ -125,36 +125,105 @@ STRONG_CHILD_MASS = 0.6
 MINOR_LABELS = {BUCKETS[i] for i in MINOR_BUCKETS}
 
 
-def source_verdict(hits):
-    """Combine per-frame source detections. Inserts do not use this relaxed aggregation.
+CHILD_LABELS = set(BUCKETS[:3])
+RULE = "2027-01-01-three-tier"
 
-    Ignore weak face detections and very small faces. Reject when a confident face is predicted
-    minor in at least two sampled frames, or both crop scales agree on a minor in one face, or
-    the child-bucket probability is at least 0.6 in any frame.
+
+def _distinct(hits):
+    out = []
+    for h in hits:
+        key = h.get("frame", h.get("t"))
+        if key not in out:
+            out.append(key)
+    return out
+
+
+def _child_prediction(h):
+    votes = h.get("votes")
+    if votes is None:
+        votes = [h.get("bucket")]
+    return any(v in CHILD_LABELS for v in votes)
+
+
+def source_verdict(hits):
+    """Three tiers for source frames. Inserts keep the strict check.
+
+    reject: child bucket in at least two confident frames, or child probability >= 0.6.
+    review: only 15-20 predictions, a single child-bucket frame below 0.6, or another uncertain signal.
+    pass: no confident minor signal.
     """
-    confident = []
-    ignored = []
+    confident, ignored = [], []
     for h in hits:
         box = h.get("box") or [0, 0, 0, 0]
         if float(h.get("score") or 0) < SOURCE_FACE_SCORE or max(float(box[2]), float(box[3])) < SOURCE_MIN_FACE_PX:
             ignored.append(h)
         else:
             confident.append(h)
-    strong = []
-    for h in confident:
-        votes = h.get("votes") or []
-        both = len(votes) == 2 and all(v in MINOR_LABELS for v in votes)
-        if both or float(h.get("child_mass_max", h.get("young_mass")) or 0) >= STRONG_CHILD_MASS:
-            strong.append(h)
-    frame_ids = []
-    for h in confident:
-        key = h.get("frame", h.get("t"))
-        if key not in frame_ids:
-            frame_ids.append(key)
-    failed = bool(strong) or len(frame_ids) >= 2
-    evidence = (strong or confident) if failed else []
-    return {"ok": not failed, "evidence": evidence, "confident": confident, "ignored": ignored,
-            "flagged_frames": len(frame_ids)}
+    children = [h for h in confident if _child_prediction(h) and not h.get("profile")]
+    strong = [h for h in confident
+              if float(h.get("child_mass_max", h.get("young_mass")) or 0) >= STRONG_CHILD_MASS and not h.get("profile")]
+    failed = bool(strong) or len(_distinct(children)) >= 2
+    evidence = (strong or children) if failed else []
+    review = []
+    if not failed:
+        by_frame = {}
+        for h in confident:
+            key = h.get("frame", h.get("t"))
+            if key not in by_frame:
+                by_frame[key] = {"t": h.get("t"), "frame": h.get("frame"), "buckets": []}
+            labels = [v for v in (h.get("votes") or [h.get("bucket")]) if v in MINOR_LABELS]
+            if not labels and h.get("bucket"):
+                labels = [h.get("bucket")]
+            for label in labels:
+                if label not in by_frame[key]["buckets"]:
+                    by_frame[key]["buckets"].append(label)
+        review = list(by_frame.values())
+    return {"ok": not failed, "tier": "reject" if failed else ("review" if review else "pass"),
+            "evidence": evidence, "confident": confident, "ignored": ignored,
+            "review_frames": review, "flagged_frames": len(_distinct(confident)),
+            "child_frames": len(_distinct(children))}
+
+
+def merge_review_frames(*groups, src_offset=0.0, source=None):
+    """Union review frames from the initial and staging checks, keyed by source-clip timestamp."""
+    merged = {}
+    for group in groups:
+        for f in group or []:
+            t = round(float(f["t"]), 2)
+            if t not in merged:
+                merged[t] = {"t": t, "source_t": round(t + float(src_offset or 0), 2), "buckets": []}
+                if source:
+                    merged[t]["source"] = str(source)
+            for label in f.get("buckets") or []:
+                if label not in merged[t]["buckets"]:
+                    merged[t]["buckets"].append(label)
+    return [merged[t] for t in sorted(merged)]
+
+
+def manifest_review_fields(review_frames):
+    review_frames = list(review_frames or [])
+    return {
+        "minor_review_frames": review_frames,
+        "minor_review_status": "pending" if review_frames else "not_required",
+        "minor_review_confirmed_frames": [],
+    }
+
+
+def minor_review_blocked(item):
+    """True until every flagged frame has been confirmed by hand review as showing adults only."""
+    frames = item.get("minor_review_frames") or []
+    status = item.get("minor_review_status")
+    if not frames and status in (None, "not_required"):
+        return False
+    if status != "confirmed_adults_only":
+        return True
+    confirmed = item.get("minor_review_confirmed_frames") or []
+    try:
+        required = {round(float(f["t"] if isinstance(f, dict) else f), 2) for f in frames}
+        seen = {round(float(t), 2) for t in confirmed}
+    except (KeyError, TypeError, ValueError):
+        return True
+    return not required.issubset(seen)
 
 
 def check_source(path, start=None, end=None, n=12):
@@ -170,13 +239,18 @@ def check_source(path, start=None, end=None, n=12):
         for f in faces:
             if f["minor"]:
                 hits.append({"t": round(float(t), 2), "frame": k, **f})
+            elif f.get("profile") and (any(v in MINOR_LABELS for v in f.get("votes") or [])
+                                        or float(f.get("child_mass_max") or 0) >= YOUNG_MASS):
+                # Profile predictions do not auto-reject, but still require a hand review.
+                hits.append({"t": round(float(t), 2), "frame": k, **f})
     if not frames:
         return {"ok": False, "reason": "no source frames sampled for minors check", "frames": []}
     v = source_verdict(hits)
     first = v["evidence"][0] if v["evidence"] else None
     reason = "" if v["ok"] else f"possible minor in source frame at {first['t']}s ({first['bucket']})"
-    return {"ok": v["ok"], "reason": reason, "hits": hits, "ignored_hits": len(v["ignored"]),
-            "flagged_frames": v["flagged_frames"], "rule": "2027-01-01-aggregate", "frames": checked}
+    return {"ok": v["ok"], "reason": reason, "tier": v["tier"], "hits": hits, "ignored_hits": len(v["ignored"]),
+            "minor_review_frames": v["review_frames"],
+            "flagged_frames": v["flagged_frames"], "rule": RULE, "frames": checked}
 
 
 def check_inserts(project):
