@@ -21,6 +21,18 @@ def test_low_confidence_and_small_faces_are_ignored_in_source():
     assert len(v["ignored"]) == 2
 
 
+def test_source_face_score_boundary():
+    assert minors.SOURCE_FACE_SCORE == 0.75
+    # byZMqzUeSX8: trees and the car roof at 24.64 s.
+    background = hit(24.64, score=0.693, votes=("4-6", "4-6"), child=0.963)
+    assert minors.source_verdict([background])["ok"]
+    below = hit(1, score=0.749, votes=("8-12", "8-12"), child=0.9)
+    at = hit(1, score=0.75, votes=("8-12", "8-12"), child=0.9)
+    assert minors.source_verdict([below])["ok"]
+    assert not minors.source_verdict([at])["ok"]
+    assert not minors.source_verdict([hit(2, score=0.75), hit(3, score=0.75)])["ok"]
+
+
 def test_source_rejects_repeated_agreeing_or_strong_minor_predictions():
     assert minors.source_verdict([hit(1.0)])["ok"]
     assert not minors.source_verdict([hit(1.0), hit(2.0)])["ok"]

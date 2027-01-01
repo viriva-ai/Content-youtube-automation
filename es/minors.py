@@ -119,7 +119,7 @@ def check_image(path):
     return {"ok": not minors, "faces": faces, "minors": minors, "path": str(path)}
 
 
-SOURCE_FACE_SCORE = 0.6
+SOURCE_FACE_SCORE = 0.75  # same default as es.frames.faces
 SOURCE_MIN_FACE_PX = 48
 STRONG_CHILD_MASS = 0.6
 MINOR_LABELS = {BUCKETS[i] for i in MINOR_BUCKETS}
