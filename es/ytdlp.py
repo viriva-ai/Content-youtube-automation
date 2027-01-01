@@ -12,7 +12,7 @@
   processes are killed cleanly on timeout. A timeout returns returncode 124 and NEVER trips the bot-check
   cooldown, allowing callers to fall back or move on to the next candidate.
 """
-import importlib.util, json, os, shutil, signal, subprocess, time
+import importlib.util, json, os, re, shutil, signal, subprocess, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,7 +37,15 @@ def js_args():
 
 
 def cmd(*args):
-    return ["yt-dlp", *js_args(), *map(str, args)]
+    args = [str(a) for a in args]
+    # A bare YouTube id can start with a hyphen; keep it after the end-of-options marker.
+    if len(args) > 0 and "--" not in args:
+        last = args[-1]
+        if len(last) == 11 and re.fullmatch(r"-[A-Za-z0-9_-]{10}", last) and len(args) > 1:
+            prev = args[-2]
+            if not prev.startswith("-") or prev in ("--no-playlist", "--skip-download", "--force-keyframes-at-cuts") or prev in ("-J", "-x"):
+                args[-1:] = ["--", last]
+    return ["yt-dlp", *js_args(), *args]
 
 
 def is_bot_block(text):

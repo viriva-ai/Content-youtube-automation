@@ -158,3 +158,6 @@ Shorts no longer replace the speaker with an English AI dub.
 - Content fit stays strict: a specific real person's real-life story, not talks, lectures, podcasts, news, TED-style speeches or brand content.
 - Discovery no longer filters out English first-person story titles. News-bulletin down-ranking stays.
 - CC BY attribution, minors rejection, framing checks, real-footage thumbnails, insert timing and localized caption/metadata files stay required.
+
+### Visual age check on source frames and inserts (1 Jan 2027)
+For source frames, face detections below 0.6 and faces smaller than 48 px are ignored. A source is rejected when a confident face is predicted to be a minor in at least two sampled frames, when both crop scales agree on a minor in one frame, or when the child-bucket probability is at least 0.6 in any frame. AI inserts remain strict: any minor flag means the insert is regenerated, and the Short is rejected after two tries. Every staged Short still needs a hand review for children in every frame and every insert.

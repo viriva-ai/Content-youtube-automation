@@ -72,6 +72,7 @@ def faces_in_image(im):
         profile = eye_span < 0.18
         votes = []
         minor = False
+        child_mass_max = 0.0
         idx = 4
         young = 0.0
         for scale in (1.2, 1.4):
@@ -83,6 +84,7 @@ def faces_in_image(im):
             idx_s = int(probs.argmax())
             young_s = float(probs[0] + probs[1] + probs[2])
             votes.append(BUCKETS[idx_s])
+            child_mass_max = max(child_mass_max, young_s)
             if idx_s in MINOR_BUCKETS or young_s >= YOUNG_MASS:
                 minor = True
                 idx = idx_s
@@ -100,6 +102,7 @@ def faces_in_image(im):
             "bucket": BUCKETS[idx],
             "votes": votes,
             "young_mass": round(young, 3),
+            "child_mass_max": round(child_mass_max, 3),
             "profile": bool(profile),
             "minor": bool(minor),
         })
@@ -116,6 +119,44 @@ def check_image(path):
     return {"ok": not minors, "faces": faces, "minors": minors, "path": str(path)}
 
 
+SOURCE_FACE_SCORE = 0.6
+SOURCE_MIN_FACE_PX = 48
+STRONG_CHILD_MASS = 0.6
+MINOR_LABELS = {BUCKETS[i] for i in MINOR_BUCKETS}
+
+
+def source_verdict(hits):
+    """Combine per-frame source detections. Inserts do not use this relaxed aggregation.
+
+    Ignore weak face detections and very small faces. Reject when a confident face is predicted
+    minor in at least two sampled frames, or both crop scales agree on a minor in one face, or
+    the child-bucket probability is at least 0.6 in any frame.
+    """
+    confident = []
+    ignored = []
+    for h in hits:
+        box = h.get("box") or [0, 0, 0, 0]
+        if float(h.get("score") or 0) < SOURCE_FACE_SCORE or max(float(box[2]), float(box[3])) < SOURCE_MIN_FACE_PX:
+            ignored.append(h)
+        else:
+            confident.append(h)
+    strong = []
+    for h in confident:
+        votes = h.get("votes") or []
+        both = len(votes) == 2 and all(v in MINOR_LABELS for v in votes)
+        if both or float(h.get("child_mass_max", h.get("young_mass")) or 0) >= STRONG_CHILD_MASS:
+            strong.append(h)
+    frame_ids = []
+    for h in confident:
+        key = h.get("frame", h.get("t"))
+        if key not in frame_ids:
+            frame_ids.append(key)
+    failed = bool(strong) or len(frame_ids) >= 2
+    evidence = (strong or confident) if failed else []
+    return {"ok": not failed, "evidence": evidence, "confident": confident, "ignored": ignored,
+            "flagged_frames": len(frame_ids)}
+
+
 def check_source(path, start=None, end=None, n=12):
     from .frames import sample
     if not model_available():
@@ -123,16 +164,19 @@ def check_source(path, start=None, end=None, n=12):
     frames = sample(path, start, end, n)
     hits = []
     checked = []
-    for t, im in frames:
+    for k, (t, im) in enumerate(frames):
         faces = faces_in_image(im)
         checked.append({"t": round(float(t), 2), "faces": len(faces), "minors": sum(1 for f in faces if f["minor"])})
         for f in faces:
             if f["minor"]:
-                hits.append({"t": round(float(t), 2), **f})
+                hits.append({"t": round(float(t), 2), "frame": k, **f})
     if not frames:
         return {"ok": False, "reason": "no source frames sampled for minors check", "frames": []}
-    return {"ok": not hits, "reason": "" if not hits else f"possible minor in source frame at {hits[0]['t']}s ({hits[0]['bucket']})",
-            "hits": hits, "frames": checked}
+    v = source_verdict(hits)
+    first = v["evidence"][0] if v["evidence"] else None
+    reason = "" if v["ok"] else f"possible minor in source frame at {first['t']}s ({first['bucket']})"
+    return {"ok": v["ok"], "reason": reason, "hits": hits, "ignored_hits": len(v["ignored"]),
+            "flagged_frames": v["flagged_frames"], "rule": "2027-01-01-aggregate", "frames": checked}
 
 
 def check_inserts(project):

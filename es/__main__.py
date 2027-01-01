@@ -20,7 +20,8 @@ sc = sub.add_parser("schedule"); sc.add_argument("--live", action="store_true", 
 an = sub.add_parser("analytics"); an.add_argument("--handle"); an.add_argument("--benchmark")
 r = sub.add_parser("report"); r.add_argument("--handle")
 ho = sub.add_parser("handoff", help="box side: verify licence, download source, park it in a private draft release"); ho.add_argument("item_id"); ho.add_argument("--no-images", action="store_true"); ho.add_argument("--skip-download", action="store_true")
-a = p.parse_args()
+from .cliargs import safe_args
+a = p.parse_args(safe_args(sys.argv[1:]))
 
 if a.cmd == "discover":
     from . import discover; discover.flat_run() if a.flat else discover.run()
