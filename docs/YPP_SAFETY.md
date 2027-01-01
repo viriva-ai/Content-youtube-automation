@@ -143,3 +143,18 @@ Audited against official YouTube Help policies (`answer/1311392`, `answer/143284
 | **Shorts YPP eligibility thresholds** (`answer/72851`) | 1,000 subscribers + **10M valid public Shorts views in 90 days** (or 4,000 public watch hours in 12 months, excluding Shorts Feed hours), 2-Step Verification, Advanced Features, active AdSense, no active Community Guidelines strikes. Updated YPP terms take effect 1 Feb 2027 (accept in Studio by 31 Jan 2027). | **Aligned (cadence):** Shorts-first 1/day + winning-Short Long gate (>=1,000 views). | **Gap:** Channel is early-stage (3 live Shorts, max 241 views); must build subs/views organically, ensure 2-Step Verification & Advanced Features are active, and accept updated YPP terms in Studio before 31 Jan 2027 if monetizing. |
 | **Spam, misleading & translated metadata** (`answer/2801973`) | No misleading titles/thumbnails, keyword stuffing, or junk/spam translations. | **Aligned:** Real-footage caption-free thumbnails, honest story-derived hooks, strict script/length/garble checks on all localized titles/descriptions, CC BY + AI disclosure in every language. | **Gap:** Current OAuth token (`secrets/youtube_token.json`) has `youtube` + `youtube.upload` (sufficient for `localizations`), but needs a one-time re-login with `youtube.force-ssl` (now in `youtube_login.py`) for `captions.insert` to upload SRT tracks automatically. |
 | **OAuth & Analytics operational gaps** | — | Local upload login is `LOGIN_OK`; public stats learning works. | **Gaps:** (1) Google OAuth app is likely in Testing mode (7-day refresh-token expiry — publish to Production in Cloud Console). (2) YouTube Analytics API is still disabled on Google project `165192673385`. (3) Related channels (HypeCuts, GTA) share YPP policy risk. |
+
+## 14. Original voice + English subtitles (1 Jan 2027)
+
+Shorts no longer replace the speaker with an English AI dub.
+
+- Non-English sources keep the speaker's real audio, lightly normalised, with the music bed ducked under speech.
+- English subtitles are translated from the source-language transcript with the NLLB pipeline and burned in the caption-safe centre area. The top 300 px band stays empty.
+- Subtitle lines still go through the faithfulness checks (names, numbers, key nouns, NLLB vs Whisper, back-translation). A bad line may be dropped, never rewritten, if the kept lines cover at least about 80% of the window and the story stays coherent.
+- English-language sources are allowed. They are never re-dubbed. Their subtitles are the cleaned English transcript.
+- The Felt Stories spoken intro hook and closing takeaway stay, and only when the commentary is faithful.
+- Voice-gender detection is not required, because there is no TTS of the speaker. If gender is unsure, the title uses neutral wording.
+- The synthetic-media disclosure stays when AI image inserts are used. The AI-dub disclosure is not used for this format.
+- Content fit stays strict: a specific real person's real-life story, not talks, lectures, podcasts, news, TED-style speeches or brand content.
+- Discovery no longer filters out English first-person story titles. News-bulletin down-ranking stays.
+- CC BY attribution, minors rejection, framing checks, real-footage thumbnails, insert timing and localized caption/metadata files stay required.

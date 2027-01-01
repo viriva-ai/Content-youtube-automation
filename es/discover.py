@@ -166,8 +166,7 @@ def _screen(c, niche, sources):
     tier, why = classify(c, sources)
     c["pre_score"] = metadata_score(c.get("title") or "", niche["lexicon"])
     reason = why if tier == "X" else (None if not c.get("duration") or c["duration"] >= niche.get("min_duration_s", 0) else "too short")
-    if not reason and looks_english_source(c.get("title"), c.get("channel"), bool(c.get("trusted_channel"))):
-        reason = "english-language source"
+    # 1 Jan 2027: English first-person stories are allowed (original voice + English subtitles).
     return reason or off_niche({**c, "pre_score": max(c["pre_score"], niche.get("min_pre_score", 0))}, niche)
 
 

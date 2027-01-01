@@ -73,10 +73,16 @@ def for_project(cfg, timeline, item, cats, lw=None):
     key = str((cfg.get("source_meta") or {}).get("id") or item.get("id") or hook)
     prev = style.previous_field(key, "metadata") or {}
     title, t_idx = vary_title(hook, key, prev.get("title_style"), suffix="")
-    desc, d_idx = description_variant(item, hook, hs, cfg.get("commentary"), key, prev.get("description_style"), True)
+    original = bool(cfg.get("original_voice"))
+    inserts = bool(cfg.get("inserts"))
+    # Original voice: no AI dub. Synthetic disclosure stays on when AI image inserts are used.
+    synthetic = inserts if original else True
+    desc, d_idx = description_variant(item, hook, hs, cfg.get("commentary"), key, prev.get("description_style"), synthetic,
+                                      original_voice=original)
     meta = {"title": title, "title_options": ranked[:5], "tags": tg,
             "hashtags": hs, "description": desc, "categoryId": "22",
-            "containsSyntheticMedia": True, "selfDeclaredMadeForKids": False, "privacyStatus": "private",
+            "containsSyntheticMedia": bool(synthetic), "selfDeclaredMadeForKids": False, "privacyStatus": "private",
+            "original_voice": original,
             "title_style": t_idx, "description_style": d_idx, "project_key": key}
     if cfg.get("commentary"):
         meta["commentary"] = cfg["commentary"]
@@ -96,6 +102,7 @@ DESC_STRUCTURES = ["story_first", "credit_first", "felt_note", "question_lead"]
 ATTRIB_MARK = "creativecommons.org/licenses/by/"
 DISCLOSURE = ("The English voice is AI-generated from a translation of the original speaker, and the "
               "short illustrated inserts are AI-generated.")
+DISCLOSURE_INSERTS = "The short illustrated inserts are AI-generated. The speaker's original voice is kept."
 
 
 def _hook_lc(hook):
@@ -121,7 +128,7 @@ def vary_title(hook, project_key="", previous_style=None, suffix=" #Shorts", lim
     return t + suffix, idx
 
 
-def description_variant(item, hook, hashtags, commentary=None, project_key="", previous_style=None, synthetic=True):
+def description_variant(item, hook, hashtags, commentary=None, project_key="", previous_style=None, synthetic=True, original_voice=False):
     """(description, structure_index). Every variant keeps the CC BY attribution block and the disclosure."""
     from . import style
     n = len(DESC_STRUCTURES)
@@ -137,9 +144,12 @@ def description_variant(item, hook, hashtags, commentary=None, project_key="", p
     com = commentary or {}
     credit = [f'Original video: "{item.get("title")}" by {item.get("channel")}',
               f"{item.get('url')}",
-              f"Licence: {item.get('tier_reason', 'Creative Commons BY')} ({CC_BY}). Changes: cut, English AI voice dub, "
-              f"captions, AI illustrations and music added by us."]
-    note = "Felt Stories retells real, openly licensed stories with an English narration and a short reflection of our own."
+              f"Licence: {item.get('tier_reason', 'Creative Commons BY')} ({CC_BY}). Changes: cut, "
+              + ("original voice kept, English subtitles, " if original_voice else "English AI voice dub, captions, ")
+              + "AI illustrations and music added by us."]
+    note = ("Felt Stories shares real, openly licensed stories in the speaker's own voice, with English subtitles and a short reflection of our own."
+            if original_voice else
+            "Felt Stories retells real, openly licensed stories with an English narration and a short reflection of our own.")
     if kind == "story_first":
         lines = [hook, ""] + credit
     elif kind == "credit_first":

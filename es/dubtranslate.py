@@ -551,3 +551,42 @@ def translate_window_nllb(native_segs, source_language, window, whisper_en_segs=
         except Exception:
             pass
     return res
+
+
+def _covered_seconds(lines):
+    spans = sorted((float(l[0]), float(l[1])) for l in lines if float(l[1]) > float(l[0]))
+    total, cs, ce = 0.0, None, None
+    for a, b in spans:
+        if cs is None:
+            cs, ce = a, b
+        elif a <= ce:
+            ce = max(ce, b)
+        else:
+            total += ce - cs
+            cs, ce = a, b
+    if cs is not None:
+        total += ce - cs
+    return total
+
+
+def keep_faithful_subtitles(lines, per_line, window, min_coverage=0.80):
+    """Drop unfaithful subtitle lines instead of failing the Short.
+
+    The viewer hears the original voice, so a bad line can be omitted if the kept lines still cover
+    at least min_coverage of the story window and at least 3 lines remain. Never rewrites a line.
+    Returns (ok, kept_lines, info).
+    """
+    lines = list(lines or [])
+    bad_idx = {int(e["index"]) for e in (per_line or []) if not e.get("ok")}
+    kept = [l for i, l in enumerate(lines) if i not in bad_idx]
+    w0, w1 = float(window[0]), float(window[1])
+    span = max(0.01, w1 - w0)
+    coverage = _covered_seconds(kept) / span
+    ok = len(kept) >= 3 and coverage >= min_coverage
+    return ok, kept, {
+        "dropped": len(lines) - len(kept),
+        "kept": len(kept),
+        "coverage": round(coverage, 3),
+        "min_coverage": min_coverage,
+        "ok": ok,
+    }

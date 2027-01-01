@@ -453,6 +453,47 @@ def caption_free_thumbnail(project, dest, t=None):
 THEMES_DEFAULT = "rose_editorial"
 
 
+
+def original_timeline(C, offs):
+    """Subtitle timeline from the English lines, timed to the source speech (no TTS)."""
+    out = []
+    for i, ln in enumerate(C.get("lines") or []):
+        s, e, txt = float(ln[0]), float(ln[1]), str(ln[3])
+        ms, me = _map(offs, s), _map(offs, e)
+        if me <= ms:
+            me = ms + 0.4
+        out.append({"i": i, "spk": ln[2] if len(ln) > 2 else "s1", "start": round(ms, 3),
+                    "dur": round(me - ms, 3), "slot_end": round(me, 3), "text": txt, "src": [s, e]})
+    return out
+
+
+def original_story_audio(C, sr=SR):
+    """Concatenated source audio for the story segments, lightly normalised. Keeps the speaker's real voice."""
+    import numpy as np
+    import subprocess, tempfile
+    import soundfile as sf
+    src = C["_src"]
+    chunks = []
+    for sg in C["segs"]:
+        start, end = float(sg[0]), float(sg[1])
+        dur = max(0.05, end - start)
+        with tempfile.NamedTemporaryFile(suffix=".wav") as f:
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}",
+                            "-i", src, "-vn", "-ac", "1", "-ar", str(sr), f.name], check=True)
+            a, got = sf.read(f.name, dtype="float32")
+        if a.ndim > 1:
+            a = a.mean(axis=1)
+        a = _to_sr(a, got)
+        chunks.append(a.astype(np.float32))
+    if not chunks:
+        return np.zeros(1, np.float32)
+    story = np.concatenate(chunks)
+    # light normalisation: bring peaks toward 0.9 without heavy compression
+    peak = float(np.abs(story).max() + 1e-9)
+    story = story / peak * 0.9
+    return story.astype(np.float32)
+
+
 def render(project, allow_unreviewed_images=False, auto_checked=False, preview=False):
     import numpy as np, soundfile as sf
     from PIL import Image, ImageDraw
@@ -507,12 +548,23 @@ def render(project, allow_unreviewed_images=False, auto_checked=False, preview=F
         END_HOLD = END
     STORY_END = INTRO + CLIP
     TOTAL = STORY_END + END_HOLD
-    tl = json.loads((P / "tts" / "timeline.json").read_text())
+    original = bool(C.get("original_voice"))
+    if original:
+        tl = original_timeline(C, offs)
+        (P / "tts").mkdir(exist_ok=True)
+        (P / "tts" / "timeline.json").write_text(json.dumps(tl, indent=1))
+    else:
+        tl = json.loads((P / "tts" / "timeline.json").read_text())
     N = int(TOTAL * SR); voice = np.zeros(N, np.float32)
-    for o in tl:
-        a, sr = sf.read(str(P / "tts" / f"l{o['i']:02d}.wav"), dtype="float32")
-        a = _to_sr(a, sr)
-        s = int((o["start"] + INTRO) * SR); voice[s:s + len(a)] += a[:N - s]
+    if original:
+        story = original_story_audio(C, SR)
+        s = int(INTRO * SR)
+        voice[s:s + len(story)] += story[:max(0, N - s)]
+    else:
+        for o in tl:
+            a, sr = sf.read(str(P / "tts" / f"l{o['i']:02d}.wav"), dtype="float32")
+            a = _to_sr(a, sr)
+            s = int((o["start"] + INTRO) * SR); voice[s:s + len(a)] += a[:N - s]
     if intro_audio is not None:
         s = int(0.25 * SR); voice[s:s + len(intro_audio)] += intro_audio[:N - s]
     if outro_audio is not None:
