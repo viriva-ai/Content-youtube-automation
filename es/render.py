@@ -464,6 +464,11 @@ def original_timeline(C, offs):
             me = ms + 0.4
         out.append({"i": i, "spk": ln[2] if len(ln) > 2 else "s1", "start": round(ms, 3),
                     "dur": round(me - ms, 3), "slot_end": round(me, 3), "text": txt, "src": [s, e]})
+    # Rolling captions overlap in time. End each subtitle when the next one starts so two lines are never drawn together.
+    for i in range(len(out) - 1):
+        nxt = out[i + 1]["start"]
+        if out[i]["start"] + out[i]["dur"] > nxt > out[i]["start"]:
+            out[i]["dur"] = round(nxt - out[i]["start"], 3)
     return out
 
 
@@ -627,7 +632,10 @@ def render(project, allow_unreviewed_images=False, auto_checked=False, preview=F
         w = dt.textlength(line, font=f1); assert w < 1040, line
         dt.text(((1080 - w) / 2, 8 + k_ * 72), line, font=f1, fill="white", stroke_width=3, stroke_fill=tuple(theme.get("title_stroke", (60, 0, 90))))
     credit = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); dc = ImageDraw.Draw(credit); fc_ = _font(26, False)
-    ct = C["credit"]; assert dc.textlength(ct, font=fc_) < 1060, "credit line too long"
+    ct = C["credit"]
+    if C.get("original_voice"):
+        ct = ct.replace("English AI dub", "original voice, English subtitles")
+    assert dc.textlength(ct, font=fc_) < 1060, "credit line too long"
     dc.text(((1080 - dc.textlength(ct, font=fc_)) / 2, 14), ct, font=fc_, fill=(255, 255, 255, 190))
     fcap = _font(74)
 

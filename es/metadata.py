@@ -162,10 +162,10 @@ def description_variant(item, hook, hashtags, commentary=None, project_key="", p
         lines += ["", "Our closing thought: " + com["closing"]]
     lines.append("")
     if synthetic:
-        lines.append(DISCLOSURE)
+        lines.append(DISCLOSURE_INSERTS if original_voice else DISCLOSURE)
     lines += ["", " ".join(hashtags)]
     desc = "\n".join(lines).strip()
-    assert ATTRIB_MARK in desc and (not synthetic or DISCLOSURE in desc)
+    assert ATTRIB_MARK in desc and (not synthetic or (DISCLOSURE_INSERTS if original_voice else DISCLOSURE) in desc)
     return desc, idx
 
 
