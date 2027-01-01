@@ -18,7 +18,7 @@ from . import frames
 STYLE = ("painted cinematic illustration, warm emotional light, authentic Indian setting, 4:3 landscape, "
          "every person's full head and hair inside the frame with clear space above, natural hands with five "
          "fingers, realistic proportions, no text, no letters, no signs, no logos, no watermark, no captions")
-NEGATIVE = "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry"
+NEGATIVE = "cropped head, cut-off forehead, extra fingers, deformed hands, extra limbs, text, watermark, blurry, child, children, kid, minor"
 ZOOM = 1.08
 
 

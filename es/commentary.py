@@ -60,12 +60,42 @@ CLAIM_WORDS = {
 }
 
 
+def _closing_faithful(text, window_text):
+    """A closing is faithful only when its content words are actually in the story."""
+    stop = {"the","a","an","and","or","to","of","in","on","for","this","that","its","it","is","are","be","you","your","we","our","let","story","stories","like","little"}
+    words = [w.strip(".,!?").lower() for w in text.split()]
+    content = [w for w in words if len(w) > 3 and w not in stop]
+    blob = window_text.lower()
+    hits = [w for w in content if w in blob]
+    return len(hits) >= 2
+
+
 def _supported(text, window_text):
     """Every claim word used in a commentary line must appear (as a word stem) in the window's dub text."""
     for key, pat in CLAIM_WORDS.items():
         if re.search(pat, text, re.I) and not re.search(pat, window_text, re.I):
             return False
     return True
+
+
+def _complete_sentence(excerpt, lines):
+    """True only when the excerpt is a whole sentence from one subtitle line, not a fragment."""
+    ex = " ".join(str(excerpt).split()).strip()
+    if len(ex.split()) < 4:
+        return False
+    for l in lines or []:
+        t = " ".join(str(l[3] if isinstance(l, (list, tuple)) and len(l) > 3 else l).split()).strip()
+        if ex.rstrip(".!?") == t.rstrip(".!?"):
+            if not (t[-1:] in ".?!" and t[:1].isupper()):
+                return False
+            import re
+            bits = [b.strip() for b in re.split(r"[.!?]+", t) if b.strip()]
+            if any(len(b.split()) < 4 for b in bits):
+                return False
+            if "?" in t and len(t.split()) < 8:
+                return False
+            return True
+    return False
 
 
 def _excerpt(lines, max_words=12):
@@ -93,11 +123,16 @@ def generate(hook, lines=None, project_key="", previous=None, avoid_previous=Tru
     window_text = " ".join(str(l[3]) for l in lines if isinstance(l, (list, tuple)) and len(l) > 3)
     if item is not None and not fit.check(item, lines)[0]:
         return None
+    if item is not None and fit.original_voice_reject(item, lines):
+        return None
     if item is None and not fit.window_narrates_event(lines)[0]:
         return None
     excerpt = _excerpt(lines)
+    if excerpt and not _complete_sentence(excerpt, lines):
+        excerpt = None
+    generic_intro = False
     if not excerpt:
-        return None
+        generic_intro = True
     if previous is None and avoid_previous:
         previous = style.previous_field(project_key, "commentary") or {}
     previous = previous or {}
@@ -109,7 +144,11 @@ def generate(hook, lines=None, project_key="", previous=None, avoid_previous=Tru
     ]
     intro = None
     i_style = 0
+    if generic_intro:
+        intro, i_style = "A real story, told in the speaker's own words.", -1
     for k in range(len(intro_opts)):
+        if generic_intro:
+            break
         idx = (n + k) % len(intro_opts)
         cand = intro_opts[idx]
         if len(cand.split()) <= MAX_WORDS + 4 and idx != previous.get("intro_style"):
@@ -124,14 +163,14 @@ def generate(hook, lines=None, project_key="", previous=None, avoid_previous=Tru
     for k in range(len(CLOSINGS)):
         idx = (n // 7 + k) % len(CLOSINGS)
         cand = CLOSINGS[idx]
-        if _supported(cand, window_text) and idx != previous.get("closing_style"):
+        if _supported(cand, window_text) and _closing_faithful(cand, window_text) and idx != previous.get("closing_style"):
             closing, c_style = cand, idx
             break
     if closing is None:
-        # neutral closing that makes no claim about the people in the story
-        closing, c_style = "Thank you for listening to this story, told in the speaker's own words.", len(CLOSINGS)
+        # No supported closing: omit it rather than add a generic line that is not faithful to the story.
+        closing, c_style = "", len(CLOSINGS)
     return {"intro": intro, "closing": closing, "intro_style": i_style, "closing_style": c_style,
-            "original_commentary": True, "faithful_excerpt": excerpt}
+            "original_commentary": True, "faithful_excerpt": excerpt or "", "generic_intro": generic_intro}
 
 
 def ensure(P, C, kind="short", persist=True):
@@ -143,9 +182,13 @@ def ensure(P, C, kind="short", persist=True):
         return None
     lines = [l for l in C.get("lines", []) if len(l) > 3]
     item = C.get("source_meta") or None
-    if isinstance(com, dict) and com.get("intro") and com.get("closing") and com.get("faithful_excerpt"):
+    if isinstance(com, dict) and com.get("intro") and (com.get("faithful_excerpt") or com.get("generic_intro")):
         window_text = " ".join(str(l[3]) for l in lines)
-        if com["faithful_excerpt"] in window_text and _supported(com["closing"], window_text):
+        excerpt_ok = bool(com.get("generic_intro")) or (
+            com.get("faithful_excerpt") in window_text and _complete_sentence(com.get("faithful_excerpt"), lines)
+        )
+        closing_ok = (not com.get("closing")) or _supported(com["closing"], window_text)
+        if excerpt_ok and closing_ok:
             return com
     hook = C.get("hook") or " ".join(x for x in (C.get("title") or []) if x)
     key = str((C.get("source_meta") or {}).get("id") or P.name)
@@ -182,7 +225,11 @@ def synth_files(P, C, com):
             return a[max(0, idx[0] - int(0.03 * sr)):min(len(a), idx[-1] + int(0.08 * sr))]
         sp = paced_speed(float(voice[1]) if len(voice) > 1 else 0.95)
         TT.mkdir(exist_ok=True)
-        for text, path in ((com["intro"], iw), (com["closing"], ow)):
+        for text, path in ((com["intro"], iw), (com.get("closing") or "", ow)):
+            if not str(text).strip():
+                import numpy as np
+                sf.write(str(path), np.zeros(int(0.05 * 24000), dtype="float32"), 24000)
+                continue
             a, sr = speak(k, text, voice[0], sp, trim)
             sf.write(str(path), a, sr)
         sig.write_text(want)

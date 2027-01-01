@@ -75,7 +75,7 @@ def project_skeleton(c, transcript, w):
             "segs": [[round(w["start"], 2), round(w["end"], 2), None, None, None]],
             "voices": {"s1": DEFAULT_VOICE}, "lines": lines,
             "title": ["", ""], "title_slots": {}, "closing": "",
-            "credit": f"Source: {c.get('channel')} (YouTube, CC BY) · English AI dub",
+            "credit": f"Source: {c.get('channel')} (YouTube, CC BY) · original voice, English subtitles",
             "inserts": [], "image_prompts": {},
             "todo": ["check/clean the English lines (Whisper translation)", "set speakers + Kokoro voices",
                      "write the 2-line hook band and closing caption", "run prepare (crop), tts, plan-inserts, images"]}

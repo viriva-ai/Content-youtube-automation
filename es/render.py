@@ -441,6 +441,8 @@ def caption_free_thumbnail(project, dest, t=None):
     fr.alpha_composite(title_im, (0, 1170))
     credit = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); dc = ImageDraw.Draw(credit); fc_ = _font(26, False)
     ct = C.get("credit") or ""
+    if C.get("original_voice"):
+        ct = ct.replace("English AI dub", "original voice, English subtitles")
     if ct and dc.textlength(ct, font=fc_) < 1060:
         dc.text(((1080 - dc.textlength(ct, font=fc_)) / 2, 14), ct, font=fc_, fill=(255, 255, 255, 190))
     fr.alpha_composite(credit, (0, 1840))
@@ -469,7 +471,42 @@ def original_timeline(C, offs):
         nxt = out[i + 1]["start"]
         if out[i]["start"] + out[i]["dur"] > nxt > out[i]["start"]:
             out[i]["dur"] = round(nxt - out[i]["start"], 3)
-    return out
+    return merge_subtitle_sentences(out)
+
+
+def _dedupe_join(a, b):
+    """Join caption fragments, dropping a repeated prefix caused by rolling captions."""
+    aw, bw = a.split(), b.split()
+    maxk = min(len(aw), len(bw))
+    for k in range(maxk, 0, -1):
+        if [w.casefold().strip(".,?!") for w in aw[-k:]] == [w.casefold().strip(".,?!") for w in bw[:k]]:
+            bw = bw[k:]
+            break
+    return " ".join(aw + bw).strip()
+
+
+def merge_subtitle_sentences(tl):
+    """Join consecutive caption fragments into whole sentences or clauses."""
+    merged = []
+    for o in tl:
+        text = " ".join(str(o.get("text") or "").split())
+        if not text:
+            continue
+        src_prev = merged[-1].get("src") if merged else None
+        src_cur = o.get("src")
+        overlaps = bool(src_prev and src_cur and float(src_cur[0]) < float(src_prev[1]) - 0.15)
+        continues = merged and (overlaps or merged[-1]["text"].rstrip()[-1:] not in ".?!")
+        if continues:
+            prev = merged[-1]
+            prev["text"] = _dedupe_join(prev["text"], text)
+            prev["dur"] = round(float(o["start"]) + float(o["dur"]) - float(prev["start"]), 3)
+        else:
+            merged.append(dict(o, text=text))
+    for i in range(len(merged) - 1):
+        nxt = float(merged[i + 1]["start"])
+        if float(merged[i]["start"]) + float(merged[i]["dur"]) > nxt > float(merged[i]["start"]):
+            merged[i]["dur"] = round(nxt - float(merged[i]["start"]), 3)
+    return merged
 
 
 def original_story_audio(C, sr=SR):
@@ -497,6 +534,137 @@ def original_story_audio(C, sr=SR):
     peak = float(np.abs(story).max() + 1e-9)
     story = story / peak * 0.9
     return story.astype(np.float32)
+
+
+
+def build_subtitle_cues(tl):
+    """Whole-line English subtitle cues: no time overlap, word-boundary wraps, at most 2 lines."""
+    cues = []
+    items = sorted(tl, key=lambda o: float(o["start"]))
+    for i, o in enumerate(items):
+        text = " ".join(str(o.get("text") or "").split())
+        if not text:
+            continue
+        start = float(o["start"])
+        end = start + float(o["dur"])
+        if i + 1 < len(items):
+            nxt = float(items[i + 1]["start"])
+            if end > nxt:
+                end = nxt
+        if end <= start + 0.05:
+            continue
+        parts = _clause_parts(text)
+        span = end - start
+        weights = [max(1, len(x)) for x in parts]
+        tot = sum(weights)
+        t0 = start
+        for j, part in enumerate(parts):
+            t1 = end if j == len(parts) - 1 else t0 + span * weights[j] / tot
+            if t1 > t0 + 0.05:
+                cues.append([round(t0, 3), round(t1, 3), _wrap_two_lines(part)])
+            t0 = t1
+    # final overlap guard
+    for i in range(len(cues) - 1):
+        if cues[i][1] > cues[i + 1][0]:
+            cues[i][1] = cues[i + 1][0]
+    return [c for c in cues if c[1] > c[0] + 0.05]
+
+
+def _clause_parts(text, limit=96):
+    """Split a long sentence at sentence or clause punctuation, never inside a word."""
+    import re
+    text = " ".join(text.replace(">>", " ").split())
+    if len(text) <= limit:
+        return [text]
+    bits = re.split(r"(?<=[.!?,;:])\s+", text)
+    parts, cur = [], ""
+    for b in bits:
+        cand = (cur + " " + b).strip()
+        if cur and len(cand) > limit:
+            parts.append(cur)
+            cur = b
+        else:
+            cur = cand
+    if cur:
+        parts.append(cur)
+    out = []
+    for part in parts:
+        if len(part) <= limit:
+            out.append(part)
+            continue
+        words = part.split()
+        buf = []
+        for w in words:
+            if buf and len(" ".join(buf + [w])) > limit and w.lower() in {"and", "but", "so", "because", "when", "if"}:
+                out.append(" ".join(buf))
+                buf = [w]
+            elif buf and len(" ".join(buf + [w])) > limit + 12:
+                out.append(" ".join(buf))
+                buf = [w]
+            else:
+                buf.append(w)
+        if buf:
+            out.append(" ".join(buf))
+    return out or [text]
+
+
+def _wrap_two_lines(text, width=42):
+    """Wrap at word boundaries into at most 2 lines."""
+    words = text.split()
+    if len(text) <= width or len(words) < 2:
+        return text
+    best = None
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        if len(a) <= width and len(b) <= width:
+            score = abs(len(a) - len(b))
+            if best is None or score < best[0]:
+                best = (score, a + chr(10) + b)
+    if best:
+        return best[1]
+    # still too wide: keep two balanced lines even if slightly over width, never split a word
+    mid = max(1, len(words) // 2)
+    return " ".join(words[:mid]) + chr(10) + " ".join(words[mid:])
+
+
+
+def cue_problems(cues, max_cps=21):
+    """Problems in a rendered cue list: overlaps, partial words, fragments, too many lines, too fast."""
+    problems = []
+    prev_end = None
+    for i, c in enumerate(cues):
+        if len(c) < 3:
+            continue
+        a, b, text = float(c[0]), float(c[1]), str(c[2])
+        if prev_end is not None and a < prev_end - 0.01:
+            problems.append(f"cue {i+1} overlaps previous")
+        prev_end = b
+        words = text.split()
+        if not words:
+            problems.append(f"cue {i+1} empty")
+            continue
+        flat = " ".join(text.split())
+        if flat[:1].islower() and i > 0:
+            prev = " ".join(str(cues[i-1][2]).split())
+            if prev[-1:] in ".?!":
+                problems.append(f"cue {i+1} starts mid-sentence: {flat[:40]}")
+        if len(words) < 2:
+            problems.append(f"cue {i+1} fragment: {text[:40]}")
+        if text.rstrip()[-1:] not in ".?!" and len(words) <= 4:
+            problems.append(f"cue {i+1} fragment: {text[:40]}")
+        dur = max(0.01, b - a)
+        cps = len(text.replace(" ", "")) / dur
+        if cps > max_cps:
+            problems.append(f"cue {i+1} too fast ({cps:.1f} cps)")
+        # partial word: token that is a single letter glued? check hyphen cuts
+        if any(w.endswith("-") for w in words):
+            problems.append(f"cue {i+1} partial word")
+        import re
+        if re.search(r"[a-z][A-Z]", text):
+            problems.append(f"cue {i+1} partial word: {text[:40]}")
+        if len(text.splitlines()) > 2:
+            problems.append(f"cue {i+1} more than 2 lines")
+    return problems
 
 
 def render(project, allow_unreviewed_images=False, auto_checked=False, preview=False):
@@ -693,20 +861,24 @@ def render(project, allow_unreviewed_images=False, auto_checked=False, preview=F
     caps = []
     if intro_audio is not None:
         caps.append((0.2, INTRO - 0.1, com["intro"], "intro"))
-    for o in tl:
-        words = o["text"].split(); chunks = []; cur = []
-        for w_ in words:
-            cur.append(w_)
-            if len(cur) >= 3 or w_[-1] in ".?!,":
-                chunks.append(" ".join(cur)); cur = []
-        if cur:
-            chunks.append(" ".join(cur))
-        tot = sum(len(c) + 2 for c in chunks); t_ = o["start"]
-        for c in chunks:
-            dur = o["dur"] * (len(c) + 2) / tot; caps.append((t_, t_ + dur, c)); t_ += dur
+    if original:
+        for a, b, text in build_subtitle_cues(tl):
+            caps.append((a, b, text))
+    else:
+        for o in tl:
+            words = o["text"].split(); chunks = []; cur = []
+            for w_ in words:
+                cur.append(w_)
+                if len(cur) >= 3 or w_[-1] in ".?!,":
+                    chunks.append(" ".join(cur)); cur = []
+            if cur:
+                chunks.append(" ".join(cur))
+            tot = sum(len(c) + 2 for c in chunks); t_ = o["start"]
+            for c in chunks:
+                dur = o["dur"] * (len(c) + 2) / tot; caps.append((t_, t_ + dur, c)); t_ += dur
     caps = [(a + INTRO, b + INTRO, c) if len(x) == 3 else (a, b, c) for x in caps for a, b, c in [x[:3]]]
     if outro_audio is not None:
-        caps.append((STORY_END + 0.3, TOTAL, com["closing"]))
+        caps.append((STORY_END + 0.3, TOTAL, com["closing"])) if str(com.get("closing") or "").strip() else None
     else:
         caps.append((STORY_END + 0.3, TOTAL, C["closing"]))
     capims = {c: cap_img(c) for _, _, c in caps}

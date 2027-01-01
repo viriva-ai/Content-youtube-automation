@@ -108,3 +108,44 @@ def filter_tags(tags, ok):
     if ok:
         return list(tags or [])
     return [t for t in (tags or []) if not STORY_TAG_RE.search(str(t))]
+
+
+BIO_RE = re.compile(r"\b(biography|biopic|fame and fallout|sad story of|life story of)\b", re.I)
+INTERVIEW_RE = re.compile(r"\b(interview|hallmark|home and family)\b", re.I)
+BRAND_RE = re.compile(r"\b(hallmark|brand|sponsored|official trailer)\b", re.I)
+
+
+def original_voice_reject(item, lines):
+    """Extra content-fit rule for original-voice / English sources.
+
+    Reject narrated celebrity biographies, interviews, and brand/corporate content.
+    A window passes only if it is first-person or a specific person's narrated real-life story
+    that is not a third-person celebrity biography.
+    """
+    title = " ".join(str((item or {}).get(k) or "") for k in ("title", "channel"))
+    texts = [str(l[3]) for l in (lines or []) if isinstance(l, (list, tuple)) and len(l) > 3]
+    blob = " ".join(texts)
+    if INTERVIEW_RE.search(title) or BRAND_RE.search(title):
+        return "content fit: interview or brand/corporate source"
+    if BIO_RE.search(title):
+        first = sum(1 for x in texts if FIRST_PERSON_RE.search(x))
+        if first < max(1, len(texts) // 3):
+            return "content fit: narrated celebrity biography, not the speaker's own story"
+    # third-person narration about a named celebrity: many he/she lines, almost no I/my
+    first = sum(1 for x in texts if FIRST_PERSON_RE.search(x))
+    third = sum(1 for x in texts if re.search(r"(he|she|his|her)", x, re.I))
+    if third >= 3 and first == 0 and re.search(r"(superstar|celebrity|singer|actor|famous)", title + " " + blob, re.I):
+        return "content fit: narrated celebrity biography, not the speaker's own story"
+    return None
+
+
+TRAGEDY_RE = re.compile(r"\b(died|death|passed away|lost (his|her|their)|funeral|tragedy|killed)\b", re.I)
+POSITIVE_TAG_RE = re.compile(r"success ?story|dream come true|proud moment", re.I)
+
+
+def filter_positive_tags(tags, item, lines):
+    """Drop success / dream-come-true tags when the story is a tragedy or loss."""
+    blob = " ".join([str((item or {}).get("title") or "")] + [str(l[3]) for l in (lines or []) if isinstance(l, (list, tuple)) and len(l) > 3])
+    if not TRAGEDY_RE.search(blob):
+        return list(tags or [])
+    return [t for t in (tags or []) if not POSITIVE_TAG_RE.search(str(t))]

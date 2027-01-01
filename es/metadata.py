@@ -68,6 +68,8 @@ def for_project(cfg, timeline, item, cats, lw=None):
     fit_ok = fit.check(fit_item, fit_lines)[0] if fit_lines else False
     tg = fit.filter_tags(tg, fit_ok)
     hs = fit.filter_tags(hs, fit_ok) or ["#Shorts"]
+    tg = fit.filter_positive_tags(tg, fit_item, fit_lines)
+    hs = fit.filter_positive_tags(hs, fit_item, fit_lines) or ["#Shorts"]
     hook = " ".join(cfg.get("title", [])).strip() or (ranked[0]["title"] if ranked else "")
     from . import style
     key = str((cfg.get("source_meta") or {}).get("id") or item.get("id") or hook)
