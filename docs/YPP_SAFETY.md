@@ -161,3 +161,7 @@ Shorts no longer replace the speaker with an English AI dub.
 
 ### Visual age check on source frames and inserts (1 Jan 2027)
 For source frames, face detections below 0.75 and faces smaller than 48 px are ignored. A source is rejected when a confident face is predicted to be a minor in at least two sampled frames, when both crop scales agree on a minor in one frame, or when the child-bucket probability is at least 0.6 in any frame. AI inserts remain strict: any minor flag means the insert is regenerated, and the Short is rejected after two tries. Every staged Short still needs a hand review for children in every frame and every insert.
+
+
+### Close-up headroom (1 Jan 2027)
+Cutting off only the hair or crown at the top of the source frame or crop is acceptable for a single-speaker close-up when YuNet landmarks show the eyebrows, eyes, nose, mouth and chin fully inside with a margin. Side cuts, cuts through the eyebrows or eyes, cuts through the mouth or chin, faces split by the crop, and two-person splits in a speaker crop are still rejected. The same check runs on the rendered layout. Detections without landmarks keep the stricter rule.

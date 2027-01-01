@@ -50,6 +50,14 @@ def _model():
     return str(p)
 
 
+class FaceBox(tuple):
+    """Four-value face box that also carries YuNet landmarks: eyes, nose and mouth corners."""
+    def __new__(cls, box, landmarks=()):
+        obj = super().__new__(cls, box)
+        obj.landmarks = tuple(landmarks)
+        return obj
+
+
 def faces(img, min_score=0.75):
     """YuNet face boxes (x, y, w, h). The box covers brow-to-chin, not hair."""
     cv2 = _cv()
@@ -64,7 +72,8 @@ def faces(img, min_score=0.75):
     for f in (res if res is not None else []):
         x, y, fw, fh = (int(round(v)) for v in f[:4])
         if fh >= m:
-            out.append((x, y, fw, fh))
+            landmarks = [(float(f[i]), float(f[i + 1])) for i in range(4, 14, 2)] if len(f) >= 14 else []
+            out.append(FaceBox((x, y, fw, fh), landmarks))
     return out
 
 
@@ -457,8 +466,10 @@ def check_rendered_short(base_path, layout="speaker_crop", start=None, end=None,
     share = subs / max(1, len(frames_))
     if share >= rules.get("max_subtitle_share", 0.5):
         reasons.append(f"possible burned-in subtitles ({subs}/{len(frames_)} frames)")
-    hok, hwhy, hst = head_check(per_frame, pic.shape[1] if frames_ else 1, pic.shape[0] if frames_ else 1, None,
-                                rules.get("head_check"))
+    pw, ph = (pic.shape[1], pic.shape[0]) if frames_ else (1, 1)
+    # Speaker-crop renders must also reject two similar-size people; wide full-frame renders may show them.
+    rendered_crop = [0, 0, pw, ph] if layout != WIDE_LAYOUT else None
+    hok, hwhy, hst = head_check(per_frame, pw, ph, rendered_crop, rules.get("head_check"))
     reasons += hwhy
     return {"ok": not reasons, "reasons": reasons, "layout": layout, "frames": len(frames_), "face_frames": with_face,
             "median_face_h": round(med, 3), "subtitle_share": round(share, 2), "head_check": {**hst, "ok": hok},

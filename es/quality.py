@@ -317,12 +317,62 @@ def image_text(path, min_conf=70):
     return words
 
 
+def acceptable_close_up(face, W, H, crop, chin=0.2):
+    """Allow cutting only hair/crown at the top when all facial features remain visible with a margin.
+    Without YuNet landmarks the old, stricter decision is kept."""
+    import math
+    lm = getattr(face, "landmarks", None)
+    if not lm or len(lm) != 5:
+        return False
+    x, y, w, h = face
+    if w <= 0 or h <= 0:
+        return False
+    cx, cy, cw, ch = crop if crop else (0, 0, W, H)
+    left, top_edge = max(0, cx), max(0, cy)
+    right, bottom = min(W, cx + cw), min(H, cy + ch)
+    side = max(1.0, 0.02 * w)
+    margin = max(2.0, 0.04 * h)
+    if x < left or x + w > right:
+        return False
+    if y + h * (1 + chin) > bottom:
+        return False
+    try:
+        pts = [(float(a), float(b)) for a, b in lm]
+    except (TypeError, ValueError):
+        return False
+    if not all(math.isfinite(a) and math.isfinite(b) for a, b in pts):
+        return False
+    eyes, nose, mouth = pts[:2], pts[2], pts[3:]
+    if max(a for a, b in pts) == 0 and max(b for a, b in pts) == 0:
+        return False
+    eye_y = min(b for a, b in eyes)
+    eye_low = max(b for a, b in eyes)
+    mouth_y = max(b for a, b in mouth)
+    # Landmarks must describe a plausible upright face.
+    if not (eye_y < nose[1] < mouth_y and eye_low < mouth_y):
+        return False
+    for a, b in pts:
+        if a < x - 0.15 * w or a > x + w * 1.15 or b < y - 0.15 * h or b > y + h * 1.15:
+            return False
+        if a < left + side or a > right - side or b > bottom - margin:
+            return False
+    # YuNet has no brow points; estimate the brows above the eyes and keep an additional margin.
+    brows = eye_y - 0.15 * h
+    if brows - margin < top_edge:
+        return False
+    # The detected face box ends at the chin; keep the chin and its existing allowance inside.
+    chin_y = y + h
+    if chin_y + margin > bottom or mouth_y >= chin_y:
+        return False
+    return True
+
+
 def head_check(faces_per_frame, W, H, crop=None, rules=None):
     """faces_per_frame: list of [(x,y,w,h), ...] in source pixels. crop: [cx, cy, cw, ch] or None (full frame).
     Returns (ok, reasons, stats)."""
     r = {"hair": 0.35, "chin": 0.2, "max_cut_share": 0.2, "max_two_person_share": 0.3, **(rules or {})}
     cx, cy, cw, ch = crop if crop else (0, 0, W, H)
-    cut = two = n = 0
+    cut = two = n = closeups = 0
     for fs in faces_per_frame:
         if not fs:
             continue
@@ -330,15 +380,22 @@ def head_check(faces_per_frame, W, H, crop=None, rules=None):
         big = max(f[3] for f in fs)
         sig = [f for f in fs if f[3] >= 0.6 * big]
         bad = False
-        for (x, y, w, h) in sig:
+        close = False
+        for face in sig:
+            x, y, w, h = face
             top, bot = y - r["hair"] * h, y + h * (1 + r["chin"])
             inside_any = x + w > cx and x < cx + cw and y + h > cy and y < cy + ch
             fully = x >= cx and x + w <= cx + cw and top >= cy and bot <= cy + ch
             src_cut = top < 0 or bot > H or x < 0 or x + w > W
             if (inside_any and not fully) or src_cut:
-                bad = True
+                if len(sig) == 1 and acceptable_close_up(face, W, H, crop, r["chin"]):
+                    close = True
+                else:
+                    bad = True
         if bad:
             cut += 1
+        elif close:
+            closeups += 1
         if crop and len(sig) >= 2:
             two += 1
     reasons = []
@@ -346,7 +403,10 @@ def head_check(faces_per_frame, W, H, crop=None, rules=None):
         reasons.append(f"speaker head cut off by the frame/crop in {cut}/{n} face frames")
     if crop and n and two / n > r["max_two_person_share"]:
         reasons.append(f"two people of similar size in {two}/{n} frames: a vertical crop can cut out the speaker")
-    return not reasons, reasons, {"face_frames": n, "head_cut_frames": cut, "two_person_frames": two}
+    stats = {"face_frames": n, "head_cut_frames": cut, "two_person_frames": two}
+    if closeups:
+        stats["acceptable_closeup_frames"] = closeups
+    return not reasons, reasons, stats
 
 
 INTRO = re.compile(r"\b(welcome (back )?to|subscribe|like and share|hit the bell|this is your host|i'?m your host|our guest|"
